@@ -16,8 +16,10 @@ subscription at all.
 
 <NxShot page="fronting" alt="The Domain fronting page: a list of fronts with their label, CDN address, port, the inbounds each one is enabled on, and the entries it adds to a subscription" />
 
-Fronts live under **Core configs → Domain fronting**. You can have up to eight,
-and an inbound can carry up to four.
+Fronts live under **Core configs → Domain fronting**. There is no limit on how
+many you add or how many one inbound carries. Each front adds entries to every
+subscription that reaches its inbounds, and the form counts them for you as you
+pick, so keep an eye on that number.
 
 ## How a front adds to a subscription
 
