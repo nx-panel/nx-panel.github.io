@@ -137,6 +137,28 @@ The **Name template** is text with variables:
 
 App config files (`.conf`, `.ovpn`) keep their own file names.
 
+## Masks for Xray apps {#app-masks}
+
+**Masks for Xray apps** on this page sets the fragment and the noise that Xray
+apps such as v2rayN and v2rayNG receive, for every node and inbound at once.
+The fields are the ones an inbound has ([[use/inbounds]]): the fragment applies
+to vless, vmess and trojan entries, the noise to hysteria2 entries.
+
+Each level wins over the one after it:
+
+1. the inbound's own masks;
+2. the node's, under **Masks for Xray apps** in the node form;
+3. this page.
+
+A fragment field left empty is taken from the next level, and noise comes whole
+from the nearest level that has any. On a node or an inbound, **No fragment
+from above** and **No noise from above** take nothing from the levels after it.
+
+Xray apps get the masks through the Xray subscription and, as the `fm`
+parameter, through vless, trojan and hysteria2 share links; other apps ignore
+the parameter. Nothing is sent to the nodes: a change shows up on the users'
+next subscription fetch.
+
 ## What apps are told
 
 A subscription answer also carries headers that many apps show without the

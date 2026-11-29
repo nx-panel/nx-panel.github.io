@@ -127,8 +127,9 @@ On the **Basic** tab:
   has a number, the list shows an **Order in subscriptions** column.
 
 - **Masks for Xray apps** (vless, vmess, trojan and hysteria2): settings that only Xray
-  apps such as v2rayN and v2rayNG receive, through the Xray subscription.
-  Share links have no place for them, and sing-box and Clash apps have none.
+  apps such as v2rayN and v2rayNG receive, through the Xray subscription and in
+  vless, trojan and hysteria2 share links. vmess links have no place for them,
+  and sing-box and Clash apps have none.
   - On vless, vmess and trojan, a **fragment** splits the TLS ClientHello so
     the server name cannot be read from one packet. **Packets** is `tlshello`
     or a range of packet numbers such as `1-3`; **Piece length** is in bytes,
@@ -139,7 +140,13 @@ On the **Basic** tab:
   - On hysteria2, **Noise packets** are sent before the connection, one per
     line: `rand 10-20` (random bytes, up to 1452), `str text`, `hex 0a0b` or
     `base64 AAEC`, each with an optional delay in milliseconds after it, such
-    as `rand 10-20 10-16`.
+    as `rand 10-20 10-16`. A share link carries noise only when the inbound
+    has no port hopping.
+
+  A node and the panel can set the same masks for every inbound under them
+  ([[use/subscriptions#app-masks]]). What is set here wins: a fragment field
+  left empty is taken from the node, then from the panel, and **No fragment
+  from above** or **No noise from above** takes nothing from either.
 
   A save with a value Xray apps would refuse is refused, because an Xray client
   refuses the whole subscription over one.

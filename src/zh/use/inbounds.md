@@ -84,9 +84,11 @@ tags: [protocols, tls]
 
 - **订阅中的顺序**：该入站的条目在每个用户订阅中的位置。数字越小越靠前，允许负数。数字相同的入站保持原有顺序：按节点，然后是前置。它作用于承载该入站的所有节点和前置，在下次更新订阅时生效。只要有一个入站设置了数字，列表就会显示**订阅中的顺序**一列。
 
-- **Xray 客户端掩码**（vless、vmess、trojan 和 hysteria2）：只有 v2rayN、v2rayNG 等 Xray 应用会通过 Xray 订阅收到的设置。分享链接没有放它们的位置，sing-box 和 Clash 应用也没有这类设置。
+- **Xray 客户端掩码**（vless、vmess、trojan 和 hysteria2）：只有 v2rayN、v2rayNG 等 Xray 应用会收到的设置，通过 Xray 订阅以及 vless、trojan、hysteria2 分享链接送达。vmess 链接没有放它们的位置，sing-box 和 Clash 应用也没有这类设置。
   - 在 vless、vmess 和 trojan 上，**fragment** 会拆分 TLS ClientHello，使服务器名称无法从单个数据包中读出。**Packets** 为 `tlshello` 或数据包编号范围（如 `1-3`）；**Piece length** 以字节计，**Delay between pieces** 以毫秒计，**Maximum pieces** 限制拆分的片数。每项可填一个数字或 `10-20` 这样的范围。留空时取 `tlshello`、`100-200` 和 `10-20`。如果这里没有设置 fragment，在 TLS 标签页打开 **Fragment ClientHello** 也会向 Xray 应用发送这些默认值。
-  - 在 hysteria2 上，**Noise packets** 会在连接前发送，每行一个：`rand 10-20`（随机字节，最多 1452）、`str text`、`hex 0a0b` 或 `base64 AAEC`，每项后面可加一个以毫秒计的延迟，如 `rand 10-20 10-16`。
+  - 在 hysteria2 上，**Noise packets** 会在连接前发送，每行一个：`rand 10-20`（随机字节，最多 1452）、`str text`、`hex 0a0b` 或 `base64 AAEC`，每项后面可加一个以毫秒计的延迟，如 `rand 10-20 10-16`。只有在入站没有端口跳跃时，分享链接才会携带 noise。
+
+  节点和面板也可以为其下的所有入站设置同样的掩码（[[use/subscriptions#app-masks]]）。此处的设置优先：留空的 fragment 字段先取节点的，再取面板的；**No fragment from above** 或 **No noise from above** 则两者都不继承。
 
   含有 Xray 客户端会拒绝的值时，保存会被拒绝，因为 Xray 客户端会因为一个这样的值拒绝整个订阅。
 
