@@ -116,11 +116,14 @@ Three things make its changes safe:
   it runs, so it acts on what the filter finds then.
 - **An edit changes only what it names.** Keys, peers and user lists stay as
   they were.
-- **A configuration change can be undone** for an hour, exactly as it was.
-  After a routing change the assistant can ask a node where a connection
-  would go now.
+- **A configuration change can be undone** for an hour: an edit exactly as
+  it was, a deletion as a new row with the same settings, back on the
+  templates that still exist (what else pointed at it — an inbound's fronts,
+  a template's nodes, accounts and plans — is set again by hand). After a
+  routing change the assistant can ask a node where a connection would go
+  now.
 
-Keys, passwords and tokens are left out of what an assistant reads — what it reads goes to its provider — except the links a customer is given, which it is asked for on purpose.
+Keys, passwords and tokens are left out of what an assistant reads — what it reads goes to its provider — except the links a customer is given, which it is asked for on purpose. A customer's app config files (`.ovpn`, WireGuard `.conf`) are never handed to it, not even through the "call any route" tool: their keys are inside the text.
 
 Text that customers, resellers or strangers wrote — account names and notes,
 contact details, log lines — reaches the assistant marked as data, so an
