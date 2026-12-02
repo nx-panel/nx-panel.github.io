@@ -111,7 +111,9 @@ Three things make its changes safe:
   templates, fronts, tunnels, plans, a node's template), is shown first: how
   many accounts, which fields change, which templates and nodes it reaches.
   The assistant shows you that and applies it only with the code the preview
-  gave, within five minutes, and only if nothing changed meanwhile.
+  gave, within five minutes. A configuration change is refused if the row
+  changed meanwhile; a bulk operation by filter reads its filter again when
+  it runs, so it acts on what the filter finds then.
 - **An edit changes only what it names.** Keys, peers and user lists stay as
   they were.
 - **A configuration change can be undone** for an hour, exactly as it was.
