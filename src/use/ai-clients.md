@@ -34,7 +34,7 @@ Connecting is a permission of its own on the [[use/roles|Roles]] page:
 **Connect AI clients**. The main admin and operators have it; a reseller
 does not, unless the main admin gives it to a reseller role on purpose.
 
-A second permission, **Write through the generic API tool**, lets an
+A second permission, **Let an AI client’s generic API tool write…**, lets an
 assistant use its "call any route" tool for changes. Without it that tool
 only reads; every other tool still writes within the account's
 permissions.
