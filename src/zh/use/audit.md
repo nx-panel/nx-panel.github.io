@@ -57,3 +57,4 @@ tags: [access, security]
 - [[use/security]]：登录保护和已封禁地址。
 - [[use/admins]]：日志中记录的账户及其会话。
 - [[use/webhooks]]：`admin.login_failed` 和 `admin.login_new_ip` 事件，用于在登录发生时及时获知。
+- **任意方式**：日志中有 [[use/ai-clients|AI 客户端]] 所做的修改时才显示；`mcp` 表示用令牌所做，`mcp:<client>` 表示由账户登录建立的连接所做。此类记录在操作旁还带有 **via** 标签。

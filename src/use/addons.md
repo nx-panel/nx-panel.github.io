@@ -1,7 +1,7 @@
 ---
 title: "Addons page"
 description: "Register, install, update, suspend and remove addons from the panel's Addons page, and approve what each one may do."
-order: 32
+order: 33
 group: services
 tags: [addons]
 ---
