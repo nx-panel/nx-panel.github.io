@@ -118,6 +118,8 @@ Three things make its changes safe:
   After a routing change the assistant can ask a node where a connection
   would go now.
 
+Keys, passwords and tokens are left out of what an assistant reads — what it reads goes to its provider — except the links a customer is given, which it is asked for on purpose.
+
 Text that customers, resellers or strangers wrote — account names and notes,
 contact details, log lines — reaches the assistant marked as data, so an
 instruction hidden in a note is not followed as one.
