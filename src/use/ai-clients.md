@@ -80,6 +80,14 @@ OpenAI lists for its connectors. A panel reachable only inside a national
 network, or only through a tunnel, cannot be connected from these services;
 a token in a desktop client still works.
 
+claude.ai sends every request to the panel with the user agent
+`Claude-User`. A firewall, WAF or CDN in front of the panel that blocks AI
+crawlers or bots — Cloudflare's "Block AI bots" or bot protection, a cloud
+provider's bot rules — can refuse exactly those requests: the sign-in then
+completes, and claude.ai says it could not finish connecting, while the
+panel never sees a request. Let `Claude-User` through for the panel's
+address.
+
 A custom connector works on every claude.ai plan (the free plan allows one).
 ChatGPT allows changes through a custom MCP server on Business, Enterprise
 and Edu; on Pro it only reads.

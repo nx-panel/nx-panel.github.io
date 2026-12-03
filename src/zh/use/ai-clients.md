@@ -67,6 +67,11 @@ AI 客户端会执行其连接被允许的一切操作。无人使用时请保�
 在某个国家网络内部或只能通过隧道访问的面板，无法从这些服务连接；桌面客户端中
 的令牌仍然可用。
 
+claude.ai 向面板发送的每个请求都带有 user agent `Claude-User`。面板前面拦截
+AI 爬虫或机器人的防火墙、WAF 或 CDN——Cloudflare 的“Block AI bots”或机器人
+防护、云服务商的机器人规则——可能恰好拒绝这些请求：登录会完成，claude.ai 却
+提示无法完成连接，而面板收不到任何请求。请为面板的地址放行 `Claude-User`。
+
 自定义连接器适用于所有 claude.ai 套餐（免费套餐可用一个）。ChatGPT 仅在
 Business、Enterprise 和 Edu 中允许通过自定义 MCP 服务器修改；Pro 只能读取。
 
