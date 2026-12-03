@@ -85,7 +85,9 @@ work, and nothing forces its order:
 1. **Telegram bot**: make a bot with BotFather and paste its token. Use a bot
    of Shop's own, not the panel's or the notifier's.
 2. **Your Telegram, as an admin**: open the link or scan the QR code and
-   press Start.
+   press Start. The Telegram account is bound to the admin you are signed in
+   as: it approves receipts, opens the admin inside Telegram and uses the
+   bot's admin commands ([[shop-telegram]]).
 3. **Receipts group**: add the bot to your admins' group and send `/receipts`
    in the topic you want receipts in.
 4. **Cards for card-to-card**, if you take them ([[shop-payments]]).
@@ -104,18 +106,18 @@ does is operated from it.
 | Page | What it is for |
 | --- | --- |
 | **Dashboard** | Today's and the last 30 days' sales, receipts waiting for a person, failed orders, customers and what their wallets hold, paused sales, accounts that no longer match the panel. |
-| **Orders** | Every purchase. Refund a failed or fulfilled order to the wallet, cancel an unpaid one, or **Send again** a paid order whose panel call stopped. |
+| **Orders** | Every purchase. Refund a failed or fulfilled order to the wallet, all that is left of it or a part; cancel an unpaid one; or **Send again** a paid order whose panel call stopped. |
 | **Receipts** | Card-to-card receipts to approve or reject, the same queue as the Telegram topic. |
-| **Customers** | Find a customer by name, Telegram id, email or phone; edit details, credit or pay out their wallet, read their statement, see their services, place an order for them. |
+| **Customers** | Find a customer by name, Telegram id, email or phone; edit details, credit or pay out their wallet, read their statement, place an order for them; **Cancel**, **Resume** or **Delete** a service; delete the customer ([[shop#cancel-and-delete]]). |
 | **Agents** | Levels and agents ([[shop-agents]]). |
 | **Reports** | Sales per period and currency, new against renewal, the renewal rate, top products and agents, what promotions and refunds cost, what the wallets hold. |
-| **Products** | New services from a panel plan, renewals (by days or calendar months, with optional traffic and cycle reset), extra traffic; prices per currency; take one off sale. |
+| **Products** | Categories; new services from a panel plan, which may be sold as a renewal too; renewals (by days or calendar months, with optional traffic and cycle reset), extra traffic; prices per currency; take one off sale, or delete it ([[shop#categories]], [[shop#renewing-from-a-plan]]). |
 | **Payment methods** | Cards, gateways with their health, payment settings, the bank-SMS address and secret, exchange rates ([[shop-payments]]). |
 | **Codes** | Discount codes, gift codes, the referral reward ([[shop-promotions]]). |
 | **Bot texts** | Every message the bot sends, in your own words. |
 | **Settings** | The bot (currency, trial, a channel to join first, top-up amounts, support, reminders, auto-renew), customers' languages, reminders, broadcasts, sign-in by email and SMS. |
 | **Set-up** | The checklist above. |
-| **Security** | Your password and two-step sign-in. |
+| **Security** | Your password, two-step sign-in, and the Telegram account bound to you ([[shop-telegram]]). |
 | **Backup** | The schedule, the archives, the key, and the check after a panel restore ([[shop-backup]]). |
 
 ::: warning Subscription links and the admin path
@@ -141,6 +143,95 @@ is not a sale. The **renewal rate** is the share of accounts sold before the
 window (not trials, still on the panel) that were renewed or topped up
 within it. **Held in wallets** is what the shop owes its customers now.
 Money is shown per currency and never converted.
+
+## Categories {#categories}
+
+Products can be grouped in categories, one level deep: a product is in one
+category or in none. Make them on **Products**, above the list: a name in each
+of your customers' languages, an optional emoji, an order, and **Shown to
+customers**. Pick a product's category in its form.
+
+Where two or more groups have something of one kind to sell to a customer
+(new services, renewals or extra traffic), the bot asks for a category first,
+and the web app shows the categories as chips above the list. Products in no
+category are under **Other**, last. With one group there is no category step.
+
+A hidden category takes its products off sale: customers neither see nor
+order them. Deleting a category moves its products to none; Shop says how many
+before it deletes.
+
+## Renewing from a plan {#renewing-from-a-plan}
+
+A new service's product can be sold as a renewal too: turn on **Sell it as a
+renewal too** in its form. Customers then find it among the renewals in the
+bot, in the web app and in the automatic renewal's choice, beside your renewal
+products. On a customer's page, pick it with one of their services to renew
+that service.
+
+Renewing from a plan:
+
+1. adds the plan's days to the account, counted from its expiry, or from now
+   when it has expired;
+2. starts the traffic cycle over;
+3. sets the plan's volume, speed, IP and device limits, reset cycle and
+   templates on the account.
+
+A customer moves to a bigger or a smaller plan in one purchase. The order
+keeps a copy of the plan as it was: editing the plan on the panel later does
+not change what was bought. A plan that never expires (0 days) cannot be sold
+as a renewal.
+
+If the panel refuses the limits, for instance because a template the plan
+names was deleted, the account still gets its days and the order is done.
+**Backup** lists it as *renewed, but the plan's limits were refused*, for you
+to set them on the panel ([[shop-backup]]).
+
+## Cancel and delete {#cancel-and-delete}
+
+### A service {#a-service}
+
+On a customer's page, each service has **Cancel** and **Delete**.
+
+- **Cancel** switches the account off on the panel and stops its automatic
+  renewal. The panel never switches it back on by itself. The customer sees it
+  as cancelled and cannot renew it or add traffic. **Resume** switches it on
+  again and leaves the money as it is.
+- **Delete** deletes the account on the panel and takes it out of the
+  customer's services. Its orders stay in your books. Tick **Only unlink it
+  from Shop** to leave the account on the panel.
+
+Both can give back money from the service's last order: **No refund**, **Pro
+rata**, **All of it** or **An amount**. Pro rata is what is left of the order
+times the smaller of two shares: the share of its time left and the share of
+the traffic left. The money goes to the customer's wallet. When the order was
+paid through a gateway that refunds, **Back through the gateway** sends it on
+to the customer. The customer is told by the bot, or by email when they have
+no Telegram.
+
+Shop asks the panel first. If the panel does not answer, nothing changes in
+Shop; try again. A cancel also waits while an order of the service is still
+being made on the panel. When the panel no longer has the account, or does
+not answer, the dialog says so: delete, unlink and the other refunds still
+work, but pro rata and cancel need the panel.
+
+A refund on **Orders** can be part of an order too: the order shows how much
+is back, and is *Refunded* once all of it is.
+
+### A product {#a-product}
+
+**Delete** removes a product that no order names. A product that orders name
+is archived instead: it is off sale and out of the list, under **Archive**
+below it, and **Restore** brings it back. Automatic renewals set to it stop,
+and their customers are told.
+
+### A customer {#a-customer}
+
+**Delete the customer** on their page erases their name, phone, email and
+Telegram id and ends their sign-ins. Their orders, payments and statement stay
+in your books. Shop refuses while their wallet is not empty, a service is not
+deleted or unlinked, an order or a payment is still open, or a refund through
+a gateway is still on its way. If the same
+Telegram account writes to the bot again, it is a new customer.
 
 ## Customers' languages
 
