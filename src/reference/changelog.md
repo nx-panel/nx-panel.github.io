@@ -467,6 +467,7 @@ updated from the panel ([[start/add-node]]).
 |---|---|---|
 | NX Insight v0.0.2 | 25 November 2026 | Needs panel v0.2.1. **Mode B**, off until turned on: hourly batches to NX and NX's report back ([[addons/insight]]); a **Settings** page for alerts, the AI model, the metrics token and the account |
 | NX Insight v0.0.1 | 23 November 2026 | First release; needs panel and nodes v0.2.0 ([[addons/insight]]) |
+| NX Shop v0.2.1 | 3 December 2026 | The admin opens inside Telegram when Shop's public address already ends with the admin's path ([[addons/shop-telegram#admin]]); `/receipts` in the bot's chat lists the receipts waiting; **🛠 Admin** in the bot's menu for a bound admin; a Telegram account that approves receipts only is told how to bind it; the pairing message names `/admin` and `/find` |
 | NX Shop v0.2.0 | 3 December 2026 | Product categories ([[addons/shop#categories]]); a plan sold as a renewal too, with its limits ([[addons/shop#renewing-from-a-plan]]); cancel, resume and delete a service with a full, pro-rata or typed refund, partial refunds, product archive, customer delete ([[addons/shop#cancel-and-delete]]); the admin in Telegram: pairing bound to your admin account, the admin as a mini-app, `/admin` and `/find` ([[addons/shop-telegram]]). Telegram accounts paired before approve receipts only until paired again |
 | NX Shop v0.1.4 | 25 November 2026 | Package updates; its own icon in the browser tab |
 | NX Shop v0.1.3 | 12 November 2026 | Package and security updates |
