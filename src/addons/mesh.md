@@ -25,9 +25,9 @@ networks between them; NX Mesh does not judge it.
 
 ## What it needs
 
-- A panel from the release that adds the **Tailnet** drawer, and nodes from
-  the same release, which report their tailnet to the panel. An older node
-  still joins; the panel just shows nothing for it.
+- Panel 0.3.0 or later; an older panel refuses to install NX Mesh. Nodes
+  0.3.0 or later report their tailnet to the panel's **Tailnet** drawer. An
+  older node still joins; the panel just shows nothing for it.
 - One TCP port the nodes can reach (`8098` by default), and one UDP port for
   STUN (`3478` by default) if you keep it on.
 - A certificate the nodes trust: **https: panel** (a certificate from the
@@ -44,9 +44,9 @@ is in [[directory]].
 | Control server address | Where the nodes reach NX Mesh: scheme, host and port, no path, for example `https://mesh.example.com:8098`. It becomes the endpoint's control URL. |
 | HTTPS certificate | `panel`, `acme`, `acme-http` or `off` (plain HTTP behind a proxy of yours). |
 | Port | `8098` by default. |
-| STUN port (UDP) | `3478` by default; `0` turns STUN off. |
+| STUN port (UDP) | `3478` by default; `0` turns STUN off. The nodes ask for STUN at the control server address's host, so that name must reach this server itself; behind a CDN or another server's proxy, turn STUN off. |
 | Admin path | NX Mesh's admin is under it; at the root only the paths a Tailscale client asks for answer. |
-| The first admin | A name and a password of 10 characters to 72 bytes. The password is read at the first start, and again by an install over the data an earlier one kept, whose admin gets it; after that it is not used, and you may delete it from the install's `.env`. |
+| The first admin | A name and a password of 10 characters to 72 bytes. The password is read at the first start, and again by an install over the data an earlier one kept: the admin of that name gets it (made when there is none) and every sign-in ends; after that it is not used, and you may delete it from the install's `.env`. |
 | Trusted reverse proxies | Only behind a proxy of yours: the addresses whose `X-Forwarded-For` NX Mesh believes. Empty trusts none. |
 | Listen address | One address of this server to bind the TCP port to, such as `127.0.0.1` behind a proxy; empty is every interface. STUN answers on every interface whatever it says: a proxy carries no UDP. |
 
