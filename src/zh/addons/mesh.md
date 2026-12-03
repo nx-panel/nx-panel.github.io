@@ -44,11 +44,15 @@ NX Mesh 不提供 DERP 中继。两个节点要么通过 UDP 上的 WireGuard �
 
 位于 1:1 NAT 之后的节点（AWS、Google Cloud、Azure、Oracle Cloud 等）的网卡上没有公网地址，所以无法告诉其他节点去哪里找它。开启 STUN 后，NX Mesh 会告诉它：STUN 只回答"这是你的地址"，不转发任何流量。关闭 STUN 时，网卡上有公网地址的节点仍能连接，但两个都在 1:1 NAT 之后的节点永远找不到彼此。
 
+<NxMesh scene="stun" />
+
 节点日志会把 STUN 条目称为它的主中继，并说它没有中继节点。这是正常的：没有任何流量经过它。
 
 ## 它在面板中做什么
 
 注册后，NX Mesh 会在池中创建一个名为 `nx-mesh` 的 tailscale 端点，带有它的 control URL 和节点群密钥。
+
+<NxMesh scene="join" />
 
 - **把它加入**其节点应加入 tailnet 的**模板**。每个节点以自己的名称加入，因为端点不设置 hostname。
 - NX Mesh 保持端点的 **control URL 和密钥** 为最新，其他字段由您决定。如果您删除了端点，除非在 NX Mesh 中点击 **重新创建 endpoint**，否则不会再次创建。
@@ -63,6 +67,8 @@ NX Mesh 不提供 DERP 中继。两个节点要么通过 UDP 上的 WireGuard �
 **策略** 页面就是 Headscale 的策略。默认允许每个节点在所有端口访问其他每个节点，tailnet 上不放其他任何东西。Headscale 拒绝的策略不会被保存。
 
 ## 经另一个节点出去
+
+<NxMesh scene="through" />
 
 1. 在 **节点** 页面，打开第二个节点行菜单 → **Tailnet**，复制它的 tailnet 地址（`100.64.…`）。
 2. 确认第二个节点运行着第一个节点可用的 [[~inbound]]，例如其模板中的 VLESS 或 Shadowsocks inbound。

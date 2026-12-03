@@ -6,6 +6,7 @@ import DefaultTheme from 'vitepress/theme-without-fonts'
 import type { Theme } from 'vitepress'
 import NxCommandBuilder from './NxCommandBuilder.vue'
 import NxDiagram from './NxDiagram.vue'
+import NxMesh from './NxMesh.vue'
 import NxPageLinks from './NxPageLinks.vue'
 import NxPageTags from './NxPageTags.vue'
 import NxShot from './NxShot.vue'
@@ -32,5 +33,6 @@ export default {
     app.component('NxCommandBuilder', NxCommandBuilder)
     app.component('NxShot', NxShot)
     app.component('NxTunnel', NxTunnel)
+    app.component('NxMesh', NxMesh)
   },
 } satisfies Theme

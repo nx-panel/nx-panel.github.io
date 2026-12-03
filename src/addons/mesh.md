@@ -66,6 +66,8 @@ answers "this is your address" and carries no traffic. With STUN off, a node
 whose interface holds its public address still links, but two nodes that are
 both behind 1:1 NAT never find each other.
 
+<NxMesh scene="stun" />
+
 A node's log names the STUN entry as its home relay and says it has no relay
 nodes. That is expected: nothing is sent through it.
 
@@ -73,6 +75,8 @@ nodes. That is expected: nothing is sent through it.
 
 Once registered, NX Mesh makes one tailscale endpoint in the pool, named
 `nx-mesh`, with its control URL and the fleet's key.
+
+<NxMesh scene="join" />
 
 - **Add it to the templates** whose nodes should join the tailnet. Each node
   joins under its own name, because the endpoint sets no hostname.
@@ -98,6 +102,8 @@ reach every other node on every port and puts nothing else on the tailnet.
 A policy Headscale refuses is not saved.
 
 ## One node through another
+
+<NxMesh scene="through" />
 
 1. On the **Nodes** page, open the second node's row menu → **Tailnet** and
    copy its tailnet address (`100.64.…`).

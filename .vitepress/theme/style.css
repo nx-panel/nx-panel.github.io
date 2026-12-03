@@ -850,6 +850,37 @@ html:not(.dark) .nx-dark {
   font-size: 12px;
 }
 
+/* ---- Animated NX Mesh scenes (NxMesh): the tunnel scenes' look, plus these ---- */
+
+.nx-mesh .box.mesh rect {
+  stroke: var(--nx-flow-control);
+  stroke-width: 2;
+}
+.nx-mesh .line.wide {
+  stroke-width: 3.2;
+  opacity: 0.9;
+}
+.nx-mesh .back .packet {
+  opacity: 0.55;
+}
+.nx-mesh .natwall {
+  fill: var(--vp-c-text-3);
+  opacity: 0.55;
+}
+.nx-mesh .tag {
+  fill: var(--vp-c-bg);
+  stroke: var(--vp-c-divider);
+}
+.nx-mesh .pill .cap {
+  font-size: 13px;
+}
+.nx-mesh .mono.inline {
+  display: inline;
+  margin: 0;
+  font-size: 13px;
+  unicode-bidi: isolate;
+}
+
 /* ---- Phones: nothing wider than the screen ---- */
 .nx-diagram.tall svg {
   min-width: 0;
