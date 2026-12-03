@@ -58,7 +58,17 @@ so, and the commands below still work.
 `/admin` shows today's and the last 30 days' sales per currency, the receipts
 waiting, the open mismatches, and whether new sales are paused. Its buttons
 open the admin, find a customer, and list the receipts waiting, each with
-approve and reject.
+approve and reject. `/receipts` sent to the bot lists the receipts waiting
+too (in a group it picks where receipts go). Once your Telegram is bound,
+the bot's main menu has **🛠 Admin**, which opens the same screen.
+
+A Telegram account that only approves receipts and is bound to no admin gets
+an answer saying how to bind it when it sends `/admin`, `/find` or
+`/receipts`.
+
+The admin opens at Shop's public address with the admin's path after it. If
+the public address you set already ends with that path, Shop does not add it
+again.
 
 ## /find {#find}
 
