@@ -43,6 +43,179 @@ curl -s https://panel.example.com:28431/api/v1/users?limit=5 \
   -H "Authorization: Bearer $TOKEN"
 ```
 
+## Config of NX's own protocols {#own-protocols}
+
+An inbound's, outbound's or endpoint's `config` holds the options of its
+`type`, the same JSON the form's JSON tab shows. The protocols below are NX's
+own, so no other documentation names their keys: here is each key with the
+field it is on the panel's form. A key marked
+*JSON only* has no field: write it on the form's JSON tab or through the API.
+What each field does is on [[protocols/more]].
+
+- An inbound also takes the listen options every inbound has (`listen`,
+  `listen_port` and the rest), and an outbound `server`, `server_port` and the
+  dial options every outbound has.
+- On an inbound that carries users, the panel builds `users` from the accounts
+  the inbound serves when it sends the inbound to a node; a `users` list in
+  `config` is not used.
+
+### MTProxy inbound (`mtproxy`) {#own-mtproxy}
+
+| Key | On the form |
+|---|---|
+| `faketls_host` | FakeTLS site |
+| `domain_fronting_host` | Probe fallback address |
+| `domain_fronting_port` | Probe fallback port |
+| `domain_fronting_proxy_protocol` | Probe fallback PROXY protocol |
+| `prefer_ip` | Prefer IP |
+| `idle_timeout` | Idle timeout |
+| `throttle_max_connections` | Max connections (throttle) |
+| `doppelganger_urls` | Doppelganger URLs |
+| `doppelganger_each` | Doppelganger interval |
+| `doppelganger_per_raid` | Doppelganger per raid |
+| `doppelganger_drs` | Doppelganger DRS |
+| `concurrency` | *JSON only* |
+| `auto_update` | *JSON only* |
+| `allow_fallback_on_unknown_dc` | *JSON only* |
+| `tolerate_time_skewness` | *JSON only* |
+| `handshake_timeout` | *JSON only* |
+| `throttle_check_interval` | *JSON only* |
+
+- `faketls_host` is the panel's own key: it is baked into every user's
+  secret and never sent to the node. Empty or absent is `www.cloudflare.com`.
+- `domain_fronting_host`, `domain_fronting_port` and
+  `domain_fronting_proxy_protocol` say where a connection that is not
+  Telegram, such as a prober or a browser, is forwarded, so the port answers
+  like the FakeTLS site. This is not the panel's
+  [[use/fronting|domain fronting]]. An empty host is the FakeTLS site, an empty
+  port 443.
+
+### Mieru inbound and outbound (`mieru`) {#own-mieru}
+
+| Key | Inbound form | Outbound form |
+|---|---|---|
+| `listen_ports` | Listen port ranges | — |
+| `server_ports` | — | Server port ranges |
+| `transport` | Transport | Transport |
+| `username` | — | Username |
+| `password` | — | Password |
+| `multiplexing` | — | Multiplexing |
+| `traffic_pattern` | Traffic pattern | *JSON only* |
+| `user_hint_is_mandatory` | User hint is mandatory | — |
+
+### Sudoku inbound and outbound (`sudoku`) {#own-sudoku}
+
+| Key | Inbound form | Outbound form |
+|---|---|---|
+| `key` | Key | Key |
+| `aead_method` | AEAD method | AEAD method |
+| `table_type` | Table type | Table type |
+| `padding_min` | Padding min | Padding min |
+| `padding_max` | Padding max | Padding max |
+| `enable_pure_downlink` | Pure downlink | Pure downlink |
+| `handshake_timeout` | Handshake timeout (s) | — |
+| `http_mask_mode` | HTTP mask mode | — |
+| `path_root` | HTTP mask path root | — |
+| `disable_http_mask` | Disable HTTP mask | — |
+| `fallback` | Fallback (host:port) | — |
+| `http_mask` | — | *JSON only* |
+| `custom_table` | *JSON only* | *JSON only* |
+| `custom_tables` | *JSON only* | *JSON only* |
+
+- `http_mask` on an outbound is a block of `enabled`, `mode`, `host`, `path_root` and `multiplex`.
+
+### TrustTunnel inbound and outbound (`trusttunnel`) {#own-trusttunnel}
+
+| Key | Inbound form | Outbound form |
+|---|---|---|
+| `username` | — | Username |
+| `password` | — | Password |
+| `network` | Network | *JSON only* |
+| `quic` | — | QUIC |
+| `congestion_controller` | Congestion controller | Congestion controller |
+| `cwnd` | CWND | CWND |
+| `health_check` | — | Health check |
+| `multiplex` | — | *JSON only* |
+
+- `multiplex` on an outbound is a block of `enabled`, `max_connections`, `min_streams` and `max_streams`.
+
+### SSH inbound (`ssh`) {#own-ssh}
+
+| Key | On the form |
+|---|---|
+| `host_key` | Host key (list) |
+| `host_key_path` | Host key path (list) |
+| `max_auth_tries` | Max auth tries |
+| `server_version` | Server version banner |
+| `fallback` | *JSON only* |
+
+- `fallback` is a real SSH server that a login which is no panel user is
+  passed on to: its `server` and `server_port` (22 when empty), the dial
+  options, and `ca`, `issue_ca`, `host_key`, `host_key_path`,
+  `host_key_algorithms` and `client_version`.
+
+### MASQUE outbound (`masque`) {#own-masque}
+
+| Key | On the form |
+|---|---|
+| `profile.id` | Profile ID |
+| `profile.auth_token` | Auth token |
+| `profile.license` | WARP+ licence key |
+| `profile.recreate` | Recreate profile |
+| `profile.detour` | Profile detour (outbound) |
+| `name` | Interface name |
+| `use_http2` | HTTP/2 mode |
+| `use_ipv6` | Use IPv6 |
+| `allowed_ips` | Allowed IPs |
+| `congestion_controller` | Congestion controller |
+| `cwnd` | CWND |
+| `tls.insecure` | Allow insecure TLS |
+| `system` | *JSON only* |
+| `udp_timeout` | *JSON only* |
+| `udp_keepalive_period` | *JSON only* |
+| `udp_initial_packet_size` | *JSON only* |
+| `reconnect_delay` | *JSON only* |
+| `tls.cipher_suites` | *JSON only* |
+| `tls.curve_preferences` | *JSON only* |
+| `tls.fragment` | *JSON only* |
+| `tls.fragment_fallback_delay` | *JSON only* |
+| `tls.record_fragment` | *JSON only* |
+| `tls.kernel_tx` | *JSON only* |
+| `tls.kernel_rx` | *JSON only* |
+
+- `profile.private_key` is accepted and ignored: the outbound enrols a key of its own.
+
+### OpenConnect server endpoint (`openconnect-server`) {#own-openconnect-server}
+
+| Key | On the form |
+|---|---|
+| `listen` | Listen address |
+| `listen_port` | Listen port |
+| `address` | Client IP pool (CIDR) |
+| `tls.certificate` | TLS certificate (PEM text) |
+| `tls.key` | TLS private key (PEM text) |
+| `tls.alpn` | ALPN |
+| `tls.min_version` | Min TLS version |
+| `tls.max_version` | Max TLS version |
+| `tls.cipher_suites` | TLS 1.2 cipher suites |
+| `dns` | Pushed DNS servers |
+| `default_domain` | Search domain |
+| `routes` | Split-include routes |
+| `mtu` | MTU |
+| `dpd_interval` | DPD/keepalive (seconds) |
+| `system` | *JSON only* |
+| `name` | *JSON only* |
+
+- `tls` is the TLS block every TLS inbound has; the form offers the keys above.
+
+### Keys NX adds to other protocols {#own-keys-on-other-protocols}
+
+| Key | Type | On the form |
+|---|---|---|
+| `listen_ports` | `hysteria`, `hysteria2` inbound | Port hopping ranges |
+| `decryption` | `vless` inbound | VLESS Encryption → Server string ([[protocols/vless-encryption]]) |
+| `encryption` | `vless` outbound | VLESS Encryption |
+
 ## Routes
 
 <NxApi />

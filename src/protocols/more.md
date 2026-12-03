@@ -95,16 +95,18 @@ carries Telegram traffic only.
 
 - Each account gets its own secret, so users are counted and limited
   separately.
-- **FakeTLS site**: the real HTTPS site the connection imitates. Telegram
+- **FakeTLS site** (`faketls_host`): the real HTTPS site the connection imitates. Telegram
   apps send its name, and every user's secret carries it. Pick a site
   reachable from the node and not blocked for your users; empty means
   `www.cloudflare.com`. Changing it changes every user's secret.
-- **Probe fallback address** and **port** (advanced): where a connection that
+- **Probe fallback address** and **port** (advanced; `domain_fronting_host`
+  and `domain_fronting_port`): where a connection that
   is not Telegram, such as a prober or a browser, is forwarded, so the port
   answers like the FakeTLS site. Empty means the FakeTLS site itself; set an
   address only when that site does not resolve from the node. This is not the
   panel's [[use/fronting|domain fronting]], which MTProxy cannot use.
-- The other advanced fields tune connection handling.
+- The other advanced fields tune connection handling. The JSON key behind
+  every field is on [[reference/api#own-mtproxy]].
 - **Apps**: Telegram. Each user gets a `tg://proxy` link on their
   subscription page, with an **Open in Telegram** button, and in the user's
   **QR / Links** dialog and the export. Proxy apps cannot use it, so it is
