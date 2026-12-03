@@ -31,7 +31,7 @@ networks between them; NX Mesh does not judge it.
 - One TCP port the nodes can reach (`8098` by default), and one UDP port for
   STUN (`3478` by default) if you keep it on.
 - A certificate the nodes trust: **https: panel** (a certificate from the
-  panel's store) or **acme**. Tailscale on the nodes refuses a self-signed
+  panel's store), **acme** or **acme-http**. Tailscale on the nodes refuses a self-signed
   certificate.
 
 ## Install
@@ -46,7 +46,9 @@ is in [[directory]].
 | Port | `8098` by default. |
 | STUN port (UDP) | `3478` by default; `0` turns STUN off. |
 | Admin path | NX Mesh's admin is under it; at the root only the paths a Tailscale client asks for answer. |
-| The first admin | A name and a password of 10 characters to 72 bytes. |
+| The first admin | A name and a password of 10 characters to 72 bytes. The password is read at the first start, and again by an install over the data an earlier one kept, whose admin gets it; after that it is not used, and you may delete it from the install's `.env`. |
+| Trusted reverse proxies | Only behind a proxy of yours: the addresses whose `X-Forwarded-For` NX Mesh believes. Empty trusts none. |
+| Listen address | One address of this server to bind the TCP port to, such as `127.0.0.1` behind a proxy; empty is every interface. STUN answers on every interface whatever it says: a proxy carries no UDP. |
 
 NX Mesh asks the panel for three permissions: to read and write the
 endpoint pool (it writes only its own tailscale endpoint) and to read the
@@ -85,8 +87,9 @@ Once registered, NX Mesh makes one tailscale endpoint in the pool, named
 The key is reusable, tagged `tag:nx-node`, and never expires or changes on
 its own. **Make a new key** in NX Mesh replaces it, and the endpoint with
 it. Every node then logs in again as a new device with a new tailnet
-address, so any outbound written to an old address stops working. The old
-devices stay until you remove them on the **Devices** page.
+address, so any outbound written to an old address stops working. An old
+device is removed once its node has a newer one and it has been offline for
+ten minutes; the **Devices** page removes one at once.
 
 ## The policy
 
@@ -113,7 +116,7 @@ address.
 
 | Page | What it shows |
 | --- | --- |
-| Overview | The control server, STUN, the panel link and the endpoint, the fleet key and **Make a new key**. |
+| Overview | The control server, STUN, the panel link and the endpoint, **Sync with the panel now**, the fleet key and **Make a new key**. When the panel refuses NX Mesh's token, NX Mesh is suspended there (resume it in the panel) or was removed while it could not be told: then **Forget this panel** drops the registration and shows a claim code again. |
 | Devices | Every node on the tailnet: its tailnet and reported addresses, online or not, last seen, and **Remove**. |
 | Policy | Headscale's policy, checked before it is saved. |
-| Account | Your password. `mesh admin reset-password -user U -pass P` on the server is the way back in. |
+| Account | Your password. On the server, `mesh admin reset-password` is the way back in: it asks for the new password and resets the only admin, or the one `-user` names. In docker: `docker exec -it nx-mesh mesh admin reset-password`; installed by script: `cd /opt/nx-addons/mesh && sudo -u nx-mesh bin/mesh admin reset-password -data data`. |
