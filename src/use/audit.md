@@ -53,6 +53,7 @@ Narrow the list with:
 - **Any action**: such as **Create**, **Update**, **Delete**, **Install**,
   **Disconnect**, or a sign-in.
 - **From** and **To**: a date range.
+- **Made by any way**: shown once the log holds a change an [[use/ai-clients|AI client]] made; a record says `mcp` when a token made it and `mcp:<client>` when a connection the account signed in to did. Choosing `mcp` shows both — every change an AI client made; choosing `mcp:<client>` shows that connection's alone. Such a record also carries a **via** tag beside its action.
 
 **Clear filters** shows everything again.
 
