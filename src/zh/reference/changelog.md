@@ -247,7 +247,7 @@ v0.1.2 节点配合使用，它们只是缺少下面的路径计数；v0.2.0 节
 |---|---|---|
 | NX Insight v0.0.2 | 2026 年 11 月 25 日 | 需要面板 v0.2.1。**Mode B**，开启前保持关闭：每小时向 NX 发送批次并取回 NX 的报告（[[addons/insight]]）；新增 **设置** 页面，用于告警、AI 模型、metrics 令牌和账户 |
 | NX Insight v0.0.1 | 2026 年 11 月 23 日 | 首个版本；需要面板和节点 v0.2.0（[[addons/insight]]） |
-| NX Shop v0.2.1 | 尚未发布 | 即使 Shop 的公开地址已以管理后台路径结尾，管理后台也能在 Telegram 内打开（[[addons/shop-telegram#admin]]）；在机器人聊天中发送 `/receipts` 会列出待审收据；已绑定的管理员在机器人菜单中有 **🛠 管理**；只审核收据的 Telegram 账户会收到如何绑定的说明；绑定消息会介绍 `/admin` 和 `/find` |
+| NX Shop v0.2.1 | 2026 年 12 月 3 日 | 即使 Shop 的公开地址已以管理后台路径结尾，管理后台也能在 Telegram 内打开（[[addons/shop-telegram#admin]]）；在机器人聊天中发送 `/receipts` 会列出待审收据；已绑定的管理员在机器人菜单中有 **🛠 管理**；只审核收据的 Telegram 账户会收到如何绑定的说明；绑定消息会介绍 `/admin` 和 `/find` |
 | NX Shop v0.2.0 | 2026 年 12 月 3 日 | 商品分类（[[addons/shop#categories]]）；套餐也可作为续费出售并带上其限制（[[addons/shop#renewing-from-a-plan]]）；取消、恢复和删除服务，可全额、按比例或指定金额退款，部分退款，商品归档，删除客户（[[addons/shop#cancel-and-delete]]）；Telegram 中的管理员：绑定到管理员账户、迷你应用形式的管理后台、`/admin` 和 `/find`（[[addons/shop-telegram]]）。之前连接的 Telegram 账户在重新连接前只能审核凭证 |
 | NX Shop v0.1.4 | 2026 年 11 月 25 日 | 软件包更新；浏览器标签页使用自己的图标 |
 | NX Shop v0.1.3 | 2026 年 11 月 12 日 | 软件包更新和安全修复 |
