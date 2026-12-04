@@ -263,6 +263,29 @@ holds; NX sends a newer one or says there is none. The report is on the
 NX, and Insight shows none whose signature does not check. Like every
 finding here, it is an estimate: check it against your own numbers.
 
+Only clients in the countries you tick on the page are sent: Iran, Russia
+and China, all three until you choose. A client anywhere else never is,
+and NX keeps no other country. Unticking one also takes its clients out
+of the batches not sent yet.
+
+Beside the report, NX publishes two feeds of plain counts, signed with the
+same key. Each operator's reading counts once, and a network or shape is
+published only where at least five independent operators see it:
+
+- every hour, how each client network and region fared in the hour just
+  closed: fine, degraded or outage;
+- every day, for licensed panels only, how each protocol shape fared from
+  each network and region the day before: works, degraded or blocked, with
+  its median success.
+
+While Mode B is on, Insight asks for them every half hour. The **NX** tab
+of the **AI analysis** page shows them for your own users' networks, with
+your inbounds of each shape and the working shapes none of them has. A new
+node or inbound with too little traffic of its own for a network is placed
+in the subscription order by what the daily feed says of its shape; its
+own numbers replace that once it has them. Turning Mode B off drops the
+feeds.
+
 ## Prometheus and Grafana
 
 With a token given to the **Token for Prometheus** question at install, or
