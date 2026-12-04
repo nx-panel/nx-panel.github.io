@@ -27,8 +27,12 @@ traffic from following a fixed pattern.
 - **TLS**: required, a certificate (the node's by default) or
   [[~reality|REALITY]].
 - **Users** sign in with their **Password**.
-- **Padding scheme** (advanced) shapes the padding; leave it empty for the
-  default.
+- **Padding scheme** shapes the padding, one scheme line per line. The
+  switch under it picks **Default** (empty: the default, which follows the
+  library as it changes), or **Random**: a variant of the default made for
+  this panel, since the shared default is itself recognisable and the server
+  hands its scheme to every client. A scheme edited by hand reads as
+  **Custom**.
 - **Apps**: share links (`anytls://`), Clash apps and sing-box apps.
   Xray-based apps do not read it.
 - Can sit behind an [[protocols/ingress|ingress]]. Cannot be fronted.

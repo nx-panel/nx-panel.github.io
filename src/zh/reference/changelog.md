@@ -11,6 +11,29 @@ tags: [reference]
 
 ## 面板 {#panel}
 
+### v0.3.0 — DATE {#panel-v0-3-0}
+
+通过更新按钮安装（[[use/panel-update]]）。请先备份，并先更新面板再更新节点：本面板可与 v0.2.1
+节点配合使用，v0.3.0 节点会报告其 tailnet。如果某个模板的路由规则设置了 `fallback_delay`，请在
+更新面板后立即更新该模板的节点：本面板以 `300ms` 这样的时长发送它，v0.2.1 节点会拒绝。NX Mesh
+需要本面板。
+
+- **AI 客户端：** 助手（claude.ai 或其应用中的 Claude、ChatGPT、Claude Code、Cursor、VS Code）
+  可以通过 MCP 读取并操作面板，身份就是它所连接的账户，权限不超过该账户。在主管理员于
+  **Services → AI clients** 中开启之前它是关闭的；批量操作和配置更改会先预览，配置更改可在一小时内
+  撤销（[[use/ai-clients]]）。
+- **每个节点的 tailnet：** 节点行菜单 → **Tailnet** 显示其 tailnet 地址以及到每个对等节点的路径；
+  未设置 hostname 的 Tailscale 端点以各节点的名称加入。NX Mesh 插件运行控制服务器
+  （[[use/endpoints#tailscale]]、[[addons/mesh]]）。
+- **Xray 客户端掩码：** Xray 客户端收到的 fragment 和 noise，可按入站、按节点和为整个面板设置，并以
+  `fm` 写入分享链接（[[use/subscriptions#app-masks]]）。
+- **域前置：** 不再限制域前置的数量，也不限制一个入站可带的数量（[[use/fronting]]）。
+- **代理商：** 表单提供每个订阅路由所响应的域名，或者只提供绑定到该代理商的路由的域名
+  （[[use/resellers#a-subscription-domain-per-reseller]]）。
+- **AnyTLS：** 填充方案有 **默认** / **随机** / **自定义** 开关（[[protocols/more#anytls]]）。
+- 路由规则的 fallback delay 改为时长；通过 API 保存时遵循编辑器的规则；编辑套餐不再丢失其设备限制和
+  重置周期；API 参考列出 NX 自有协议的键（[[reference/api#own-protocols]]）。
+
 ### v0.2.1 — 2026 年 11 月 25 日 {#panel-v0-2-1}
 
 通过更新按钮安装（[[use/panel-update]]）。请先备份，并先更新面板再更新节点：本面板可与
@@ -145,6 +168,21 @@ v0.1.2 节点配合使用，它们只是缺少下面的路径计数；v0.2.0 节
 第一个稳定版本。从这个版本开始，面板可以在它的 **面板更新** 页面上自我更新（[[use/panel-update]]）。
 
 ## 节点 {#node}
+
+### v0.3.0 — DATE {#node-v0-3-0}
+
+**请先将面板更新到 v0.3.0**，再从节点页面逐个更新节点。v0.2.1 节点仍可与其配合使用，只是没有
+tailnet 报告。如果某个模板的路由规则设置了 `fallback_delay`，请同时更新面板及其节点：v0.2.1
+节点会拒绝新面板发送的时长值。
+
+- **每个节点报告自己的 tailnet：** 对每个 Tailscale 端点，报告其地址以及每个对等节点的到达方式——
+  直连或经由中继。面板在节点的 **Tailnet** 中显示这些信息，NX Mesh 据此让一个节点连接另一个节点
+  （[[use/endpoints#tailscale]]、[[addons/mesh]]）。
+- **入站修复：** Hysteria 的发送节奏和 Hysteria 2 的混淆数据包；HTTP、mixed、WebSocket、
+  HTTPUpgrade 和 ShadowTLS 的请求头与握手限制；VMess 和 VLESS 的多路复用；Shadowsocks 的 UDP。
+- **OpenVPN：** 重新协商、`tls-cipher` 和 `tls-groups` 名称、Netscape 证书类型以及静态密钥模式。
+- **出站和 DNS：** REALITY 验证失败不再拖住拨号；基于 TCP 或 TLS 的 DNS 不再卡在已断开的连接上。
+- 依赖已更新。
 
 ### v0.2.1 — 2026 年 11 月 25 日 {#node-v0-2-1}
 
