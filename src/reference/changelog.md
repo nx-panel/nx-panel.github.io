@@ -14,6 +14,40 @@ and [the node](https://github.com/nx-panel/node/releases).
 
 ## Panel
 
+### v0.3.0 — 4 December 2026 {#panel-v0-3-0}
+
+Installs from the update button ([[use/panel-update]]). Take a backup first,
+and update the panel before the nodes: this panel works with nodes on v0.2.1,
+and node v0.3.0 reports its tailnet. If a route rule in a template sets
+`fallback_delay`, update that template's nodes straight after: this panel
+sends it as a duration such as `300ms`, which a node on v0.2.1 refuses. NX
+Mesh needs this panel.
+
+- **AI clients:** an assistant — Claude in claude.ai or its apps, ChatGPT,
+  Claude Code, Cursor, VS Code — can read and run the panel through MCP, as
+  the account it is connected for and no more. It is off until a main admin
+  turns it on under **Services → AI clients**; bulk operations and config
+  changes are previewed first, and a config change can be undone for an hour
+  ([[use/ai-clients]]).
+- **Each node's tailnet:** the node's row menu → **Tailnet** shows its
+  tailnet addresses and how it reaches each peer, and a Tailscale endpoint
+  with no hostname joins under each node's name. The NX Mesh addon runs the
+  control server ([[use/endpoints#tailscale]], [[addons/mesh]]).
+- **Masks for Xray apps:** the fragment and noise Xray apps receive, set per
+  inbound, per node and for the whole panel, and sent as `fm` in share links
+  ([[use/subscriptions#app-masks]]).
+- **Fronts:** no limit on how many you add or how many one inbound carries
+  ([[use/fronting]]).
+- **Resellers:** the form offers every domain a subscription route answers
+  on, or only the domains of a route bound to that reseller
+  ([[use/resellers#a-subscription-domain-per-reseller]]).
+- **AnyTLS:** the padding scheme has a **Default** / **Random** / **Custom**
+  switch ([[protocols/more#anytls]]).
+- A route rule's fallback delay is a duration; saves through the API keep the
+  editors' rules; editing a plan no longer drops its device limit and reset
+  cycle; the API reference names the keys of NX's own protocols
+  ([[reference/api#own-protocols]]).
+
 ### v0.2.1 — 25 November 2026 {#panel-v0-2-1}
 
 Installs from the update button ([[use/panel-update]]). Take a backup first,
@@ -313,6 +347,26 @@ its **Update** page ([[use/panel-update]]).
 
 ## Node
 
+### v0.3.0 — 4 December 2026 {#node-v0-3-0}
+
+**Update the panel to v0.3.0 first**, then each node from the Nodes page. A
+node on v0.2.1 keeps working with it, without the tailnet report. If a route
+rule in a template sets `fallback_delay`, update the panel and its nodes in
+one go: a node on v0.2.1 refuses the duration the new panel sends.
+
+- **Each node reports its tailnet:** for every Tailscale endpoint, its
+  addresses and how each peer is reached, directly or through a relay. The
+  panel shows it under the node's **Tailnet**, and NX Mesh uses it to let one
+  node dial another ([[use/endpoints#tailscale]], [[addons/mesh]]).
+- **Inbound fixes:** Hysteria pacing and obfuscated Hysteria 2 packets;
+  header and handshake limits on HTTP, mixed, WebSocket, HTTPUpgrade and
+  ShadowTLS; multiplexing with VMess and VLESS; Shadowsocks UDP.
+- **OpenVPN:** renegotiation, the `tls-cipher` and `tls-groups` names, the
+  Netscape certificate type and static-key mode.
+- **Outbounds and DNS:** a failed REALITY verification no longer holds up the
+  dial, and DNS over TCP or TLS no longer stalls on a dead connection.
+- Updated dependencies.
+
 ### v0.2.1 — 25 November 2026 {#node-v0-2-1}
 
 **Update the panel to v0.2.1 first**, then each node from the Nodes page. A
@@ -465,6 +519,7 @@ updated from the panel ([[start/add-node]]).
 
 | Release | Date | Notes |
 |---|---|---|
+| NX Mesh v0.1.0 | 3 December 2026 | First release, free and open source; needs panel v0.3.0, and nodes v0.3.0 for the **Tailnet** drawer ([[addons/mesh]]) |
 | NX Insight v0.0.2 | 25 November 2026 | Needs panel v0.2.1. **Mode B**, off until turned on: hourly batches to NX and NX's report back ([[addons/insight]]); a **Settings** page for alerts, the AI model, the metrics token and the account |
 | NX Insight v0.0.1 | 23 November 2026 | First release; needs panel and nodes v0.2.0 ([[addons/insight]]) |
 | NX Shop v0.2.1 | 3 December 2026 | The admin opens inside Telegram when Shop's public address already ends with the admin's path ([[addons/shop-telegram#admin]]); `/receipts` in the bot's chat lists the receipts waiting; **🛠 Admin** in the bot's menu for a bound admin; a Telegram account that approves receipts only is told how to bind it; the pairing message names `/admin` and `/find` |

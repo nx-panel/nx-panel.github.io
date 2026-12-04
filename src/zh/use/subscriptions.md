@@ -92,6 +92,20 @@ tags: [subscriptions]
 
 应用配置文件（`.conf`、`.ovpn`）保留它们自己的文件名。
 
+## Xray 客户端掩码 {#app-masks}
+
+本页的 **Xray 客户端掩码** 为所有节点和入站统一设置 v2rayN、v2rayNG 等 Xray 应用收到的 fragment 和 noise。字段与入站上的相同（[[use/inbounds]]）：fragment 用于 vless、vmess 和 trojan 条目，noise 用于 hysteria2 条目。
+
+每一级优先于其后一级：
+
+1. 入站自己的掩码；
+2. 节点的掩码，位于节点表单的 **Xray 客户端掩码**；
+3. 本页。
+
+留空的 fragment 字段取自下一级，noise 则整体取自最近一个设置了 noise 的级别。在节点或入站上，**No fragment from above** 和 **No noise from above** 不从其后各级继承任何内容。
+
+Xray 应用通过 Xray 订阅，以及通过 vless、trojan、hysteria2 分享链接中的 `fm` 参数收到这些掩码；其他应用会忽略该参数。不会向节点发送任何内容：更改会在用户下次获取订阅时生效。
+
 ## 告诉应用的信息 {#what-apps-are-told}
 
 订阅响应还带有一些头部，许多应用无需用户打开任何内容就会显示：

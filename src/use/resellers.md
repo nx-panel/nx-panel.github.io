@@ -114,14 +114,23 @@ pick a template.
 ## A subscription domain per reseller
 
 When you have several subscription domains, **Subscription domain** decides
-which one a reseller's customers are published under. Left on the default,
-they use the first configured domain.
+which one a reseller's customers' links are published on. The list holds
+every domain a subscription route on [[use/ingress]] answers on — whatever
+its listener, and whether or not it publishes links — unless a subscription
+route there is **Bound to an account** to this reseller: then it holds that
+route's domains only, and unbinding is done on that page. A domain bound to
+another reseller is never offered.
+
+Left on the default, links use the shared subscription domain, and the
+reseller's customers are answered on every subscription domain except a
+route bound to another reseller with **Its own customers only** on.
+Choosing a domain changes where links are published, not where they are
+answered.
 
 Only the main admin sets this. A domain is what gets blocked as a unit, so
 choosing one is choosing whose customers go down together. If you remove a
-domain a reseller was on, its customers move to the first configured domain.
+domain a reseller was on, its customers move to the shared domain.
 See [[use/subscriptions]].
-
 ## Its own addresses and look
 
 On [[use/ingress]] the main admin can give a reseller addresses of its own:

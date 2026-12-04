@@ -19,7 +19,9 @@ tags: [protocols]
 
 - **TLS**：必需，使用证书（默认为节点证书）或 [[~reality|REALITY]]。
 - **用户** 用自己的 **密码** 登录。
-- **Padding scheme**（高级）控制填充方式；留空使用默认值。
+- **Padding scheme** 控制填充方式，每行一条方案。下方的开关可选 **默认**（留空：使用默认值，并随库的更新而变化）或
+  **随机**：为本面板生成的默认值变体，因为共用的默认值本身就可被识别，而服务器会把方案发给每个客户端。手动编辑过的方案显示为
+  **自定义**。
 - **应用**：分享链接（`anytls://`）、Clash 应用和 sing-box 应用。Xray 客户端不读取它。
 - 可以放在 [[protocols/ingress|ingress]] 后面。不能被前置。
 
@@ -59,9 +61,9 @@ tags: [protocols]
 Telegram 自己的代理协议，供 Telegram 应用使用。它只承载 Telegram 流量。
 
 - 每个账户都有自己的密钥（secret），因此用户分别计量、分别限制。
-- **FakeTLS site**：连接所模仿的真实 HTTPS 网站。Telegram 应用会发送它的名称，每个用户的 secret 中也包含它。请选择节点能够访问、且对你的用户没有被封锁的网站；留空即 `www.cloudflare.com`。修改它会改变所有用户的 secret。
-- **Probe fallback address** 和 **port**（高级）：非 Telegram 的连接（例如探测器或浏览器）会被转发到这里，使该端口的表现与 FakeTLS 网站一致。留空即 FakeTLS 网站本身；只有当该网站在节点上无法解析时才需要填写地址。这不是面板的[[use/fronting|域前置]]，MTProxy 无法使用后者。
-- 其余高级字段用于调整连接处理。
+- **FakeTLS site**（`faketls_host`）：连接所模仿的真实 HTTPS 网站。Telegram 应用会发送它的名称，每个用户的 secret 中也包含它。请选择节点能够访问、且对你的用户没有被封锁的网站；留空即 `www.cloudflare.com`。修改它会改变所有用户的 secret。
+- **Probe fallback address** 和 **port**（高级；`domain_fronting_host` 和 `domain_fronting_port`）：非 Telegram 的连接（例如探测器或浏览器）会被转发到这里，使该端口的表现与 FakeTLS 网站一致。留空即 FakeTLS 网站本身；只有当该网站在节点上无法解析时才需要填写地址。这不是面板的[[use/fronting|域前置]]，MTProxy 无法使用后者。
+- 其余高级字段用于调整连接处理。每个字段的 JSON 键见 [[reference/api#own-mtproxy]]。
 - **应用**：Telegram。每个用户会在订阅页面上得到一条 `tg://proxy` 链接，并带有 **在 Telegram 中打开** 按钮；用户的 **QR / Links** 对话框和导出中也有它。代理应用无法使用它，因此它不会出现在订阅本身中。
 - 没有用户的入站不会提供服务。
 

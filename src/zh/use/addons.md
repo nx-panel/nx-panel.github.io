@@ -1,7 +1,7 @@
 ---
 title: "扩展页面"
 description: "在面板的扩展页面注册、安装、更新、暂停和移除插件，并批准每个插件可以做什么。"
-order: 32
+order: 33
 group: services
 tags: [addons]
 ---

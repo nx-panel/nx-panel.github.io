@@ -158,6 +158,11 @@ as a new device, so use a reusable key (ephemeral or not); a one-off key that
 was already used needs a new one. A new tag, auth key or control server also
 starts a new login, as a new device.
 
+To run the control server yourself, use the [[mesh|NX Mesh]] addon: it makes
+this endpoint for you. A tailscale endpoint with no **Hostname** joins under
+each node's own name. The node's row menu → **Tailnet** shows the node's
+tailnet addresses and how it reaches each peer.
+
 ## App config files
 
 WireGuard, OpenVPN and OpenConnect users import a file rather than a link. The

@@ -46,6 +46,178 @@ curl -s https://panel.example.com:28431/api/v1/users?limit=5 \
   -H "Authorization: Bearer $TOKEN"
 ```
 
+## پیکربندی پروتکل‌های خود NX {#own-protocols}
+
+`config` هر اینباند، اوتباند یا اندپوینت گزینه‌های `type` آن را نگه می‌دارد،
+همان JSON که زبانه‌ی JSON فرم نشان می‌دهد. پروتکل‌های زیر مال خود NX هستند، پس هیچ
+مستند دیگری کلیدهایشان را نام نمی‌برد: این‌جا هر کلید با فیلدی که در فرم پنل دارد
+آمده است. کلیدی که *فقط JSON* خورده
+فیلدی ندارد: آن را در زبانه‌ی JSON فرم یا از طریق API بنویسید. کار هر فیلد در
+[[protocols/more]] آمده است.
+
+- اینباند گزینه‌های listen که هر اینباندی دارد (`listen`، `listen_port` و بقیه)
+  را هم می‌گیرد، و اوتباند `server`، `server_port` و گزینه‌های dial که هر
+  اوتباندی دارد.
+- در اینباندی که کاربر دارد، پنل وقتی اینباند را به نود می‌فرستد `users` را از
+  حساب‌هایی که اینباند به آن‌ها سرویس می‌دهد می‌سازد؛ فهرست `users` در `config`
+  به کار نمی‌رود.
+
+### اینباند MTProxy (`mtproxy`) {#own-mtproxy}
+
+| کلید | در فرم |
+|---|---|
+| `faketls_host` | FakeTLS site |
+| `domain_fronting_host` | Probe fallback address |
+| `domain_fronting_port` | Probe fallback port |
+| `domain_fronting_proxy_protocol` | Probe fallback PROXY protocol |
+| `prefer_ip` | Prefer IP |
+| `idle_timeout` | Idle timeout |
+| `throttle_max_connections` | Max connections (throttle) |
+| `doppelganger_urls` | Doppelganger URLs |
+| `doppelganger_each` | Doppelganger interval |
+| `doppelganger_per_raid` | Doppelganger per raid |
+| `doppelganger_drs` | Doppelganger DRS |
+| `concurrency` | *فقط JSON* |
+| `auto_update` | *فقط JSON* |
+| `allow_fallback_on_unknown_dc` | *فقط JSON* |
+| `tolerate_time_skewness` | *فقط JSON* |
+| `handshake_timeout` | *فقط JSON* |
+| `throttle_check_interval` | *فقط JSON* |
+
+- `faketls_host` کلید خود پنل است: در secret هر کاربر قرار می‌گیرد و هرگز
+  به نود فرستاده نمی‌شود. خالی یا نبودنش یعنی `www.cloudflare.com`.
+- `domain_fronting_host`، `domain_fronting_port` و
+  `domain_fronting_proxy_protocol` می‌گویند اتصالی که تلگرام نیست، مثل یک
+  پویشگر یا مرورگر، به کجا فرستاده شود تا پورت مثل سایت FakeTLS جواب بدهد. این
+  [[use/fronting|دامین فرانتینگ]] پنل نیست. میزبان خالی یعنی سایت FakeTLS و پورت
+  خالی یعنی 443.
+
+### اینباند و اوتباند Mieru (`mieru`) {#own-mieru}
+
+| کلید | فرم اینباند | فرم اوتباند |
+|---|---|---|
+| `listen_ports` | Listen port ranges | — |
+| `server_ports` | — | Server port ranges |
+| `transport` | Transport | Transport |
+| `username` | — | Username |
+| `password` | — | Password |
+| `multiplexing` | — | Multiplexing |
+| `traffic_pattern` | Traffic pattern | *فقط JSON* |
+| `user_hint_is_mandatory` | User hint is mandatory | — |
+
+### اینباند و اوتباند Sudoku (`sudoku`) {#own-sudoku}
+
+| کلید | فرم اینباند | فرم اوتباند |
+|---|---|---|
+| `key` | Key | Key |
+| `aead_method` | AEAD method | AEAD method |
+| `table_type` | Table type | Table type |
+| `padding_min` | Padding min | Padding min |
+| `padding_max` | Padding max | Padding max |
+| `enable_pure_downlink` | Pure downlink | Pure downlink |
+| `handshake_timeout` | Handshake timeout (s) | — |
+| `http_mask_mode` | HTTP mask mode | — |
+| `path_root` | HTTP mask path root | — |
+| `disable_http_mask` | Disable HTTP mask | — |
+| `fallback` | Fallback (host:port) | — |
+| `http_mask` | — | *فقط JSON* |
+| `custom_table` | *فقط JSON* | *فقط JSON* |
+| `custom_tables` | *فقط JSON* | *فقط JSON* |
+
+- `http_mask` در اوتباند بلوکی است از `enabled`، `mode`، `host`، `path_root` و `multiplex`.
+
+### اینباند و اوتباند TrustTunnel (`trusttunnel`) {#own-trusttunnel}
+
+| کلید | فرم اینباند | فرم اوتباند |
+|---|---|---|
+| `username` | — | Username |
+| `password` | — | Password |
+| `network` | Network | *فقط JSON* |
+| `quic` | — | QUIC |
+| `congestion_controller` | Congestion controller | Congestion controller |
+| `cwnd` | CWND | CWND |
+| `health_check` | — | Health check |
+| `multiplex` | — | *فقط JSON* |
+
+- `multiplex` در اوتباند بلوکی است از `enabled`، `max_connections`، `min_streams` و `max_streams`.
+
+### اینباند SSH (`ssh`) {#own-ssh}
+
+| کلید | در فرم |
+|---|---|
+| `host_key` | Host key (list) |
+| `host_key_path` | Host key path (list) |
+| `max_auth_tries` | Max auth tries |
+| `server_version` | Server version banner |
+| `fallback` | *فقط JSON* |
+
+- `fallback` یک سرور SSH واقعی است که ورودی‌ای که کاربر پنل نیست به آن سپرده
+  می‌شود: `server` و `server_port` آن (خالی یعنی 22)، گزینه‌های dial، و `ca`،
+  `issue_ca`، `host_key`، `host_key_path`، `host_key_algorithms` و
+  `client_version`.
+
+### اوتباند MASQUE (`masque`) {#own-masque}
+
+| کلید | در فرم |
+|---|---|
+| `profile.id` | Profile ID |
+| `profile.auth_token` | Auth token |
+| `profile.license` | WARP+ licence key |
+| `profile.recreate` | Recreate profile |
+| `profile.detour` | Profile detour (outbound) |
+| `name` | Interface name |
+| `use_http2` | HTTP/2 mode |
+| `use_ipv6` | Use IPv6 |
+| `allowed_ips` | Allowed IPs |
+| `congestion_controller` | Congestion controller |
+| `cwnd` | CWND |
+| `tls.insecure` | Allow insecure TLS |
+| `system` | *فقط JSON* |
+| `udp_timeout` | *فقط JSON* |
+| `udp_keepalive_period` | *فقط JSON* |
+| `udp_initial_packet_size` | *فقط JSON* |
+| `reconnect_delay` | *فقط JSON* |
+| `tls.cipher_suites` | *فقط JSON* |
+| `tls.curve_preferences` | *فقط JSON* |
+| `tls.fragment` | *فقط JSON* |
+| `tls.fragment_fallback_delay` | *فقط JSON* |
+| `tls.record_fragment` | *فقط JSON* |
+| `tls.kernel_tx` | *فقط JSON* |
+| `tls.kernel_rx` | *فقط JSON* |
+
+- `profile.private_key` پذیرفته و نادیده گرفته می‌شود: اوتباند کلید خودش را ثبت می‌کند.
+
+### اندپوینت سرور OpenConnect (`openconnect-server`) {#own-openconnect-server}
+
+| کلید | در فرم |
+|---|---|
+| `listen` | Listen address |
+| `listen_port` | Listen port |
+| `address` | Client IP pool (CIDR) |
+| `tls.certificate` | TLS certificate (PEM text) |
+| `tls.key` | TLS private key (PEM text) |
+| `tls.alpn` | ALPN |
+| `tls.min_version` | Min TLS version |
+| `tls.max_version` | Max TLS version |
+| `tls.cipher_suites` | TLS 1.2 cipher suites |
+| `dns` | Pushed DNS servers |
+| `default_domain` | Search domain |
+| `routes` | Split-include routes |
+| `mtu` | MTU |
+| `dpd_interval` | DPD/keepalive (seconds) |
+| `system` | *فقط JSON* |
+| `name` | *فقط JSON* |
+
+- `tls` همان بلوک TLS است که هر اینباند TLS دارد؛ فرم کلیدهای بالا را ارائه می‌دهد.
+
+### کلیدهایی که NX به پروتکل‌های دیگر اضافه می‌کند {#own-keys-on-other-protocols}
+
+| کلید | نوع | در فرم |
+|---|---|---|
+| `listen_ports` | اینباند `hysteria`، `hysteria2` | Port hopping ranges |
+| `decryption` | اینباند `vless` | VLESS Encryption ← Server string ([[protocols/vless-encryption]]) |
+| `encryption` | اوتباند `vless` | VLESS Encryption |
+
 ## مسیرها {#routes}
 
 <NxApi />

@@ -68,6 +68,7 @@ A node can have two kinds of problem, and the list keeps them apart:
 | **Link addresses** | the public addresses users' links name, when they differ from **Address**. See below. |
 | **Remark** | a note shown under the name |
 | **Fallback certificate** | used by this node's TLS inbounds that end up with no certificate of their own. See [[use/certificates]]. |
+| **Masks for Xray apps** | the fragment and noise Xray apps receive for this node's inbounds, under each inbound's own and over the panel's. See [[use/subscriptions#app-masks]]. |
 | **Traffic multiplier** | users' traffic on this node is multiplied by this before it counts against their quota. `2` counts double, `0.5` half. |
 | **Periodic usage limit** | caps the node's own traffic per week, month or year. See below. |
 
