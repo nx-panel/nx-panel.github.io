@@ -520,6 +520,7 @@ updated from the panel ([[start/add-node]]).
 | Release | Date | Notes |
 |---|---|---|
 | NX Mesh v0.1.0 | 3 December 2026 | First release, free and open source; needs panel v0.3.0, and nodes v0.3.0 for the **Tailnet** drawer ([[addons/mesh]]) |
+| NX Insight v0.0.5 | 4 December 2026 | Needs panel v0.2.1. Mode B shares only the countries ticked on the **NX network** page, of Iran, Russia and China; NX's two feeds — hourly, how each client network and region fared, and daily, for licensed panels, how each protocol shape fared — in the **NX** tab of the AI analysis page; a node or inbound with too little traffic of its own for a network is placed in the subscription order by the daily feed ([[addons/insight]]) |
 | NX Insight v0.0.2 | 25 November 2026 | Needs panel v0.2.1. **Mode B**, off until turned on: hourly batches to NX and NX's report back ([[addons/insight]]); a **Settings** page for alerts, the AI model, the metrics token and the account |
 | NX Insight v0.0.1 | 23 November 2026 | First release; needs panel and nodes v0.2.0 ([[addons/insight]]) |
 | NX Shop v0.2.1 | 3 December 2026 | The admin opens inside Telegram when Shop's public address already ends with the admin's path ([[addons/shop-telegram#admin]]); `/receipts` in the bot's chat lists the receipts waiting; **🛠 Admin** in the bot's menu for a bound admin; a Telegram account that approves receipts only is told how to bind it; the pairing message names `/admin` and `/find` |
