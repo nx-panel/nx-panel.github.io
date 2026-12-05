@@ -43,7 +43,7 @@ say how many accounts they will reach before you confirm.
 | Enable, Disable | **Enable**, **Disable** | |
 | Reset used traffic | **Reset traffic** | **Reset traffic of the current filter…** |
 | Forget registered devices | **Reset devices** | |
-| Add days or traffic | **Extend and gift** | **Extend and gift the current filter…** |
+| Add time or traffic | **Extend and gift** | **Extend and gift the current filter…** |
 | Set limits | **Set limits** | |
 | Limit which configs accounts get | **Allowed configs** | |
 | Hand to another owner | **Change owner** | |
@@ -74,21 +74,26 @@ configuration keep working.
 
 ### Extend and gift
 
-Adds days to the expiry and traffic to the volume:
+Adds time to the expiry and traffic to the volume:
 
-- **Add days**: up to ten years either way. A negative number takes days
-  back.
+- **Add time**: in **Days** (up to ten years) or **Months** (up to 120),
+  either way. A negative number takes time back. A month lands on the same
+  day of the month, or on the last day of a shorter one (31 January plus one
+  month is 28 February), counted in the **Calendar** you pick: Gregorian or
+  Persian. A plan that has not started yet takes days only; months skip it
+  and report it.
 - **Add traffic**: in GB. A negative number takes traffic back.
 - **Count expired accounts from today**: with this ticked, an account that
-  ran out ten days ago and is given 30 days gets 30 days from today, not 20.
+  ran out ten days ago and is given 30 days gets 30 days from today, not 20. The same goes for months.
   Accounts that have not expired still add to their own date.
+- **Zero the usage as well**: also sets the accounts' used traffic back to
+  zero, as **Reset traffic** does, so renewing a period is one step. The
+  accounts are picked once, before anything changes: one that leaves the
+  filter because of the time just added is still reset.
 
-Days need an expiry to move and traffic needs a volume to raise. An account
+Time needs an expiry to move and traffic needs a volume to raise. An account
 that never expires, or has unlimited traffic, is skipped for that part and
 reported.
-
-Programs using the panel's API can also add calendar months (see
-[[reference/api]]).
 
 ### Set limits
 

@@ -283,8 +283,26 @@ its **CSV** button downloads the split as a spreadsheet.
 
 ## Renewing an account
 
-To renew, edit the account and move its **Expiry** or raise its **Volume**, or
-use **Extend and gift** to add days or traffic to one or many accounts (see
+To renew one account, open its row menu (**⋮**) and choose **Renew**. The
+dialog shows when the account ends and how much it has used, and takes:
+
+- **Add time**: a number of **Days** or calendar **Months**, counted from
+  today for an account that has run out and added to its date for one that
+  still has time. A month lands on the same day of the month (the 31st on
+  the last day of a shorter month), in the **Calendar** you pick: Gregorian
+  or Persian. For a plan that starts at the first connection and has not
+  started yet, only days are offered, and they lengthen the plan.
+- **Add traffic**: in GB, added to the volume.
+- **Zero the usage as well**: the current cycle's used traffic starts again
+  from zero; the lifetime totals stay.
+
+An account that never expires has no days to renew, and one with unlimited
+traffic has no traffic to add; the dialog switches those fields off. An
+account the panel had switched off for its date or its volume is back on as
+soon as the renewal is saved.
+
+You can also edit the account and move its **Expiry** or raise its
+**Volume**, or use **Extend and gift** to renew many accounts at once (see
 [[use/user-operations]]). An account the panel switched off for its date or
 its volume comes back on by itself within a minute once it is within its
 limits again.
