@@ -542,6 +542,7 @@ updated from the panel ([[start/add-node]]).
 | Notifier v0.3.0 | 9 October 2026 | |
 | Notifier v0.2.0 | 4 October 2026 | |
 | Notifier v0.1.0 | 4 October 2026 | First release |
+| nx-migrate v0.1.4 | 11 December 2026 | Users keep the date they were created in the old panel (every panel except Hiddify, and older 3x-ui and x-ui versions that record none); a Marzban or PasarGuard date written without a time zone no longer stops the user list from being read; the wizard ships its own Persian font; Go 1.27.5 with security fixes ([[start/migrate]]) |
 | nx-migrate v0.1.3 | 25 November 2026 | Package updates and small fixes found by a linter ([[start/migrate]]) |
 | nx-migrate v0.1.2 | 22 November 2026 | Works with panel 0.1.1 and later. The old panel's subscription addresses (3x-ui's random path on port 2096, s-ui's and x-ui's path, Marzban's prefix) can become redirects in NX's Addresses, so customers' existing links keep working; they are off unless ticked, since they change NX's own addresses. An account or admin NX already has is reported as existing rather than failed; Go 1.27.4 and SQLite driver updates ([[start/migrate]]) |
 | nx-migrate v0.1.1 | 5 November 2026 | Works with panel 0.1.1. Users keep the inbounds they had (all panels except Hiddify, Marzneshin and Remnawave); PasarGuard's WireGuard comes across; Hysteria2 obfuscation, 3x-ui weekly renewals and Hiddify's reset cycle are carried; nodes are switched off during a transfer by default only on a panel with no users ([[start/migrate]]) |
