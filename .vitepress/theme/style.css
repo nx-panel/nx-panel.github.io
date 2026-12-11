@@ -28,8 +28,12 @@
   --vp-c-tip-1: var(--vp-c-brand-1);
   --vp-c-tip-soft: var(--vp-c-brand-soft);
 
-  --vp-font-family-base: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC',
-    'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', Vazirmatn, sans-serif;
+  /* Vazirmatn first: its unicode-range (fonts.css) holds it to Arabic script,
+     so Latin and Chinese never reach it, and Persian on a page in another
+     language (the language menu's "فارسی") is not taken by Segoe UI, which
+     has Arabic glyphs, on Windows. */
+  --vp-font-family-base: Vazirmatn, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
   --vp-font-family-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
 
   --vp-home-hero-name-color: var(--vp-c-brand-3);
