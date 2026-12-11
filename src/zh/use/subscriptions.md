@@ -94,11 +94,11 @@ tags: [subscriptions]
 
 ## Xray 客户端掩码 {#app-masks}
 
-本页的 **Xray 客户端掩码** 为所有节点和入站统一设置 v2rayN、v2rayNG 等 Xray 应用收到的 fragment 和 noise。字段与入站上的相同（[[use/inbounds]]）：fragment 用于 vless、vmess 和 trojan 条目，noise 用于 hysteria2 条目。
+本页的 **Xray 客户端掩码** 为所有节点和入站统一设置 v2rayN、v2rayNG 等 Xray 应用收到的 fragment 和 noise。字段与入站上的相同（[[use/inbounds]]）：fragment 用于 vless、vmess 和 trojan 条目，noise 用于 hysteria2 和 WireGuard 条目。
 
 每一级优先于其后一级：
 
-1. 入站自己的掩码；
+1. 入站自己的掩码，或 WireGuard 端点自己的 noise（[[use/endpoints#app-noise]]）；
 2. 节点的掩码，位于节点表单的 **Xray 客户端掩码**；
 3. 本页。
 

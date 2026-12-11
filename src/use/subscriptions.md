@@ -142,11 +142,13 @@ App config files (`.conf`, `.ovpn`) keep their own file names.
 **Masks for Xray apps** on this page sets the fragment and the noise that Xray
 apps such as v2rayN and v2rayNG receive, for every node and inbound at once.
 The fields are the ones an inbound has ([[use/inbounds]]): the fragment applies
-to vless, vmess and trojan entries, the noise to hysteria2 entries.
+to vless, vmess and trojan entries, the noise to hysteria2 and WireGuard
+entries.
 
 Each level wins over the one after it:
 
-1. the inbound's own masks;
+1. the inbound's own masks, or a WireGuard endpoint's own noise
+   ([[use/endpoints#app-noise]]);
 2. the node's, under **Masks for Xray apps** in the node form;
 3. this page.
 

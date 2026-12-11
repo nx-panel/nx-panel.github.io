@@ -140,11 +140,12 @@ Clash، sing-box و Xray از آن ساخته می‌شوند، هر کدام د
 **ماسک‌های اپ‌های Xray** در این صفحه fragment و noise را تعیین می‌کند که اپ‌های
 Xray مثل v2rayN و v2rayNG دریافت می‌کنند، برای همه‌ی نودها و اینباندها با هم.
 فیلدها همان فیلدهای اینباند هستند ([[use/inbounds]]): fragment روی ورودی‌های
-vless، vmess و trojan اعمال می‌شود و noise روی ورودی‌های hysteria2.
+vless، vmess و trojan اعمال می‌شود و noise روی ورودی‌های hysteria2 و WireGuard.
 
 هر سطح بر سطح بعدی غلبه می‌کند:
 
-1. ماسک‌های خود اینباند؛
+1. ماسک‌های خود اینباند، یا noise خود اندپوینت WireGuard
+   ([[use/endpoints#app-noise]])؛
 2. ماسک‌های نود، زیر **ماسک‌های اپ‌های Xray** در فرم نود؛
 3. همین صفحه.
 

@@ -138,10 +138,16 @@ On the **Basic** tab:
     `tlshello`, `100-200` and `10-20`. Without a fragment here, turning on
     **Fragment ClientHello** on the TLS tab sends Xray apps those defaults.
   - On hysteria2, **Noise packets** are sent before the connection, one per
-    line: `rand 10-20` (random bytes, up to 1452), `str text`, `hex 0a0b` or
-    `base64 AAEC`, each with an optional delay in milliseconds after it, such
-    as `rand 10-20 10-16`. A share link carries noise only when the inbound
-    has no port hopping.
+    line: `rand 10-20` (random bytes, up to 1452), `str text`, `hex 0a0b`,
+    `base64 AAEC` or `exp`, each with an optional delay in milliseconds after
+    it, such as `rand 10-20 10-16`. An `exp` packet is built again on every
+    send from tags: `<b 0xc0ff>` bytes, `<r 16-32>` random bytes, `<rc 8>`
+    letters, `<rd 4>` digits, `<t>` the time, `<c>` a counter and `<n>` a
+    nonce, such as `exp <b 0xc0><r 16-32><t> 5`. It needs an Xray client from
+    26.9.30 on. **Noise again after silence** (seconds, such as `10-20`) sends the
+    noise again before a packet that follows a pause that long. A share link
+    carries noise only when the inbound has no port hopping. A WireGuard
+    endpoint takes the same noise ([[use/endpoints#app-noise]]).
 
   A node and the panel can set the same masks for every inbound under them
   ([[use/subscriptions#app-masks]]). What is set here wins: a fragment field

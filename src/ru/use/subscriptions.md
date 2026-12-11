@@ -153,11 +153,12 @@ tags: [subscriptions]
 **Маски для приложений Xray** на этой странице задают fragment и noise, которые
 получают приложения Xray, такие как v2rayN и v2rayNG, сразу для всех узлов и
 инбаундов. Поля те же, что у инбаунда ([[use/inbounds]]): fragment применяется к
-записям vless, vmess и trojan, noise — к записям hysteria2.
+записям vless, vmess и trojan, noise — к записям hysteria2 и WireGuard.
 
 Каждый уровень важнее следующего:
 
-1. собственные маски инбаунда;
+1. собственные маски инбаунда или собственный noise эндпоинта WireGuard
+   ([[use/endpoints#app-noise]]);
 2. маски узла, в поле **Маски для приложений Xray** формы узла;
 3. эта страница.
 

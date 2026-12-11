@@ -48,6 +48,14 @@ tags: [protocols]
 
 选项和客户端应用见 [[protocols/wireguard]]。
 
+### Xray 应用的 noise {#app-noise}
+
+v2rayN、v2rayNG 等 Xray 应用可以在 WireGuard 隧道的第一个数据包之前发送垃圾数据包，使流量不以过滤器能识别的 WireGuard 握手开头。节点会丢弃它们，因为它们不是 WireGuard 消息，所以服务端无需任何设置。
+
+在端点 **Basic** 选项卡的 **Masks for Xray apps** 下设置。各行与入站相同（[[use/inbounds]]）：`rand`、`str`、`hex`、`base64` 和 `exp`，另有 **Noise again after silence**。WireGuard 每 25 秒发送一次 keepalive，所以 25 或更大的值永远不会触发。端点的 noise 优先于节点和面板的（[[use/subscriptions#app-masks]]）；**No noise from above** 不从它们继承任何内容。
+
+只有 Xray 订阅携带这些 noise。`.conf` 文件、WireGuard 链接以及 sing-box 和 Clash 应用都没有放它的位置。
+
 ## OpenVPN 和 OpenConnect {#openvpn-and-openconnect}
 
 `openvpn-server` 或 `openconnect-server` 端点通过账户名和密码验证每个用户。两者都提供 TLS，因此像 TLS 入站一样需要证书：在 **TLS 证书**中选择节点证书、[[use/certificates]] 中已存储的证书，或端点自带的证书。
