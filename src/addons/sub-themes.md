@@ -34,6 +34,12 @@ sub-themes/
 - Other files in the directory are served at `{{ .AssetBase }}/<name>`:
   `<link rel="stylesheet" href="{{ .AssetBase }}/style.css">`. Files whose
   name starts with a dot are never served.
+- `{{ .AssetBase }}/vazirmatn.woff2` always answers: the theme's own file of
+  that name, or else the Vazirmatn the panel ships (variable weight, SIL OFL
+  1.1). The built-in pages load their Persian face from there, so it never
+  depends on Google Fonts; a theme can do the same with an `@font-face`
+  limited to Arabic script (`unicode-range: U+0600-06FF, U+0750-077F,
+  U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F`).
 - The directory's name is the theme's name in the panel: letters, digits,
   `.`, `_` and `-`, up to 64 characters.
 - A literal `<title>` names the theme in the panel's picker. A title with a
