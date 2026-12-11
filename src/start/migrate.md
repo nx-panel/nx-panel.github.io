@@ -127,6 +127,10 @@ link.
   default only when your NX panel has no users yet. On a panel that already
   has users it is unticked, and ticking it shows how many would be
   disconnected until the transfer ends.
+- **Creation dates.** A user keeps the date it was created in the old panel,
+  shown under **Dates** on its row menu in NX (see [[use/users]]). Hiddify
+  records no such date, and neither do older versions of 3x-ui and the x-ui
+  line; those users are dated the day of the transfer.
 - **Admin passwords cannot be moved.** Imported admins get a generated password,
   shown once on the last page and saved nowhere. Write it down.
 

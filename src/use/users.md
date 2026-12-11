@@ -281,6 +281,15 @@ a connection would match; see [[use/routing]]). **Usage by node** takes the
 same windows as a node's per-user usage, a whole **Month** among them, and
 its **CSV** button downloads the split as a spreadsheet.
 
+**Dates** on the same menu gathers the account's timeline in one place: when
+it was created, when it was last edited, when its plan started, when it
+expires, its next usage reset, when it was last online, when an app last
+fetched its subscription (with the app and its address) and when its
+subscription link was last opened. Each is shown as a date in the panel's
+timezone and as how long ago it was. Traffic and subscription fetches are not
+edits, so they do not move **Last edited**. An account moved from another
+panel keeps the creation date it had there (see [[start/migrate]]).
+
 ## Renewing an account
 
 To renew one account, open its row menu (**⋮**) and choose **Renew**. The
