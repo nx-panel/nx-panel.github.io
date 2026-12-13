@@ -36,6 +36,17 @@ the bound Telegram account is the key. Keep it as safe as your Shop account,
 and unpair a Telegram account you no longer control.
 :::
 
+## The group's commands {#group-commands}
+
+Send these in your admins' group, by an approver:
+
+| Command | Where | What it does |
+| --- | --- | --- |
+| `/receipts` | the topic for receipts | Receipts are posted there, and the group is the shop's group |
+| `/tickets` | a topic of that group | Support tickets are posted there ([[shop-support#tickets]]) |
+| `/sales` | a topic of that group | A message per sale goes there ([[shop-support#group-reports]]) |
+| `/errors` | a topic of that group | A message per failed order goes there |
+
 ## The admin inside Telegram {#the-admin-inside-telegram}
 
 Send `/admin` to the bot. Its answer has **Open the admin**, which opens Shop's

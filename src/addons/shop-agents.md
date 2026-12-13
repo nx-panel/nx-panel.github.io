@@ -39,6 +39,27 @@ level and a **tag**. An empty tag takes the customer's name. The customer is
 an agent at once. Ending the agency makes it an ordinary customer again; it
 keeps its wallet and its services.
 
+## Applying {#applying}
+
+Switch on **Settings → Take agency applications** and the main shop's
+customers see **🤝 Apply for agency** in the bot (and on the web app's
+**Wallet** page). A few lines about themselves become an application; your
+group is told. On **Agents**, approve it with a level or turn it down. The
+customer is told either way.
+
+## End date and monthly minimum {#terms}
+
+- **An end date** per agent: the agent is told a week before and on the day,
+  and then the agency ends.
+- **A monthly minimum** per level, in your shop's currency: on the first
+  day of each month Shop measures each agent of the level on the month
+  before. One month short, the agent is warned; a second month short in a
+  row, the level's action applies: **End the agency** or **Move down a
+  level**.
+
+An agency that ends this way, if the agent is a seller, switches its
+storefront off; its money stays in its wallet ([[shop-storefronts]]).
+
 ## What an agent sees
 
 - **In the bot**, the menu has **Agent panel**: its level, its tag, its
