@@ -110,6 +110,7 @@ does is operated from it.
 | **Receipts** | Card-to-card receipts to approve or reject, the same queue as the Telegram topic. |
 | **Customers** | Find a customer by name, Telegram id, email or phone; edit details, credit or pay out their wallet, read their statement, place an order for them; **Cancel**, **Resume** or **Delete** a service; delete the customer ([[shop#cancel-and-delete]]). |
 | **Agents** | Levels and agents ([[shop-agents]]). |
+| **Storefronts** | Your agents' own shops: their bot, prices, brand and admin, and whose money they take ([[shop-storefronts]]). |
 | **Reports** | Sales per period and currency, new against renewal, the renewal rate, top products and agents, what promotions and refunds cost, what the wallets hold. |
 | **Products** | Categories; new services from a panel plan, which may be sold as a renewal too; renewals (by days or calendar months, with optional traffic and cycle reset), extra traffic; prices per currency; take one off sale, or delete it ([[shop#categories]], [[shop#renewing-from-a-plan]]). |
 | **Payment methods** | Cards, gateways with their health, payment settings, the bank-SMS address and secret, exchange rates ([[shop-payments]]). |
@@ -223,6 +224,13 @@ is back, and is *Refunded* once all of it is.
 is archived instead: it is off sale and out of the list, under **Archive**
 below it, and **Restore** brings it back. Automatic renewals set to it stop,
 and their customers are told.
+
+A product belongs to the panel Shop was registered with when it was made. If
+Shop is later registered with another panel (a new install of the panel
+counts as another, even on the same server; a panel moved with its backup
+does not), the product is marked *another panel's, not sold*: customers do not see it, and no order or payment
+is taken for it, since its account could not be made. To sell it on the
+panel Shop is registered with now, make the product again.
 
 ### A customer {#a-customer}
 

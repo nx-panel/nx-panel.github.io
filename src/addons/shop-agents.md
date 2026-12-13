@@ -15,7 +15,8 @@ of Shop's admin.
 
 An agent lives in Shop only. It is not a [[~reseller]] on the panel and has
 no panel account. If you want a reseller who logs in to the panel and
-manages its own users there, see [[use/resellers]].
+manages its own users there, see [[use/resellers]]. An agent who sells under
+its own bot, brand and prices gets a storefront ([[shop-storefronts]]).
 
 ## Levels
 
