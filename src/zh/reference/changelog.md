@@ -287,6 +287,7 @@ tailnet 报告。如果某个模板的路由规则设置了 `fallback_delay`，�
 | NX Insight v0.0.5 | 2026 年 12 月 4 日 | 需要面板 v0.2.1。模式 B 只发送在 **NX 网络** 页面勾选的国家（伊朗、俄罗斯、中国中的若干个）；NX 的两个数据源——每小时各客户端网络和地区的状况，以及每天（仅限有许可证的面板）各协议形态的状况——显示在 AI 分析页面的 **NX** 选项卡中；对某网络自身流量不足的节点或 inbound，按每日数据源在订阅顺序中排位（[[addons/insight]]） |
 | NX Insight v0.0.2 | 2026 年 11 月 25 日 | 需要面板 v0.2.1。**Mode B**，开启前保持关闭：每小时向 NX 发送批次并取回 NX 的报告（[[addons/insight]]）；新增 **设置** 页面，用于告警、AI 模型、metrics 令牌和账户 |
 | NX Insight v0.0.1 | 2026 年 11 月 23 日 | 首个版本；需要面板和节点 v0.2.0（[[addons/insight]]） |
+| NX Shop v0.3.0 | 尚未发布 | 店铺：代理以自己的 Telegram 机器人、名称、颜色、标志和价格销售你的商品，拥有自己的后台和网页应用（`/s/<slug>/app/` 或自有域名）；其客户要么付款到代理自己的银行卡和网关、从其预付钱包扣除批发价，要么付款到你的、利润进入其钱包（[[addons/shop-storefronts]]）。一个机器人只服务一个店铺：其他店铺已在用的令牌会被拒绝。在 Shop 注册到其他面板时创建的商品不再出售（[[addons/shop#a-product]]） |
 | NX Shop v0.2.1 | 2026 年 12 月 3 日 | 即使 Shop 的公开地址已以管理后台路径结尾，管理后台也能在 Telegram 内打开（[[addons/shop-telegram#admin]]）；在机器人聊天中发送 `/receipts` 会列出待审收据；已绑定的管理员在机器人菜单中有 **🛠 管理**；只审核收据的 Telegram 账户会收到如何绑定的说明；绑定消息会介绍 `/admin` 和 `/find` |
 | NX Shop v0.2.0 | 2026 年 12 月 3 日 | 商品分类（[[addons/shop#categories]]）；套餐也可作为续费出售并带上其限制（[[addons/shop#renewing-from-a-plan]]）；取消、恢复和删除服务，可全额、按比例或指定金额退款，部分退款，商品归档，删除客户（[[addons/shop#cancel-and-delete]]）；Telegram 中的管理员：绑定到管理员账户、迷你应用形式的管理后台、`/admin` 和 `/find`（[[addons/shop-telegram]]）。之前连接的 Telegram 账户在重新连接前只能审核凭证 |
 | NX Shop v0.1.4 | 2026 年 11 月 25 日 | 软件包更新；浏览器标签页使用自己的图标 |
