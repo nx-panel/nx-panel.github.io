@@ -43,6 +43,10 @@ Shop 账户一样保护它，并解除你已不再掌控的 Telegram 账户的�
 | `/sales` | 该群的某个话题 | 每笔销售的消息发到那里（[[shop-support#group-reports]]） |
 | `/errors` | 该群的某个话题 | 每个失败订单的消息发到那里 |
 
+在群的 General 话题中发送 `/sales`、`/errors` 或 `/tickets`，消息就发到 General 话题，而不是凭证话题。在另一个群中发送 `/receipts` 会把一切都转到那个群，其余三个命令需要在那里重新发送。
+
+每日报告（[[shop-support#group-reports]]）在设定的整点发送；如果当时 Shop 没有运行或 Telegram 拒收，则在当天 Shop 运行着的下一个整点发送。迟发的报告覆盖的仍是按时发送时的那 24 小时。报告中的付款行用群的语言显示支付方式名称。
+
 ## Telegram 内的管理后台 {#the-admin-inside-telegram}
 
 向机器人发送 `/admin`。回复中有 **打开管理后台**，会以迷你应用的形式、以你的身份打开 Shop

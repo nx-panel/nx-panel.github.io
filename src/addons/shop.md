@@ -139,7 +139,10 @@ Each message and button of the bot can be reworded in each language you
 turned on. A text may use the values its step offers, shown as chips under
 the editor (<code v-pre>{{.Name}}</code>, <code v-pre>{{.Amount}}</code> and so on). The editor previews it
 with sample values, and Shop checks it before keeping it, so a mistake never
-reaches a customer. Messages use Telegram's HTML: `<b>`, `<i>`, `<code>`,
+reaches a customer. A text may use those values and `if`, with comparisons,
+and nothing more: no loops, no formatting functions, no variables of its own
+and no `with`. A text that uses one of them is refused when it is saved or
+previewed. Messages use Telegram's HTML: `<b>`, `<i>`, `<code>`,
 `<a href="…">`. **Back to the built-in** returns to Shop's own wording.
 
 ### Reports

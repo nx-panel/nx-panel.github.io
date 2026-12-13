@@ -18,12 +18,14 @@ A customer opens a ticket instead of writing to a person:
 
 - **In the bot**, every customer's menu has **💬 Support**. It lists their
   tickets and shows your support handle, if you set one. The next message
-  is the ticket: text, or a photo with a caption. A reply is written the
+  is the ticket: text, or a picture with a caption, sent as a photo or as
+  a file. A reply is written the
   same way, and the customer may close a ticket.
 - **In the web app**, the **Support** tab does the same, in text.
 
 A customer has at most three tickets open at once; a message is up to 4,000
-characters.
+characters. A customer writes at most 10 messages in 10 minutes across their
+tickets; past that, the web app tells them to write again in a few minutes.
 
 You answer in either of two places:
 
@@ -38,7 +40,7 @@ You answer in either of two places:
 
 The customer never sees which admin answered: an answer is signed
 "Support". A customer's new message opens an answered or closed ticket
-again.
+again; a closed ticket opened this way counts toward the three.
 
 ## New configs {#new-configs}
 
@@ -83,7 +85,8 @@ A customer of the web app is told to send the number in the bot first.
 
 ## The flood guard {#flood-guard}
 
-The bot answers one chat at most 20 messages and presses in ten seconds.
+The bot answers one chat at most 20 messages and presses in any ten seconds;
+commands in a group and the receipt buttons are counted too.
 Past that it stops answering that chat for a few seconds and says so once.
 After the third flood within an hour the chat is silenced for an hour; the
 customer's page shows it, with **Lift** to end it early. Nobody else's
