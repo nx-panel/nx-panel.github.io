@@ -107,19 +107,21 @@ does is operated from it.
 | --- | --- |
 | **Dashboard** | Today's and the last 30 days' sales, receipts waiting for a person, failed orders, customers and what their wallets hold, paused sales, accounts that no longer match the panel. |
 | **Orders** | Every purchase. Refund a failed or fulfilled order to the wallet, all that is left of it or a part; cancel an unpaid one; or **Send again** a paid order whose panel call stopped. |
-| **Receipts** | Card-to-card receipts to approve or reject, the same queue as the Telegram topic. |
+| **Receipts** | Card-to-card receipts to approve or reject, the same queue as the Telegram topic; a receipt approved by itself can be turned down afterwards ([[shop-payments#approved-by-themselves]]). |
+| **Tickets** | Customers' support tickets: answer and close them ([[shop-support#tickets]]). |
 | **Customers** | Find a customer by name, Telegram id, email or phone; edit details, credit or pay out their wallet, read their statement, place an order for them; **Cancel**, **Resume** or **Delete** a service; delete the customer ([[shop#cancel-and-delete]]). |
 | **Agents** | Levels and agents ([[shop-agents]]). |
 | **Storefronts** | Your agents' own shops: their bot, prices, brand and admin, and whose money they take ([[shop-storefronts]]). |
 | **Reports** | Sales per period and currency, new against renewal, the renewal rate, top products and agents, what promotions and refunds cost, what the wallets hold. |
 | **Products** | Categories; new services from a panel plan, which may be sold as a renewal too; renewals (by days or calendar months, with optional traffic and cycle reset), extra traffic; prices per currency; take one off sale, or delete it ([[shop#categories]], [[shop#renewing-from-a-plan]]). |
-| **Payment methods** | Cards, gateways with their health, payment settings, the bank-SMS address and secret, exchange rates ([[shop-payments]]). |
+| **Payment methods** | Cards and their daily caps, receipts approved by themselves, USDT on TRON, gateways (Shop's contract or epay) with their health, payment settings, the bank-SMS address and secret, exchange rates ([[shop-payments]]). |
 | **Codes** | Discount codes, gift codes, the referral reward ([[shop-promotions]]). |
 | **Bot texts** | Every message the bot sends, in your own words. |
-| **Settings** | The bot (currency, trial, a channel to join first, top-up amounts, support, reminders, auto-renew), customers' languages, reminders, broadcasts, sign-in by email and SMS. |
+| **Settings** | The bot (currency, trial, a channel to join first, top-up amounts, support, reminders, auto-renew, agency applications), customers' languages, reminders, broadcasts, the group's reports and the phone gate ([[shop-support]]), sign-in by email and SMS. |
 | **Set-up** | The checklist above. |
 | **Security** | Your password, two-step sign-in, and the Telegram account bound to you ([[shop-telegram]]). |
 | **Backup** | The schedule, the archives, the key, and the check after a panel restore ([[shop-backup]]). |
+| **Import** | Customers, wallets, agents and services from MirzaBot ([[shop-import]]). |
 
 ::: warning Subscription links and the admin path
 The dashboard warns when the panel hands customers subscription links on

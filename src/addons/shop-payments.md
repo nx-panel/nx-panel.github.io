@@ -41,6 +41,14 @@ matched to its payment.
 - One customer opens at most 10 card payments a day by default, so
   abandoned taps or a script cannot hold every amount near a price.
 
+### Daily caps {#daily-caps}
+
+A card may have a **daily amount cap** and a **daily payments cap**: what it
+is handed out for in the last 24 hours, your bank's limits on it. A card
+past either is skipped by the turns. With every card full, card-to-card is
+not offered to customers until one has room; **Payment methods** shows it
+down, with the reason.
+
 A card payment is confirmed in one of two ways.
 
 ### By a person, from the receipt
@@ -59,6 +67,20 @@ forum topic of your admins' Telegram group with approve and reject buttons.
 - A picture that only looks like an earlier receipt is let through but
   marked with the payment it resembles. A bank's receipts share a layout, so
   the comparison is yours.
+
+#### Approved by themselves {#approved-by-themselves}
+
+Under **Payment methods → Receipts approved by themselves** (a seller: its
+own), a receipt can be approved without a person, after a window, when
+nobody decided it first. It must come from a customer with enough receipts
+approved before, by a person or the bank's SMS, and ask at most the limit
+you set, in your shop's currency. A receipt marked as looking like another
+is never approved this way.
+
+You can still turn it down afterwards from **Receipts → Decided**: the money
+is taken back out of the customer's wallet, below zero when it was spent,
+and the services it paid for are switched off. The customer is told. It is
+off until you switch it on.
 
 ### By your bank's SMS
 
@@ -100,6 +122,25 @@ What Shop answers:
 | `503` | Shop could not keep or book it just now. Send it again, signed with the current time. |
 | `400` | The body is not an SMS. Sending it again changes nothing. |
 
+## USDT on TRON {#usdt-on-tron}
+
+Customers can pay USDT on the TRON network (TRC20) straight to **your own
+address**: no provider is in between. Set it under **Payment methods →
+USDT on TRON** (a seller in its own money mode: its own address):
+
+- **Your TRON address.**
+- **The TRON API** Shop reads it through. TronGrid's address is the
+  default; your own node, or any API of the same shape, works too. An API
+  key, if the API asks one.
+- **The token contract**: USDT's by default.
+
+Each payment asks a USDT amount unique in its last decimals (at most a cent
+more than the price). Every minute, and when the customer presses "I have
+paid", Shop reads the address's confirmed transfers, and the one of a
+payment's exact amount pays it. An order in tomans is converted at your
+USDT rate ([below](#exchange-rates)); the method is offered only where that
+rate is set. The page lists the last transfers read, matched or not.
+
 ## The generic HTTP gateway
 
 A gateway in Shop is four addresses on **your** side, usually a small relay
@@ -115,6 +156,21 @@ in front of the intermediary you chose, and a shared secret:
 Each gateway has its currencies and an on/off switch. Shop makes the secret
 when you leave it out. Shop's public address must be set, because the
 gateway sends the customer back there ([[shop-portal#https]]).
+
+### The epay protocol {#epay}
+
+A gateway can instead speak **epay** (易支付), the protocol many payment
+aggregators and self-hosted USDT tools share. Choose **epay** as its
+protocol and give the address, merchant id (`pid`) and key of the one you
+chose, and optionally a payment type (`alipay`, `wxpay`, `usdt`…). Shop
+names none of them.
+
+- The customer pays on a signed `submit.php` page.
+- The aggregator's notify is checked by its signature, merchant and status
+  and answered with the plain word `success`.
+- When the aggregator answers the order query (`api.php`), its answer has
+  the last word.
+- epay has no refunds: a refund goes to the wallet.
 
 ### Signing {#signing}
 

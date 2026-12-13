@@ -32,6 +32,17 @@ tags: [addons, security]
 Shop 账户一样保护它，并解除你已不再掌控的 Telegram 账户的绑定。
 :::
 
+## 群组命令 {#group-commands}
+
+由一位审核人在管理员群中发送：
+
+| 命令 | 在哪里 | 作用 |
+| --- | --- | --- |
+| `/receipts` | 凭证话题 | 凭证发到那里，该群即店铺的群 |
+| `/tickets` | 该群的某个话题 | 客服工单发到那里（[[shop-support#tickets]]） |
+| `/sales` | 该群的某个话题 | 每笔销售的消息发到那里（[[shop-support#group-reports]]） |
+| `/errors` | 该群的某个话题 | 每个失败订单的消息发到那里 |
+
 ## Telegram 内的管理后台 {#the-admin-inside-telegram}
 
 向机器人发送 `/admin`。回复中有 **打开管理后台**，会以迷你应用的形式、以你的身份打开 Shop
