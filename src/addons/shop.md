@@ -101,7 +101,10 @@ HTTPS, appears on the checklist only when something is wrong.
 ## The admin
 
 Shop's admin is in English, Persian, Russian and Chinese. Everything Shop
-does is operated from it.
+does is operated from it. The two menus at the top pick its language and its
+theme, as in the panel. The theme is the system's, light, dark or high
+contrast, with one of five colours and an optional compact density. Both
+choices are kept in this browser.
 
 | Page | What it is for |
 | --- | --- |
