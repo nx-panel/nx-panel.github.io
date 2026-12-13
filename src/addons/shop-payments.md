@@ -77,9 +77,22 @@ approved before, by a person or the bank's SMS, and ask at most the limit
 you set, in your shop's currency. A receipt marked as looking like another
 is never approved this way.
 
+The window is 15 minutes by default (5 minutes to 24 hours), and a customer
+needs 3 receipts approved before by default (1 to 100). The limit, like a
+card's daily amount cap, is typed in whole units of the currency, as every
+amount in the admin is: 100 means 100.00 USD.
+
+A customer is no longer approved this way once one of their receipts
+approved by themselves was turned down afterwards, or while a person turned
+down one of their card receipts in the last 30 days. Their receipts wait for
+a person.
+
 You can still turn it down afterwards from **Receipts → Decided**: the money
 is taken back out of the customer's wallet, below zero when it was spent,
-and the services it paid for are switched off. The customer is told. It is
+and the services it paid for are switched off. When a service could not be
+switched off (the panel did not answer, or the order was fulfilled only
+afterwards), the admin says so, and the reversed receipt then has **Switch
+its services off again** under **Receipts → Decided**. The customer is told. It is
 off until you switch it on.
 
 ### By your bank's SMS
@@ -134,12 +147,23 @@ USDT on TRON** (a seller in its own money mode: its own address):
   key, if the API asks one.
 - **The token contract**: USDT's by default.
 
+The API's address and the token contract are the operator's, shared by every
+storefront. A seller sets only its own address and, if it wants, its own API
+key; without one, the operator's is used. It sets them only while it takes
+its own money. One address serves one storefront:
+an address another storefront already uses is refused.
+
 Each payment asks a USDT amount unique in its last decimals (at most a cent
 more than the price). Every minute, and when the customer presses "I have
 paid", Shop reads the address's confirmed transfers, and the one of a
 payment's exact amount pays it. An order in tomans is converted at your
 USDT rate ([below](#exchange-rates)); the method is offered only where that
-rate is set. The page lists the last transfers read, matched or not.
+rate is set. An order's open USDT payment is shown again as it was opened,
+with the same amount, until it expires, even if the rate has moved. A
+customer opens as many TRON payments a day as card payments:
+the daily limit is card-to-card's. A transfer that could not be booked is
+booked on the next read, so a paid transfer is not lost. The page lists the
+last transfers read, matched or not.
 
 ## The generic HTTP gateway
 
@@ -154,8 +178,17 @@ in front of the intermediary you chose, and a shared secret:
 | Health | | Checks whether the gateway can take money. |
 
 Each gateway has its currencies and an on/off switch. Shop makes the secret
-when you leave it out. Shop's public address must be set, because the
+when you leave it out, and shows it once, right after the save, for you to
+copy into your relay. A secret is never shown again: the form says one is
+kept, and typing a new one replaces it. Shop's public address must be set, because the
 gateway sends the customer back there ([[shop-portal#https]]).
+
+A seller's gateway addresses must be public internet addresses. One that is
+plainly not public (`localhost`, a private IP) is refused when the gateway is
+saved, and a name that resolves inside the server's own network is refused
+when the gateway is called; the gateway then shows as down. A seller's
+gateway is called directly, never through a proxy set for the server. Your
+own gateway may still be a relay on the same server.
 
 ### The epay protocol {#epay}
 
@@ -167,7 +200,8 @@ names none of them.
 
 - The customer pays on a signed `submit.php` page.
 - The aggregator's notify is checked by its signature, merchant and status
-  and answered with the plain word `success`.
+  and answered with the plain word `success`. Its amount is read in the
+  payment's own currency.
 - When the aggregator answers the order query (`api.php`), its answer has
   the last word.
 - epay has no refunds: a refund goes to the wallet.

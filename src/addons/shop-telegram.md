@@ -47,6 +47,16 @@ Send these in your admins' group, by an approver:
 | `/sales` | a topic of that group | A message per sale goes there ([[shop-support#group-reports]]) |
 | `/errors` | a topic of that group | A message per failed order goes there |
 
+`/sales`, `/errors` or `/tickets` sent in the group's General topic posts
+there, not in the receipts' topic. Sending `/receipts` in a different group
+moves everything to that group, and the other three commands must be sent
+again there.
+
+The daily report ([[shop-support#group-reports]]) is sent at its hour or,
+when Shop was down or Telegram refused it then, at the next hour that day
+Shop is running. A report sent late covers the same 24 hours it would have
+covered at its hour. Its payment lines name the methods in the group's language.
+
 ## The admin inside Telegram {#the-admin-inside-telegram}
 
 Send `/admin` to the bot. Its answer has **Open the admin**, which opens Shop's

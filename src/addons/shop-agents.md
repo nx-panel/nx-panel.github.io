@@ -37,7 +37,8 @@ order. A level some agent is on cannot be deleted.
 Pick a customer (one who has started the bot or signed in to the web app), a
 level and a **tag**. An empty tag takes the customer's name. The customer is
 an agent at once. Ending the agency makes it an ordinary customer again; it
-keeps its wallet and its services.
+keeps its wallet and its services. Ending it by hand also clears its end
+date: an agent made again starts with none.
 
 ## Applying {#applying}
 
@@ -55,7 +56,8 @@ customer is told either way.
   day of each month Shop measures each agent of the level on the month
   before. One month short, the agent is warned; a second month short in a
   row, the level's action applies: **End the agency** or **Move down a
-  level**.
+  level**. For a seller, what its storefront sold counts too, at the
+  wholesale price, beside what it bought itself.
 
 An agency that ends this way, if the agent is a seller, switches its
 storefront off; its money stays in its wallet ([[shop-storefronts]]).

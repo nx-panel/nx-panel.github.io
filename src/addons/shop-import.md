@@ -35,7 +35,8 @@ shows what it found and what it would do:
 - gift and discount codes;
 - the tables it left alone because they hold secrets.
 
-Then press **Import**.
+Then press **Import**. One import, or its preview, runs at a time.
+Comments, Windows line ends and `` `db`.`table` `` names in the dump are read.
 
 ## What moves {#what-moves}
 
@@ -50,6 +51,11 @@ Everything goes to your own shop, storefront 1.
 | Services still on the panel (active, warned, on hold, ended, disabled) | Services bound to the panel account of the same name, with the customer's note as the label |
 | Products of the customers' tier | Products from the panel plan of the same volume and days, at their price, **switched off** so you can look them over first |
 | Gift codes and discount codes | Gift codes and percent codes, with their uses |
+
+A phone is imported only when it has 7 to 15 digits. When MirzaBot has
+several products of the same volume and days, a level takes the lowest
+price. When a tier's prices cannot make a level, the result's **Skipped**
+list says so and its agents stay ordinary customers.
 
 Not moved: payment history, MirzaBot's per-user discount, texts and
 settings. MirzaBot's panel passwords, gateway keys, admin passwords and

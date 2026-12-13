@@ -70,8 +70,14 @@ seller's own mode, and takes the whole margin back in the operator's. In the
 seller's own mode the customer's money goes back to their wallet in that
 storefront, never through your methods.
 
-A storefront's mode changes only while it has no open checkout and none of
-its customers holds money in a wallet. A change applies to new orders.
+A storefront's mode changes only while it has no open checkout, no payment
+of one of its customers waits for a person, and none of its customers holds
+money in a wallet. Orders not yet paid follow the change: they are booked in
+the new mode. A payment page opened before the change can no longer be paid;
+the customer opens a new one. If money is reported later for such a page (a
+late gateway callback, a bank SMS, a receipt or a USDT transfer), nothing is
+booked: it is listed on the **Backup** page with the accounts that do not
+match, for you to settle with the customer and with whoever was paid.
 
 ## Making a storefront {#making-a-storefront}
 
@@ -108,7 +114,11 @@ username and password. It sees its own pages only.
    chooses the language of the bot's posts and presses **Save**. The bot runs
    at once. Its name and picture are set at BotFather. A bot serves one
    storefront: a token your shop's bot or another storefront already has is
-   refused, since Telegram hands a bot's messages to one reader only.
+   refused, since Telegram hands a bot's messages to one reader only. The
+   token is never shown again once it is saved: an empty field keeps it, and
+   pasting a new one replaces it. To take the bot off the storefront, use
+   **Remove the bot** on the **Bot** page; an empty token field alone keeps
+   the token.
 2. **Its Telegram.** On **Bot**, **Pair my Telegram** opens its own bot;
    pressing **Start** there pairs it. From then on `/admin` in its bot opens
    this admin inside Telegram, and its account approves its receipts
@@ -118,13 +128,20 @@ username and password. It sees its own pages only.
    on for each product it sells. A product with no price, or switched off, is
    not sold in its storefront.
 4. **Payment methods** (the seller's own mode only). On **Payment methods**,
-   its cards and gateways, and its bank's SMS address and secret
-   ([[shop-payments#by-your-bank-s-sms]]).
+   its cards and gateways, its bank's SMS address and secret
+   ([[shop-payments#by-your-bank-s-sms]]), its own **Receipts approved by
+   themselves** ([[shop-payments#approved-by-themselves]]) and **USDT on
+   TRON** ([[shop-payments#usdt-on-tron]]).
 5. **Brand.** On **Bot**, its name, colour and logo for its web app, and the
    support contact and channel its bot names in place of yours. For a
    channel to join first, its bot must be an admin of that channel.
 6. **Texts.** On **Bot texts**, its own wording of any message; what it
-   leaves alone is your wording.
+   leaves alone is your wording. A text, the seller's or yours, can use the
+   values listed under the editor and `if`, but no loops or formatting
+   functions ([[shop#bot-texts]]).
+7. **Support and the group.** On **Tickets**, its own customers' support
+   tickets ([[shop-support#tickets]]); on **My shop**, the group's reports
+   and the phone gate ([[shop-support#group-reports]]).
 
 Its first sale: a customer presses **Start** in the seller's bot, buys and
 pays. The seller sees the order on **Orders** and, in its own mode, the
@@ -164,9 +181,10 @@ take it away. Only you set a domain.
 
 ## What a seller cannot do {#what-a-seller-cannot-do}
 
-A seller's admin reaches its dashboard, orders, customers, receipts, prices,
-payment methods, bot, brand, texts, broadcasts on **My shop** when you allow
-them, and its own security. It cannot reach products, levels, agents, codes, the panel,
+A seller's admin reaches its dashboard, orders, customers, receipts, tickets,
+prices, payment methods, bot, brand, texts, **My shop** with the group's
+reports, the phone gate and, when you allow them, broadcasts, and its own
+security. It cannot reach products, levels, agents, codes, the panel,
 settings, reports, backup, set-up or other storefronts, and it cannot refund,
 cancel, delete or resume a service, or credit or pay out a wallet. These stay
 yours.
