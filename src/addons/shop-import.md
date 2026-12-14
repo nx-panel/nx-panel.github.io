@@ -1,12 +1,12 @@
 ---
-title: "Shop: import from MirzaBot"
+title: "Shop: import from MirzaBot or the panel"
 description: "Move customers, wallets, agents, services, products and codes from MirzaBot or Faoxima into Shop, from the bot's MySQL dump."
 order: 8.5
 group: shop
 tags: [addons, migration]
 ---
 
-# Shop: import from MirzaBot {#shop-import}
+# Shop: import from MirzaBot or the panel {#shop-import}
 
 Shop reads the MySQL dump of a MirzaBot (or Faoxima) bot and moves what it
 keeps into your shop.
@@ -63,3 +63,25 @@ reseller bot tokens are never read.
 
 Running the import again changes nothing already imported: a customer, a
 wallet credit, a service, a product or a code is made once.
+
+## From this panel {#from-this-panel}
+
+Accounts made on your NX panel before Shop can become your customers'
+services, to renew in the bot. On **Import**, under **Import from this
+panel**, press **Look first**, then **Import**.
+
+- An account whose contact card has a **Telegram id** goes to that
+  customer; Shop makes the customer when it has none.
+- An account with only a **phone** goes to the customer who already has
+  that number (from the phone gate or a sign-in by SMS). A local number such
+  as `0912 345 6789` matches `+98 912 345 6789`. With no such customer, or
+  more than one, it is listed and left.
+- The account goes to the storefront that gives its new accounts to the
+  account's owner on the panel: your own storefront takes the panel's own
+  accounts and those of its panel account; a seller's, those of its panel
+  account. An owner no storefront has, or more than one, leaves the account
+  listed.
+
+Accounts Shop already has are counted and skipped, so running it again
+changes nothing. To link one account by hand, or to let customers add
+theirs, see [[shop#accounts-from-before-shop]].

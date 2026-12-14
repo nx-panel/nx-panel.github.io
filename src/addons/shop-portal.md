@@ -25,6 +25,14 @@ and the three ways a customer signs in outside Telegram.
   once (a code proves it) and then sees the same services, wallet and orders
   in both.
 
+Some customers cannot open the mini-app. To keep everyone in the chat,
+turn off **Offer customers the Mini App in Telegram** on **Settings**: the
+bot's menu loses its button, the menu button beside the chat goes back to
+Telegram's own, and buying, paying, renewing and support all work in the
+chat. Your admin's mini-app (`/admin`) and the payment pages are
+unchanged. A seller chooses for its own bot on its **Bot** page
+([[shop-storefronts#the-sellers-set-up]]).
+
 ## What a customer can do
 
 - **My services**: the subscription link with a copy button and a QR code,
@@ -34,6 +42,8 @@ and the three ways a customer signs in outside Telegram.
   receipt, or through your gateway ([[shop-payments]]).
 - **The wallet**: its balance and top-up, gift codes, and their referral
   link ([[shop-promotions]]).
+- **An account they already have**, added by its subscription link, when
+  you take such claims ([[shop#accounts-from-before-shop]]).
 - **The free trial**, when you offer one.
 
 The app speaks the languages you turned on, each customer in their own, with

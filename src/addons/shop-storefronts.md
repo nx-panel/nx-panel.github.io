@@ -104,6 +104,13 @@ When the panel refuses a storefront's new account because that reseller's cap
 is full, the order's money goes back to the customer's wallet and the seller
 is told; your own sales are not paused.
 
+**Your own storefront** is the first row. Its pencil sets one thing: the
+**Panel account** the new accounts of your own bot and web app are given
+to, as for a seller's. Accounts made before keep their owner; the panel's
+change owner moves them. When the panel refuses one of your own new
+accounts because that account's cap is full, your sales pause as when the
+licence is full, and the admins' message names the panel account.
+
 ## The seller's set-up {#the-sellers-set-up}
 
 The seller signs in to Shop's admin, at the same address as yours, with its
@@ -135,6 +142,8 @@ username and password. It sees its own pages only.
 5. **Brand.** On **Bot**, its name, colour and logo for its web app, and the
    support contact and channel its bot names in place of yours. For a
    channel to join first, its bot must be an admin of that channel.
+   It also chooses whether its bot offers the **Mini App** and **accounts
+   customers already have**: as your shop does, or on or off for its own.
 6. **Texts.** On **Bot texts**, its own wording of any message; what it
    leaves alone is your wording. A text, the seller's or yours, can use the
    values listed under the editor and `if`, but no loops or formatting

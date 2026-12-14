@@ -1,12 +1,12 @@
 ---
-title: "Shop：从 MirzaBot 导入"
+title: "Shop：从 MirzaBot 或面板导入"
 description: "根据机器人的 MySQL 转储，把客户、钱包、代理、服务、商品和代码从 MirzaBot 或 Faoxima 迁移到 Shop。"
 order: 8.5
 group: shop
 tags: [addons, migration]
 ---
 
-# Shop：从 MirzaBot 导入 {#shop-import}
+# Shop：从 MirzaBot 或面板导入 {#shop-import}
 
 Shop 读取 MirzaBot（或 Faoxima）机器人的 MySQL 转储，把其中 Shop 保存的内容迁移到您的店铺。
 
@@ -49,3 +49,13 @@ Shop 读取 MirzaBot（或 Faoxima）机器人的 MySQL 转储，把其中 Shop 
 不迁移：付款记录、MirzaBot 中每个用户的个人折扣、文案和设置。MirzaBot 的面板密码、支付密钥、管理员密码和代理机器人令牌绝不会被读取。
 
 再次运行导入不会改变已导入的内容：每个客户、钱包入账、服务、商品或代码只创建一次。
+
+## 从本面板导入 {#from-this-panel}
+
+在 Shop 之前于你的 NX 面板上创建的账户，可以成为客户的服务，在机器人中续费。在**导入**页面的**从本面板导入**下，先点**先预览**，再点**导入**。
+
+- 联系信息中有 **Telegram id** 的账户归该客户；若 Shop 没有该客户，会新建。
+- 只有**电话**的账户归已经有该号码的客户（来自电话验证或短信登录）。`0912 345 6789` 这样的本地号码与 `+98 912 345 6789` 匹配。若没有或有多个这样的客户，它会被列出并留下。
+- 账户归入把新账户交给该账户面板所有者的店铺：你自己的店铺接收面板自身的账户及其面板账户的账户；卖家的店铺接收其面板账户的账户。没有店铺或有多个店铺的所有者，其账户会被列出。
+
+Shop 已有的账户会被计数并跳过，因此再次运行不会改变任何内容。要手动关联一个账户，或让客户自己添加，请参阅 [[shop#accounts-from-before-shop]]。

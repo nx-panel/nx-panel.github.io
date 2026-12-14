@@ -195,6 +195,32 @@ names was deleted, the account still gets its days and the order is done.
 **Backup** lists it as *renewed, but the plan's limits were refused*, for you
 to set them on the panel ([[shop-backup]]).
 
+## Accounts from before Shop {#accounts-from-before-shop}
+
+A customer who had an account on the panel before you installed Shop
+renews that account, rather than buying a second one, once Shop has it.
+Three ways give it to Shop:
+
+- **The import.** The panel's accounts whose contact card names the
+  customer ([[shop-import#from-this-panel]]).
+- **By hand.** On a customer's page, **Link a panel account** searches the
+  panel by name, sub id, Telegram id or phone; **Link** makes the account
+  theirs. An account in another book on the panel than the one the
+  customer's storefront gives its accounts to shows **Link anyway**, which
+  only you, not a seller, can press: its renewals are then paid in this
+  storefront.
+- **The customer.** Turn on **Customers add an account they had before
+  Shop** on **Settings**. **My services**, in the bot and the web app, then
+  offers **An account I already have**, and the customer sends the
+  account's subscription link. When the panel's contact card has a
+  Telegram id, it must be the customer's own; otherwise the customer is
+  told to write to support. Five failed tries in an hour make the next one
+  wait an hour.
+
+An account Shop already has is refused, with whose it is; one you
+unlinked from Shop can be linked again. A linked account renews, takes
+more traffic and shows its usage like any other.
+
 ## Cancel and delete {#cancel-and-delete}
 
 ### A service {#a-service}
