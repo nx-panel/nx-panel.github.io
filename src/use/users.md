@@ -256,7 +256,8 @@ from it and keeps it up to date. Opened in a browser, it shows the
   Throne once switched on) are listed and counted against the
   **Device limit**. A device past the limit is refused the configuration. One
   that already has it keeps working until you **Forget** it, which frees its
-  place.
+  place. Each shows its model and system when the app sends them, and the app
+  it fetched with.
 - **Active addresses**: where the account connected from in the last ten
   minutes, across every node.
 - The number of open sessions, with a way into **Live connections**.
