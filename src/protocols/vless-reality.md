@@ -65,11 +65,83 @@ own for each inbound you put into service; the same site on every install is
 easier to spot than a varied one. Nodes in different places can serve
 different inbounds with different targets.
 
-::: tip Test from the node
-The panel does not test targets for you: a test from the panel's network says
-nothing about the node's. Check a candidate from the node itself, for example
-with `curl -sv --tlsv1.3 https://example.com -o /dev/null`.
+::: tip Find and test targets with Reality Check
+**Reality Check**, on each node's menu, finds candidate targets near the node
+and checks them from the node itself, then tests them from your other nodes.
+See [below](#reality-check).
 :::
+
+## Reality Check {#reality-check}
+
+A target in the node's own network is one hop away and looks like ordinary
+traffic to a site in the same data centre. Reality Check finds such sites and
+checks every one **from the node**, which is the only network whose answer
+matters.
+
+Open it from the node's row menu (**Reality Check**), or with the **Reality
+Check** button in the inbound's **REALITY** section and in a tunnel's.
+
+### Neighbours
+
+**Scan** searches near the node's own addresses — IPv4 and IPv6, taken from
+its link addresses; you can type others — and checks what it finds:
+
+- For an IPv4 address, the names in its /24; for IPv6, the names nearest its
+  /64, widening until there are enough.
+- The names come from a public search of certificate logs and, if that finds
+  nothing, from the node's own small scan of the /24. Turn the public search
+  off with the setting `reality_public_sources` = `false` if nothing may be
+  sent to a third party; only the range is sent, never the node's address.
+- Names on one IP that share a domain are one **site**: `example.com`,
+  `www.example.com` and `api.example.com` are one row. The node checks the
+  site once, under its main name: TLS 1.3, X25519, h2 and a valid certificate,
+  plus the connect time. The other names are marked **✓** when that
+  certificate covers them, which makes them SNIs of the same target too.
+
+The best sites come first: passing ones by connect time.
+
+### Test from other nodes
+
+Tick sites in **Neighbours** to put them on the test list (up to 30), and add
+your own names on the **Test** tab — a big site that passes when filtering is
+in whitelist mode, for example. Your own names are checked on their own
+addresses and marked "not a neighbour".
+
+**Run the test** connects to this node from each node you pick, one real
+REALITY connection per site, and fills one row per site with a cell per node:
+**✓** and the delay, or **✗** and where it failed (timeout, reset, TLS
+handshake, …). A node of yours inside a filtered country is the most telling
+column. Test on the port your inbound will use: filters treat 443 differently
+from other ports. The test puts a temporary inbound on the node and removes it
+when it is done.
+
+### Using a site
+
+**Use as target** takes two things, which REALITY uses apart:
+
+- **SNI** — the name clients send. It must be one the site's server answers
+  for: its checked name, or a name marked ✓.
+- **Handshake target** — where the node forwards the handshake: the site's IP
+  or any of its names.
+
+From a node's row this sets **the node's own target**. An inbound uses it when
+**Use each node's own target** is on in its REALITY section, so one inbound
+on several nodes gets each node's neighbour; a node with no target keeps the
+inbound's own fields. From the inbound editor or a tunnel, it fills that
+form's fields instead.
+
+::: warning Users must refresh
+A new SNI changes the links. Users must refresh their subscription after you
+change a target.
+:::
+
+### A Host pool
+
+The bookmark on a site puts its names in the node's **Host pool**. On a
+WebSocket, HTTPUpgrade, XHTTP or HTTP inbound whose host is empty, turn on
+**Host from each node's pool** and each user's link gets one of those names on
+that node, the same one every time. A domain-fronted link keeps the CDN's
+host.
 
 ## Keys and short IDs
 
