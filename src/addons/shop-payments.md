@@ -41,6 +41,14 @@ matched to its payment.
 - One customer opens at most 10 card payments a day by default, so
   abandoned taps or a script cannot hold every amount near a price.
 
+### Daily caps {#daily-caps}
+
+A card may have a **daily amount cap** and a **daily payments cap**: what it
+is handed out for in the last 24 hours, your bank's limits on it. A card
+past either is skipped by the turns. With every card full, card-to-card is
+not offered to customers until one has room; **Payment methods** shows it
+down, with the reason.
+
 A card payment is confirmed in one of two ways.
 
 ### By a person, from the receipt
@@ -59,6 +67,33 @@ forum topic of your admins' Telegram group with approve and reject buttons.
 - A picture that only looks like an earlier receipt is let through but
   marked with the payment it resembles. A bank's receipts share a layout, so
   the comparison is yours.
+
+#### Approved by themselves {#approved-by-themselves}
+
+Under **Payment methods → Receipts approved by themselves** (a seller: its
+own), a receipt can be approved without a person, after a window, when
+nobody decided it first. It must come from a customer with enough receipts
+approved before, by a person or the bank's SMS, and ask at most the limit
+you set, in your shop's currency. A receipt marked as looking like another
+is never approved this way.
+
+The window is 15 minutes by default (5 minutes to 24 hours), and a customer
+needs 3 receipts approved before by default (1 to 100). The limit, like a
+card's daily amount cap, is typed in whole units of the currency, as every
+amount in the admin is: 100 means 100.00 USD.
+
+A customer is no longer approved this way once one of their receipts
+approved by themselves was turned down afterwards, or while a person turned
+down one of their card receipts in the last 30 days. Their receipts wait for
+a person.
+
+You can still turn it down afterwards from **Receipts → Decided**: the money
+is taken back out of the customer's wallet, below zero when it was spent,
+and the services it paid for are switched off. When a service could not be
+switched off (the panel did not answer, or the order was fulfilled only
+afterwards), the admin says so, and the reversed receipt then has **Switch
+its services off again** under **Receipts → Decided**. The customer is told. It is
+off until you switch it on.
 
 ### By your bank's SMS
 
@@ -100,6 +135,36 @@ What Shop answers:
 | `503` | Shop could not keep or book it just now. Send it again, signed with the current time. |
 | `400` | The body is not an SMS. Sending it again changes nothing. |
 
+## USDT on TRON {#usdt-on-tron}
+
+Customers can pay USDT on the TRON network (TRC20) straight to **your own
+address**: no provider is in between. Set it under **Payment methods →
+USDT on TRON** (a seller in its own money mode: its own address):
+
+- **Your TRON address.**
+- **The TRON API** Shop reads it through. TronGrid's address is the
+  default; your own node, or any API of the same shape, works too. An API
+  key, if the API asks one.
+- **The token contract**: USDT's by default.
+
+The API's address and the token contract are the operator's, shared by every
+storefront. A seller sets only its own address and, if it wants, its own API
+key; without one, the operator's is used. It sets them only while it takes
+its own money. One address serves one storefront:
+an address another storefront already uses is refused.
+
+Each payment asks a USDT amount unique in its last decimals (at most a cent
+more than the price). Every minute, and when the customer presses "I have
+paid", Shop reads the address's confirmed transfers, and the one of a
+payment's exact amount pays it. An order in tomans is converted at your
+USDT rate ([below](#exchange-rates)); the method is offered only where that
+rate is set. An order's open USDT payment is shown again as it was opened,
+with the same amount, until it expires, even if the rate has moved. A
+customer opens as many TRON payments a day as card payments:
+the daily limit is card-to-card's. A transfer that could not be booked is
+booked on the next read, so a paid transfer is not lost. The page lists the
+last transfers read, matched or not.
+
 ## The generic HTTP gateway
 
 A gateway in Shop is four addresses on **your** side, usually a small relay
@@ -113,8 +178,33 @@ in front of the intermediary you chose, and a shared secret:
 | Health | | Checks whether the gateway can take money. |
 
 Each gateway has its currencies and an on/off switch. Shop makes the secret
-when you leave it out. Shop's public address must be set, because the
+when you leave it out, and shows it once, right after the save, for you to
+copy into your relay. A secret is never shown again: the form says one is
+kept, and typing a new one replaces it. Shop's public address must be set, because the
 gateway sends the customer back there ([[shop-portal#https]]).
+
+A seller's gateway addresses must be public internet addresses. One that is
+plainly not public (`localhost`, a private IP) is refused when the gateway is
+saved, and a name that resolves inside the server's own network is refused
+when the gateway is called; the gateway then shows as down. A seller's
+gateway is called directly, never through a proxy set for the server. Your
+own gateway may still be a relay on the same server.
+
+### The epay protocol {#epay}
+
+A gateway can instead speak **epay** (易支付), the protocol many payment
+aggregators and self-hosted USDT tools share. Choose **epay** as its
+protocol and give the address, merchant id (`pid`) and key of the one you
+chose, and optionally a payment type (`alipay`, `wxpay`, `usdt`…). Shop
+names none of them.
+
+- The customer pays on a signed `submit.php` page.
+- The aggregator's notify is checked by its signature, merchant and status
+  and answered with the plain word `success`. Its amount is read in the
+  payment's own currency.
+- When the aggregator answers the order query (`api.php`), its answer has
+  the last word.
+- epay has no refunds: a refund goes to the wallet.
 
 ### Signing {#signing}
 

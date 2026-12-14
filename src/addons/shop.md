@@ -101,24 +101,30 @@ HTTPS, appears on the checklist only when something is wrong.
 ## The admin
 
 Shop's admin is in English, Persian, Russian and Chinese. Everything Shop
-does is operated from it.
+does is operated from it. The two menus at the top pick its language and its
+theme, as in the panel. The theme is the system's, light, dark or high
+contrast, with one of five colours and an optional compact density. Both
+choices are kept in this browser.
 
 | Page | What it is for |
 | --- | --- |
 | **Dashboard** | Today's and the last 30 days' sales, receipts waiting for a person, failed orders, customers and what their wallets hold, paused sales, accounts that no longer match the panel. |
 | **Orders** | Every purchase. Refund a failed or fulfilled order to the wallet, all that is left of it or a part; cancel an unpaid one; or **Send again** a paid order whose panel call stopped. |
-| **Receipts** | Card-to-card receipts to approve or reject, the same queue as the Telegram topic. |
+| **Receipts** | Card-to-card receipts to approve or reject, the same queue as the Telegram topic; a receipt approved by itself can be turned down afterwards ([[shop-payments#approved-by-themselves]]). |
+| **Tickets** | Customers' support tickets: answer and close them ([[shop-support#tickets]]). |
 | **Customers** | Find a customer by name, Telegram id, email or phone; edit details, credit or pay out their wallet, read their statement, place an order for them; **Cancel**, **Resume** or **Delete** a service; delete the customer ([[shop#cancel-and-delete]]). |
 | **Agents** | Levels and agents ([[shop-agents]]). |
+| **Storefronts** | Your agents' own shops: their bot, prices, brand and admin, and whose money they take ([[shop-storefronts]]). |
 | **Reports** | Sales per period and currency, new against renewal, the renewal rate, top products and agents, what promotions and refunds cost, what the wallets hold. |
 | **Products** | Categories; new services from a panel plan, which may be sold as a renewal too; renewals (by days or calendar months, with optional traffic and cycle reset), extra traffic; prices per currency; take one off sale, or delete it ([[shop#categories]], [[shop#renewing-from-a-plan]]). |
-| **Payment methods** | Cards, gateways with their health, payment settings, the bank-SMS address and secret, exchange rates ([[shop-payments]]). |
+| **Payment methods** | Cards and their daily caps, receipts approved by themselves, USDT on TRON, gateways (Shop's contract or epay) with their health, payment settings, the bank-SMS address and secret, exchange rates ([[shop-payments]]). |
 | **Codes** | Discount codes, gift codes, the referral reward ([[shop-promotions]]). |
 | **Bot texts** | Every message the bot sends, in your own words. |
-| **Settings** | The bot (currency, trial, a channel to join first, top-up amounts, support, reminders, auto-renew), customers' languages, reminders, broadcasts, sign-in by email and SMS. |
+| **Settings** | The bot (currency, trial, a channel to join first, top-up amounts, support, reminders, auto-renew, agency applications), customers' languages, reminders, broadcasts, the group's reports and the phone gate ([[shop-support]]), sign-in by email and SMS. |
 | **Set-up** | The checklist above. |
 | **Security** | Your password, two-step sign-in, and the Telegram account bound to you ([[shop-telegram]]). |
 | **Backup** | The schedule, the archives, the key, and the check after a panel restore ([[shop-backup]]). |
+| **Import** | Customers, wallets, agents and services from MirzaBot ([[shop-import]]). |
 
 ::: warning Subscription links and the admin path
 The dashboard warns when the panel hands customers subscription links on
@@ -133,7 +139,10 @@ Each message and button of the bot can be reworded in each language you
 turned on. A text may use the values its step offers, shown as chips under
 the editor (<code v-pre>{{.Name}}</code>, <code v-pre>{{.Amount}}</code> and so on). The editor previews it
 with sample values, and Shop checks it before keeping it, so a mistake never
-reaches a customer. Messages use Telegram's HTML: `<b>`, `<i>`, `<code>`,
+reaches a customer. A text may use those values and `if`, with comparisons,
+and nothing more: no loops, no formatting functions, no variables of its own
+and no `with`. A text that uses one of them is refused when it is saved or
+previewed. Messages use Telegram's HTML: `<b>`, `<i>`, `<code>`,
 `<a href="…">`. **Back to the built-in** returns to Shop's own wording.
 
 ### Reports
@@ -223,6 +232,13 @@ is back, and is *Refunded* once all of it is.
 is archived instead: it is off sale and out of the list, under **Archive**
 below it, and **Restore** brings it back. Automatic renewals set to it stop,
 and their customers are told.
+
+A product belongs to the panel Shop was registered with when it was made. If
+Shop is later registered with another panel (a new install of the panel
+counts as another, even on the same server; a panel moved with its backup
+does not), the product is marked *another panel's, not sold*: customers do not see it, and no order or payment
+is taken for it, since its account could not be made. To sell it on the
+panel Shop is registered with now, make the product again.
 
 ### A customer {#a-customer}
 
