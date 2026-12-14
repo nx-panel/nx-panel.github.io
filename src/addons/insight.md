@@ -139,6 +139,11 @@ Below it:
   every other country goes in one more, **abroad** (by region, a row per
   country there). A network is shown by its short name; the ⓘ beside it
   gives its AS number and full registered name, on hover or a tap.
+  Between them, **the nodes' internal networks**: clients that reach a node
+  from an address no network routes — its own local network, a provider's
+  internal range, carrier-grade NAT — a row per kind of range. No censor
+  stands between them and the node, so they are only shown: never judged,
+  never in an alert, the AI's table or what is shared with NX.
 
 ## Nodes
 
