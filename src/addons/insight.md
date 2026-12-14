@@ -132,7 +132,9 @@ Below it:
   inbounds across, over the last hour, six hours, day or week. Each cell is
   the share of that network's connections that got through. Point at it for
   the numbers: connections, authenticated, failed handshakes, sessions cut
-  within seconds, round-trip time.
+  within seconds, round-trip time, and the connections the node refused after
+  they authenticated — a switched-off account it keeps for a week, or an
+  address limit — which count as neither a session nor a failure.
   A WireGuard endpoint's cell shows the handshakes that worked instead:
   WireGuard answers no handshake that fails, so a failure cannot be seen.
   Each country whose regions you tell apart gets a table of its own, and

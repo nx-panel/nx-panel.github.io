@@ -334,6 +334,16 @@ an account off. Who switched it off matters:
 **Enable** on a selection leaves off any account that is past its expiry or
 over its volume, and says how many; renew those first.
 
+For seven days after an account is switched off, its nodes keep it, refused:
+the app still reaches the node and every connection is closed at once, so the
+app may look connected while nothing passes. NX Insight then counts its
+retries as refused rather than as failed handshakes, and an account that
+lapsed does not look like a path going bad. Inbounds where the user name is
+the login (SOCKS, HTTP, Mixed, Naive, SSH, Mieru, TrustTunnel) and the
+WireGuard, OpenVPN and OpenConnect endpoints take the account off at once, as
+before. A user name may not begin with `nx-refused:`, the name the nodes keep
+such an account under.
+
 ## Users beyond the licence
 
 The free tier serves 50 users. Accounts beyond what the licence allows are
