@@ -52,7 +52,7 @@ Everything goes to your own shop, storefront 1.
 | Products of the customers' tier | Products from the panel plan of the same volume and days, at their price, **switched off** so you can look them over first |
 | Gift codes and discount codes | Gift codes and percent codes, with their uses |
 
-A phone is imported only when it has 7 to 15 digits. When MirzaBot has
+A phone is imported only when it has 8 to 15 digits, as the bot takes a shared contact. When MirzaBot has
 several products of the same volume and days, a level takes the lowest
 price. When a tier's prices cannot make a level, the result's **Skipped**
 list says so and its agents stay ordinary customers.
