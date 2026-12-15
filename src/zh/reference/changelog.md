@@ -41,7 +41,7 @@ Host pool 中的站点永远不会被改动。
   字体（[[addons/sub-themes#what-a-theme-is]]）；高对比度覆盖所有组件
   （[[use/index#theme-colour-and-density]]）；Escape 只关闭最上层的对话框，用户对话框在请求进行中也能关闭
   （[[use/index#how-dialogs-behave]]）；数量字段发送所输入的值，例如 1.5 GB；dns-01 传播在区域自己的
-  域名服务器上检查（[[use/certificates#acme-challenges]]）；关闭 multipath TCP；依赖已更新，Go 1.27.5。
+  域名服务器上检查（[[use/certificates#acme-challenges]]）；在要求 Host 与握手名称一致的地址上，浏览器为同一证书中的另一名称复用连接时会收到 421 并重新连接，而不是 404（[[use/ingress]]）；关闭 multipath TCP；依赖已更新，Go 1.27.5。
 
 ### v0.3.0 — 2026 年 12 月 4 日 {#panel-v0-3-0}
 

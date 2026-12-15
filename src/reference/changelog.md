@@ -64,7 +64,7 @@ touched.
   Escape closes only the topmost dialog, and a user dialog closes while its
   request runs ([[use/index#how-dialogs-behave]]); amount fields send what was
   typed, such as 1.5 GB; dns-01 propagation is checked on the zone's own
-  nameservers ([[use/certificates#acme-challenges]]); multipath TCP is off;
+  nameservers ([[use/certificates#acme-challenges]]); on an address with **Host must match the handshake**, a browser that reuses a connection for another name the certificate carries is told to reconnect (421) instead of getting a 404 ([[use/ingress]]); multipath TCP is off;
   updated dependencies and Go 1.27.5.
 
 ### v0.3.0 — 4 December 2026 {#panel-v0-3-0}
