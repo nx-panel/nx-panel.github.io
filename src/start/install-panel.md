@@ -147,12 +147,16 @@ same command again later updates the panel in place; see [[start/update]].
 ### What nx-panel.org records
 
 Install, update and the new-version check go through nx-panel.org. Each
-request records the panel's version and platform, a checksum of its binary,
-whether it holds a licence, and the address it came from with its country.
-They are used for licence and release statistics. Addresses are deleted after
-12 months; the counts are kept. Switching off the update check
-(**Check for releases daily** on **Settings → Panel update**) stops the
-panel's daily request.
+time the panel starts, it sends a report that records the panel's version and
+platform, a checksum of its binary and the path it is installed at, whether it
+holds a licence, and the address it came from with its country. An install or
+an update records the version and platform downloaded and the address it came
+from with its country. The daily new-version check sends nothing about the
+panel and is not recorded. They are used for licence and release statistics.
+Addresses and paths are deleted after 12 months; the counts are kept.
+Switching off the update check (**Check for releases daily** on
+**Settings → Panel update**) stops the panel's daily request; the report at
+start is still sent.
 
 ### Lost the link?
 

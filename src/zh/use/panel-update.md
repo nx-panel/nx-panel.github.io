@@ -20,7 +20,7 @@ tags: [panel, install]
 - **安装方式**：systemd 服务、容器，或手动启动；
 - **上次检查**，以及用于重新检查的 **立即检查**。
 
-面板每天检查一次，有新版本时会显示横幅。每日检查会先询问 nx-panel.org，并随请求发送四项信息：面板的版本、架构、它自身程序文件的校验和，以及是否持有许可证。如果 nx-panel.org 没有响应，面板会改为询问 GitHub，且不发送这些信息。nx-panel.org 记录的内容见 [[start/install-panel#what-nx-panel-org-records]]。可以用 **每天检查新版本** 关闭检查，也可以通过命令行关闭（参见 [[reference/cli]]）。关闭后，面板只在你按下 **立即检查** 时才查询，更新按钮依然可用。
+面板每天检查一次，有新版本时会显示横幅。每日检查会先询问 nx-panel.org，不随请求发送任何关于面板的信息。如果 nx-panel.org 没有响应，面板会改为询问 GitHub。nx-panel.org 记录的内容（包括面板每次启动时发送的报告）见 [[start/install-panel#what-nx-panel-org-records]]。可以用 **每天检查新版本** 关闭检查，也可以通过命令行关闭（参见 [[reference/cli]]）。关闭后，面板只在你按下 **立即检查** 时才查询，更新按钮依然可用。
 
 ## 更新面板 {#updating-the-panel}
 

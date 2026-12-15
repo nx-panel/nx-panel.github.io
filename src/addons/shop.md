@@ -207,18 +207,47 @@ Three ways give it to Shop:
   panel by name, sub id, Telegram id or phone; **Link** makes the account
   theirs. An account in another book on the panel than the one the
   customer's storefront gives its accounts to shows **Link anyway**, which
-  only you, not a seller, can press: its renewals are then paid in this
-  storefront.
+  only you, not a seller, can press, and which asks for a second press to
+  confirm: its renewals are then paid in this storefront. A seller's
+  storefront with no panel account fits no account: the panel's own accounts
+  belong to your own storefront.
 - **The customer.** Turn on **Customers add an account they had before
   Shop** on **Settings**. **My services**, in the bot and the web app, then
   offers **An account I already have**, and the customer sends the
-  account's subscription link. When the panel's contact card has a
-  Telegram id, it must be the customer's own; otherwise the customer is
-  told to write to support. Five failed tries in an hour make the next one
-  wait an hour.
+  account's subscription link. Any working form of the link does: Shop
+  reads the id after `/sub/` in it, so the link of the subscription page or
+  of one format works too, and so does the link of an account moved from
+  another panel, whose id may be a short name or hold a `.` or an `@`. The
+  id alone works when it looks like one the panel makes (6 or more letters,
+  digits, `-` and `_`). A text that is no link is asked for again and is
+  not counted as a try. An account with no sub id on the panel, whose link
+  carries its token, cannot be added this way yet: link it by hand. When the
+  panel's contact card has a Telegram id, it must be the customer's own;
+  otherwise the customer is told to write to support.
 
-An account Shop already has is refused, with whose it is; one you
-unlinked from Shop can be linked again. A linked account renews, takes
+  A customer has five tries an hour; the next one waits an hour. A try is
+  given back when it adds the account, when the account is already the
+  customer's own, when an order of the customer it was unlinked from is
+  still open on it (the customer is asked to try again later), and when
+  the panel or Shop failed for another reason than the panel running out
+  of time. Every other try counts: a link no account has, an id made only
+  of `_` and `%`, an account recorded for another Telegram account or
+  already someone else's, and an account of another book than the
+  storefront's, which the customer is told about exactly as about a link
+  no account has. A try also counts, whatever came of it, when the panel
+  was slow to answer, or had to be searched past its first thousand
+  accounts.
+
+An account Shop already has is refused, with whose it is; a seller is not
+told whose when the customer is another storefront's. One you unlinked from
+Shop can be linked again. It brings none of its earlier customer's orders:
+a refund reads only what its new customer paid since. Unlinking cancels the
+service's orders still waiting for money; while one has a receipt waiting
+for review, or is being made on the panel, the unlink is refused until that
+is settled. Linking an account again is refused the same way while an order
+of its earlier customer is still open. The earlier customer's money never
+renews the new customer's service: such an order is not paid from the
+wallet, and its money stays there. A linked account renews, takes
 more traffic and shows its usage like any other.
 
 ## Cancel and delete {#cancel-and-delete}

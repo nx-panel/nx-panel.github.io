@@ -139,17 +139,38 @@ tags: [addons, resellers]
 
 ### 自有域名 {#its-own-domain}
 
-满足以下条件时，店铺的网页应用可以使用自有域名，例如
+店铺的网页应用可以通过以下两种方式之一使用自有域名，例如
 `https://shop.brand.example.net/app/`：
 
-- Shop 通过 ACME 获取证书：安装时 `https` 的答案为 `acme` 或 `acme-http`
-  （[[shop-portal#https]]）；
-- 该域名的 A 或 AAAA 记录指向 Shop 的服务器。
+- **证书由 Shop 持有。** Shop 通过 ACME 获取证书：安装时 `https` 的答案为
+  `acme` 或 `acme-http`（[[shop-portal#https]]），并且该域名的 A 或 AAAA 记录
+  指向 Shop 的服务器。
+- **证书由反向代理持有。** Shop 位于为该域名终止 TLS 的反向代理之后——面板的
+  地址、nginx 或 CDN——并且代理的地址已写入安装时的 `trusted_proxies`
+  （[[shop-portal#behind-a-reverse-proxy]]）。此时 Shop 自己的 `https` 无关紧要。
+  域名指向代理，代理把请求转发给 Shop，并在 `X-Forwarded-Host` 中带上所请求的
+  主机名。
 
-在店铺的**编辑**中输入域名并按**检查并保存**。Shop 会从外部打开该域名，获取其
-证书，并且只有在域名能访问到本 Shop 时才保存。此后该域名只提供该店铺的网页
+两者都不满足时，域名输入框会说明需要设置什么。
+
+在店铺的**编辑**中输入域名并按**检查并保存**。Shop 会像客户一样从外部打开该
+域名，只有在域名能访问到本 Shop 时才保存；使用 ACME 时会顺便获取证书。此后该域名只提供该店铺的网页
 应用，你的后台永远不会在那里打开。要移除域名，清空输入框并保存。域名只能由你
 设置。
+
+#### 位于面板地址之后 {#own-domain-behind-the-panel}
+
+当面板就是 Shop 前面的代理时：
+
+1. 把 Shop 的 `trusted_proxies` 设为 Shop 看到的面板地址，例如同一台服务器上的
+   `127.0.0.1`，然后重启 Shop。
+2. 把域名的 A 或 AAAA 记录指向面板的服务器。
+3. 在 [[use/certificates]] 中通过 ACME 为该域名获取证书，并把它加入监听器的
+   **更多证书**。
+4. 在 **设置 → 地址** 中，在该域名上添加一个 **其他程序** 路由，并把 **代理到**
+   设为 Shop（[[use/ingress#another-program]]）。如果同一监听器上的某个面板路由
+   匹配所有主机，请把该域名加入它的 **排除主机**。
+5. 在 Shop 中，于店铺的**编辑**里输入域名并按**检查并保存**。
 
 ## 卖家不能做的事 {#what-a-seller-cannot-do}
 

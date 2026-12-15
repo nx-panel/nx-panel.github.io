@@ -176,17 +176,41 @@ a storefront. A storefront switched off serves no web app.
 ### Its own domain {#its-own-domain}
 
 A storefront's web app can be served on a domain of its own, such as
-`https://shop.brand.example.net/app/`, when:
+`https://shop.brand.example.net/app/`, in either of two ways:
 
-- Shop gets its certificate by ACME: the install's `https` is `acme` or
-  `acme-http` ([[shop-portal#https]]);
-- the domain's A or AAAA record points at Shop's server.
+- **Shop holds the certificate.** Shop gets its certificate by ACME: the
+  install's `https` is `acme` or `acme-http` ([[shop-portal#https]]), and the
+  domain's A or AAAA record points at Shop's server.
+- **A reverse proxy holds it.** Shop runs behind a reverse proxy that ends TLS
+  for the domain — the panel's addresses, nginx, a CDN — and the proxy's
+  address is in the install's `trusted_proxies`
+  ([[shop-portal#behind-a-reverse-proxy]]). Shop's own `https` does not
+  matter then. The domain points at the proxy, and the proxy forwards it to
+  Shop with the host it was asked for in `X-Forwarded-Host`.
+
+With neither, the domain field says what to set.
 
 On the storefront's **Edit**, type the domain and press **Check and save**.
-Shop opens the domain from outside, gets its certificate, and saves it only if
-the domain reaches this Shop. That domain then serves the storefront's web app
+Shop opens the domain from outside, as a customer would, and saves it only if
+the domain reaches this Shop; with ACME it gets the certificate on the way. That domain then serves the storefront's web app
 and nothing else; your admin never opens there. Clear the field and save to
 take it away. Only you set a domain.
+
+#### Behind the panel's addresses {#own-domain-behind-the-panel}
+
+When the panel is the proxy in front of Shop:
+
+1. Set Shop's `trusted_proxies` to the panel's address as Shop sees it, such
+   as `127.0.0.1` on the same server, and restart Shop.
+2. Point the domain's A or AAAA record at the panel's server.
+3. Get a certificate for the domain by ACME on [[use/certificates]], and add
+   it to the listener's **More certificates**.
+4. On **Settings → Addresses**, add an **Another program** route on the
+   domain with **Proxy to** set to Shop ([[use/ingress#another-program]]). If
+   a panel route on that listener matches every host, add the domain to its
+   **Except hosts**.
+5. In Shop, type the domain on the storefront's **Edit** and press **Check
+   and save**.
 
 ## What a seller cannot do {#what-a-seller-cannot-do}
 
