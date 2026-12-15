@@ -11,6 +11,12 @@ tags: [reference]
 
 ## 面板 {#panel}
 
+### v0.3.2 — 2026 年 12 月 16 日 {#panel-v0-3-2}
+
+通过更新按钮安装（[[use/panel-update]]）。节点保持 v0.3.1。
+
+- 在要求 Host 与握手名称一致的地址上，浏览器为同一证书中的另一名称复用连接时会收到 421 Misdirected Request 并重新连接，而不是 404：面板地址后面的附加组件（如 Shop）不再在另一标签页打开面板或同一证书下的其他附加组件后于 Chrome 中消失（[[use/ingress]]）。
+
 ### v0.3.1 — 2026 年 12 月 15 日 {#panel-v0-3-1}
 
 通过更新按钮安装（[[use/panel-update]]）。请先备份，然后更新面板，并紧接着更新所有节点：Reality Check
@@ -41,7 +47,7 @@ Host pool 中的站点永远不会被改动。
   字体（[[addons/sub-themes#what-a-theme-is]]）；高对比度覆盖所有组件
   （[[use/index#theme-colour-and-density]]）；Escape 只关闭最上层的对话框，用户对话框在请求进行中也能关闭
   （[[use/index#how-dialogs-behave]]）；数量字段发送所输入的值，例如 1.5 GB；dns-01 传播在区域自己的
-  域名服务器上检查（[[use/certificates#acme-challenges]]）；在要求 Host 与握手名称一致的地址上，浏览器为同一证书中的另一名称复用连接时会收到 421 并重新连接，而不是 404（[[use/ingress]]）；关闭 multipath TCP；依赖已更新，Go 1.27.5。
+  域名服务器上检查（[[use/certificates#acme-challenges]]）；关闭 multipath TCP；依赖已更新，Go 1.27.5。
 
 ### v0.3.0 — 2026 年 12 月 4 日 {#panel-v0-3-0}
 
