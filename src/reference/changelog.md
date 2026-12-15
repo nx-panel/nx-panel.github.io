@@ -619,6 +619,7 @@ updated from the panel ([[start/add-node]]).
 | NX Shop v0.0.3 | 24 October 2026 | Package and security updates |
 | NX Shop v0.0.2 | 9 October 2026 | |
 | NX Shop v0.0.1 | 4 October 2026 | First release |
+| Notifier v0.4.6 | 16 December 2026 | The dashboard no longer shows the panel's version, which it recorded at registration and never updated |
 | Notifier v0.4.5 | 15 December 2026 | Package updates; serves its Persian font; multipath TCP is off; Go 1.27.5 |
 | Notifier v0.4.4 | 25 November 2026 | Package updates; opening an SMTP connection over TLS stops when its send is cancelled; its own icon in the browser tab |
 | Notifier v0.4.3 | 12 November 2026 | Package and security updates |
