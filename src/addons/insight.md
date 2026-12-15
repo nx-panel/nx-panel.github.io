@@ -132,13 +132,20 @@ Below it:
   inbounds across, over the last hour, six hours, day or week. Each cell is
   the share of that network's connections that got through. Point at it for
   the numbers: connections, authenticated, failed handshakes, sessions cut
-  within seconds, round-trip time.
+  within seconds, round-trip time, and the connections the node refused after
+  they authenticated — a switched-off account it keeps for a week, or an
+  address limit — which count as neither a session nor a failure.
   A WireGuard endpoint's cell shows the handshakes that worked instead:
   WireGuard answers no handshake that fails, so a failure cannot be seen.
   Each country whose regions you tell apart gets a table of its own, and
   every other country goes in one more, **abroad** (by region, a row per
   country there). A network is shown by its short name; the ⓘ beside it
   gives its AS number and full registered name, on hover or a tap.
+  Between them, **the nodes' internal networks**: clients that reach a node
+  from an address no network routes — its own local network, a provider's
+  internal range, carrier-grade NAT — a row per kind of range. No censor
+  stands between them and the node, so they are only shown: never judged,
+  never in an alert, the AI's table or what is shared with NX.
 
 ## Nodes
 

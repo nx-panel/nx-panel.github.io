@@ -66,6 +66,24 @@ also why the form's **Listen port** carries this note.
 
 See [[protocols/wireguard]] for the options and for client apps.
 
+### Noise for Xray apps {#app-noise}
+
+Xray apps such as v2rayN and v2rayNG can send junk packets before a WireGuard
+tunnel's first packet, so the flow does not start with a WireGuard handshake
+that a filter can recognise. The node drops them, because they are no
+WireGuard message, so the server needs nothing.
+
+Set it under **Masks for Xray apps** on the endpoint's **Basic** tab. The
+lines are the ones an inbound takes ([[use/inbounds]]): `rand`, `str`, `hex`,
+`base64` and `exp`, and **Noise again after silence**. WireGuard sends a
+keepalive every 25 seconds, so a value of 25 or more never fires. The
+endpoint's noise wins over the node's and the panel's
+([[use/subscriptions#app-masks]]); **No noise from above** takes none from
+them.
+
+Only the Xray subscription carries the noise. The `.conf` file, WireGuard
+links and sing-box and Clash apps have no place for it.
+
 ## OpenVPN and OpenConnect
 
 An `openvpn-server` or `openconnect-server` endpoint authenticates each user

@@ -26,7 +26,9 @@ The page shows:
 - **Last checked**, and **Check now** to look again.
 
 The panel checks once a day and shows a banner when a release is out. The daily
-check asks nx-panel.org first. If nx-panel.org does not answer, the panel asks GitHub. What nx-panel.org records is in
+check asks nx-panel.org first and sends nothing about the panel. If
+nx-panel.org does not answer, the panel asks GitHub. What nx-panel.org
+records, including the report the panel sends each time it starts, is in
 [[start/install-panel#what-nx-panel-org-records]]. Switch the check off with
 **Check for releases daily**, or from the command line (see
 [[reference/cli]]). With it off, the panel asks only when you press

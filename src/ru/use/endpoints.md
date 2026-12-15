@@ -74,6 +74,23 @@ tags: [protocols]
 
 Параметры и клиентские приложения описаны в [[protocols/wireguard]].
 
+### Noise для приложений Xray {#app-noise}
+
+Приложения Xray, такие как v2rayN и v2rayNG, могут отправлять мусорные пакеты
+перед первым пакетом туннеля WireGuard, чтобы поток не начинался с рукопожатия
+WireGuard, которое фильтр может распознать. Узел отбрасывает их, потому что
+это не сообщения WireGuard, так что серверу ничего не нужно.
+
+Задайте его в **Masks for Xray apps** на вкладке **Basic** эндпоинта. Строки
+те же, что у инбаунда ([[use/inbounds]]): `rand`, `str`, `hex`, `base64` и
+`exp`, а также **Noise again after silence**. WireGuard отправляет keepalive
+каждые 25 секунд, поэтому значение 25 или больше никогда не срабатывает. Noise
+эндпоинта важнее noise узла и панели ([[use/subscriptions#app-masks]]);
+**No noise from above** ничего у них не берёт.
+
+Noise несёт только подписка Xray. У файла `.conf`, ссылок WireGuard и
+приложений sing-box и Clash для него нет места.
+
 ## OpenVPN и OpenConnect {#openvpn-and-openconnect}
 
 Эндпоинт `openvpn-server` или `openconnect-server` проверяет каждого

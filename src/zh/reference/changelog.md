@@ -11,6 +11,38 @@ tags: [reference]
 
 ## 面板 {#panel}
 
+### v0.3.1 — 2026 年 12 月 15 日 {#panel-v0-3-1}
+
+通过更新按钮安装（[[use/panel-update]]）。请先备份，然后更新面板，并紧接着更新所有节点：Reality Check
+的应答在两者之间发生了变化。v0.3.0 节点没有 Reality Check，面板会提示它版本过旧。在本版本之前从源码构建的
+节点仍按旧方式应答，经由它的扫描可能丢弃不在列表中的已发现站点；下次扫描时它们会回来。列表中的站点和
+Host pool 中的站点永远不会被改动。
+
+- **Reality Check：** 每个节点附近的 REALITY 目标，由节点自己发现并检查，再从你的其他节点通过真实的
+  REALITY 连接测试。节点可以有自己的目标，入站可以跟随它；host 为空的入站可以使用节点的 Host pool。
+  需要节点 v0.3.1（[[protocols/vless-reality#reality-check]]）。
+- **启动时的报告：** 面板每次启动都会向 nx-panel.org 发送一份报告，无论更新检查是开还是关。报告包含面板的
+  版本和平台、其二进制文件的校验和与安装路径，以及是否持有许可证。nx-panel.org 还会记录报告来自的地址及该
+  地址所在的国家。每日检查不再发送任何关于面板的信息。这些写在许可证第 4 条以及安装和更新页面中
+  （[[start/install-panel#what-nx-panel-org-records]]、[[start/update#what-nx-panel-org-records]]）。
+- **已关闭的账户：** 在其节点上保留一周并被拒绝，因此其应用的重试被计为"被拒绝"，而不是握手失败。
+  需要节点 v0.3.1（[[use/users#disabling-and-enabling]]）。
+- **即时通讯预览：** 在即时通讯软件中发送、为生成预览而被拉取的链接会得到订阅页面，不再算作安装
+  （[[use/subscriptions#the-subscription-page]]）；设备列表显示每台设备的应用
+  （[[use/users#devices-and-addresses]]）。
+- **续期：** 在用户行菜单中一步增加天数或日历月份和流量并清零用量（#18）；**续期与赠送**也可以清零用量
+  （[[use/users#renewing-an-account]]、[[use/user-operations#extend-and-gift]]）。
+- **日期：** 行菜单中的对话框，显示账户的时间线；导入的账户保留其创建日期，**最早创建**和**最新创建**按它排序
+  （[[use/users#live-connections]]、[[use/users#search-filters-and-sort]]）。
+- **Xray 客户端：** Xray 订阅以 Xray 客户端现在需要的扁平形式写出站，WireGuard 条目带上 noise，支持
+  `exp` 数据包和静默后重发（[[use/endpoints#app-noise]]）。
+- **插件：** 面板安装的插件有 **更改设置**（[[use/addons#changing-its-settings]]）。
+- 每个表格在浏览器中记住每页行数（[[use/index#how-list-pages-work]]）；波斯文使用面板自带的 Vazirmatn
+  字体（[[addons/sub-themes#what-a-theme-is]]）；高对比度覆盖所有组件
+  （[[use/index#theme-colour-and-density]]）；Escape 只关闭最上层的对话框，用户对话框在请求进行中也能关闭
+  （[[use/index#how-dialogs-behave]]）；数量字段发送所输入的值，例如 1.5 GB；dns-01 传播在区域自己的
+  域名服务器上检查（[[use/certificates#acme-challenges]]）；关闭 multipath TCP；依赖已更新，Go 1.27.5。
+
 ### v0.3.0 — 2026 年 12 月 4 日 {#panel-v0-3-0}
 
 通过更新按钮安装（[[use/panel-update]]）。请先备份，并先更新面板再更新节点：本面板可与 v0.2.1
@@ -169,6 +201,22 @@ v0.1.2 节点配合使用，它们只是缺少下面的路径计数；v0.2.0 节
 
 ## 节点 {#node}
 
+### v0.3.1 — 2026 年 12 月 15 日 {#node-v0-3-1}
+
+**请先将面板更新到 v0.3.1**，然后紧接着更新所有节点：Reality Check 的应答在两者之间发生了变化，在本版本之前
+从源码构建的节点可能使扫描丢弃不在列表中的已发现站点，直到下次扫描。节点更新到 v0.3.1 之前，已关闭的账户
+仍像以前一样立即从该节点上移除。
+
+- **Reality Check：** 节点发现其自身地址附近的站点，并从自己的网络检查每一个，不保存任何内容；其应答说明
+  一次运行如何结束，因此中途中断的运行不会删除任何内容（[[protocols/vless-reality#reality-check]]）。
+- **已关闭的账户：** 一周内被拒绝，并与握手失败分开计数（[[use/users#disabling-and-enabling]]、
+  [[addons/insight]]）。
+- **半关闭的连接** 在静默 30 秒后关闭，不再因对端从不完成关闭而堆积（#19）。
+- **修复：** 拒绝在活动的 XHTTP 会话上的第二个 GET；发送 QUIC 分片的客户端不能再把连接拖在嗅探中；UDP
+  会话的队列有上限；所有监听器关闭 multipath TCP；dns-01 传播在区域自己的域名服务器上检查
+  （[[use/certificates#acme-challenges]]）。
+- 依赖已更新，Go 1.27.5。
+
 ### v0.3.0 — 2026 年 12 月 4 日 {#node-v0-3-0}
 
 **请先将面板更新到 v0.3.0**，再从节点页面逐个更新节点。v0.2.1 节点仍可与其配合使用，只是没有
@@ -283,10 +331,13 @@ tailnet 报告。如果某个模板的路由规则设置了 `fallback_delay`，�
 
 | 版本 | 日期 | 说明 |
 |---|---|---|
+| NX Mesh v0.1.1 | 2026 年 12 月 15 日 | 软件包更新，其中包括 Tailscale 1.106.5；管理后台有了自己的图标，并自带波斯文字体；关闭 multipath TCP；Go 1.27.5（[[addons/mesh]]） |
 | NX Mesh v0.1.0 | 2026 年 12 月 3 日 | 首个版本，免费且开源；需要面板 v0.3.0，**Tailnet** 抽屉需要节点 v0.3.0（[[addons/mesh]]） |
+| NX Insight v0.0.6 | 2026 年 12 月 15 日 | 来自节点自身内部网络的客户端在概览中有单独的表格，且从不被评判；矩阵显示节点拒绝的连接，这需要面板和节点 v0.3.1（[[addons/insight#overview]]）；读取 NX 报告的新形式；自带波斯文字体；关闭 multipath TCP；软件包更新，Go 1.27.5 |
 | NX Insight v0.0.5 | 2026 年 12 月 4 日 | 需要面板 v0.2.1。模式 B 只发送在 **NX 网络** 页面勾选的国家（伊朗、俄罗斯、中国中的若干个）；NX 的两个数据源——每小时各客户端网络和地区的状况，以及每天（仅限有许可证的面板）各协议形态的状况——显示在 AI 分析页面的 **NX** 选项卡中；对某网络自身流量不足的节点或 inbound，按每日数据源在订阅顺序中排位（[[addons/insight]]） |
 | NX Insight v0.0.2 | 2026 年 11 月 25 日 | 需要面板 v0.2.1。**Mode B**，开启前保持关闭：每小时向 NX 发送批次并取回 NX 的报告（[[addons/insight]]）；新增 **设置** 页面，用于告警、AI 模型、metrics 令牌和账户 |
 | NX Insight v0.0.1 | 2026 年 11 月 23 日 | 首个版本；需要面板和节点 v0.2.0（[[addons/insight]]） |
+| NX Shop v0.3.1 | 2026 年 12 月 15 日 | 一个开关，让客户不用 Telegram 小程序、留在聊天中（[[addons/shop-portal#one-app-two-places]]）；你自己店铺的新账户交给面板的运营者或分销商（[[addons/shop-storefronts#making-a-storefront]]）；在 Shop 之前于面板上创建的账户：从面板联系信息导入（[[addons/shop-import#from-this-panel]]）、在客户页面手动关联，或由客户凭订阅链接自行添加（[[addons/shop#accounts-from-before-shop]]）；店铺的自有域名可放在受信任的代理之后，例如面板的地址（[[addons/shop-storefronts#own-domain-behind-the-panel]]）；修正接管面板账户时的手机号匹配：波斯文和阿拉伯文数字、国家代码之后的长途前缀 0 或 8，以及带多个代码的手机号验证（[[addons/shop-import#from-this-panel]]）；价格字段接受波斯文数字和负号；字段的长说明移到 ⓘ 后面；Go 1.27.5 |
 | NX Shop v0.3.0 | 2026 年 12 月 14 日 | 店铺：代理以自己的 Telegram 机器人、名称、颜色、标志和价格销售你的商品，拥有自己的后台和网页应用（`/s/<slug>/app/` 或自有域名）；其客户要么付款到代理自己的银行卡和网关、从其预付钱包扣除批发价，要么付款到你的、利润进入其钱包（[[addons/shop-storefronts]]）。一个机器人只服务一个店铺：其他店铺已在用的令牌会被拒绝。在 Shop 注册到其他面板时创建的商品不再出售（[[addons/shop#a-product]]）。机器人、网页应用和群组中的客服工单；新配置与最后在线；群组的每日报告及销售和错误消息；手机号验证；防刷屏（[[addons/shop-support]]）。银行卡每日上限、凭证自动通过、付到您自己地址的波场 USDT、网关的 epay 协议（[[addons/shop-payments]]）。代理申请、结束日期和每月最低额（[[addons/shop-agents]]）。从 MirzaBot 导入（[[addons/shop-import]]）。后台的语言与主题菜单与面板一致：浅色、深色或高对比度，五种主色，紧凑布局，保存在浏览器中（[[addons/shop#the-admin]]） |
 | NX Shop v0.2.1 | 2026 年 12 月 3 日 | 即使 Shop 的公开地址已以管理后台路径结尾，管理后台也能在 Telegram 内打开（[[addons/shop-telegram#admin]]）；在机器人聊天中发送 `/receipts` 会列出待审收据；已绑定的管理员在机器人菜单中有 **🛠 管理**；只审核收据的 Telegram 账户会收到如何绑定的说明；绑定消息会介绍 `/admin` 和 `/find` |
 | NX Shop v0.2.0 | 2026 年 12 月 3 日 | 商品分类（[[addons/shop#categories]]）；套餐也可作为续费出售并带上其限制（[[addons/shop#renewing-from-a-plan]]）；取消、恢复和删除服务，可全额、按比例或指定金额退款，部分退款，商品归档，删除客户（[[addons/shop#cancel-and-delete]]）；Telegram 中的管理员：绑定到管理员账户、迷你应用形式的管理后台、`/admin` 和 `/find`（[[addons/shop-telegram]]）。之前连接的 Telegram 账户在重新连接前只能审核凭证 |
@@ -298,6 +349,7 @@ tailnet 报告。如果某个模板的路由规则设置了 `fallback_delay`，�
 | NX Shop v0.0.3 | 2026 年 10 月 24 日 | 软件包更新和安全修复 |
 | NX Shop v0.0.2 | 2026 年 10 月 9 日 | |
 | NX Shop v0.0.1 | 2026 年 10 月 4 日 | 首个版本 |
+| Notifier v0.4.5 | 2026 年 12 月 15 日 | 软件包更新；自带波斯文字体；关闭 multipath TCP；Go 1.27.5 |
 | Notifier v0.4.4 | 2026 年 11 月 25 日 | 软件包更新；发送被取消时，基于 TLS 的 SMTP 连接建立会随之停止；浏览器标签页使用自己的图标 |
 | Notifier v0.4.3 | 2026 年 11 月 12 日 | 软件包更新和安全修复 |
 | Notifier v0.4.2 | 2026 年 11 月 7 日 | 拒绝来自其他 origin 的写入请求；安装时询问受信任的代理和监听地址（[[addons/notifier#install]]） |
@@ -307,6 +359,7 @@ tailnet 报告。如果某个模板的路由规则设置了 `fallback_delay`，�
 | Notifier v0.3.0 | 2026 年 10 月 9 日 | |
 | Notifier v0.2.0 | 2026 年 10 月 4 日 | |
 | Notifier v0.1.0 | 2026 年 10 月 4 日 | 首个版本 |
+| nx-migrate v0.1.5 | 2026 年 12 月 15 日 | 软件包更新和小修复（[[start/migrate]]） |
 | nx-migrate v0.1.4 | 2026 年 12 月 11 日 | 用户按其在旧面板中的 id 顺序创建（Marzban：按其 API 列出的顺序），并保留在旧面板中的创建日期（除 Hiddify 以及不记录该日期的较旧版本 3x-ui 和 x-ui 外的所有面板）；Marzban 或 PasarGuard 中不带时区的日期不再导致用户列表读取中断；向导自带波斯语字体；Go 1.27.5 及安全修复（[[start/migrate]]） |
 | nx-migrate v0.1.3 | 2026 年 11 月 25 日 | 软件包更新和 linter 发现的小修复（[[start/migrate]]） |
 | nx-migrate v0.1.2 | 2026 年 11 月 22 日 | 适配面板 0.1.1 及以后。旧面板的订阅地址（3x-ui 在 2096 端口上的随机路径、s-ui 和 x-ui 的路径、Marzban 的前缀）可以在 NX 的地址中变成重定向，客户现有的链接继续可用；因为会更改 NX 自己的地址，不勾选就不会启用。NX 已有的账号或管理员会报告为已存在而不是失败；Go 1.27.4 和 SQLite 驱动更新（[[start/migrate]]） |

@@ -256,7 +256,8 @@ from it and keeps it up to date. Opened in a browser, it shows the
   Throne once switched on) are listed and counted against the
   **Device limit**. A device past the limit is refused the configuration. One
   that already has it keeps working until you **Forget** it, which frees its
-  place.
+  place. Each shows its model and system when the app sends them, and the app
+  it fetched with.
 - **Active addresses**: where the account connected from in the last ten
   minutes, across every node.
 - The number of open sessions, with a way into **Live connections**.
@@ -281,10 +282,37 @@ a connection would match; see [[use/routing]]). **Usage by node** takes the
 same windows as a node's per-user usage, a whole **Month** among them, and
 its **CSV** button downloads the split as a spreadsheet.
 
+**Dates** on the same menu gathers the account's timeline in one place: when
+it was created, when it was last edited, when its plan started, when it
+expires, its next usage reset, when it was last online, when an app last
+fetched its subscription (with the app and its address) and when its
+subscription link was last opened. Each is shown as a date in the panel's
+timezone and as how long ago it was. Traffic and subscription fetches are not
+edits, so they do not move **Last edited**. An account moved from another
+panel keeps the creation date it had there (see [[start/migrate]]).
+
 ## Renewing an account
 
-To renew, edit the account and move its **Expiry** or raise its **Volume**, or
-use **Extend and gift** to add days or traffic to one or many accounts (see
+To renew one account, open its row menu (**⋮**) and choose **Renew**. The
+dialog shows when the account ends and how much it has used, and takes:
+
+- **Add time**: a number of **Days** or calendar **Months**, counted from
+  today for an account that has run out and added to its date for one that
+  still has time. A month lands on the same day of the month (the 31st on
+  the last day of a shorter month), in the **Calendar** you pick: Gregorian
+  or Persian. For a plan that starts at the first connection and has not
+  started yet, only days are offered, and they lengthen the plan.
+- **Add traffic**: in GB, added to the volume.
+- **Zero the usage as well**: the current cycle's used traffic starts again
+  from zero; the lifetime totals stay.
+
+An account that never expires has no days to renew, and one with unlimited
+traffic has no traffic to add; the dialog switches those fields off. An
+account the panel had switched off for its date or its volume is back on as
+soon as the renewal is saved.
+
+You can also edit the account and move its **Expiry** or raise its
+**Volume**, or use **Extend and gift** to renew many accounts at once (see
 [[use/user-operations]]). An account the panel switched off for its date or
 its volume comes back on by itself within a minute once it is within its
 limits again.
@@ -305,6 +333,16 @@ an account off. Who switched it off matters:
 
 **Enable** on a selection leaves off any account that is past its expiry or
 over its volume, and says how many; renew those first.
+
+For seven days after an account is switched off, its nodes keep it, refused:
+the app still reaches the node and every connection is closed at once, so the
+app may look connected while nothing passes. NX Insight then counts its
+retries as refused rather than as failed handshakes, and an account that
+lapsed does not look like a path going bad. Inbounds where the user name is
+the login (SOCKS, HTTP, Mixed, Naive, SSH, Mieru, TrustTunnel) and the
+WireGuard, OpenVPN and OpenConnect endpoints take the account off at once, as
+before. A user name may not begin with `nx-refused:`, the name the nodes keep
+such an account under.
 
 ## Users beyond the licence
 

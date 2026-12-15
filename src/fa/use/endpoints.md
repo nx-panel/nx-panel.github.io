@@ -67,6 +67,23 @@ panel users)**. **Private key** سرور برایتان ساخته می‌شود
 
 برای گزینه‌ها و اپ‌های کلاینت، [[protocols/wireguard]] را ببینید.
 
+### noise برای اپ‌های Xray {#app-noise}
+
+اپ‌های Xray مثل v2rayN و v2rayNG می‌توانند پیش از اولین بسته‌ی تونل WireGuard
+بسته‌های بی‌معنا بفرستند، تا جریان با handshake وایرگاردی شروع نشود که فیلتر
+بتواند آن را بشناسد. نود آن‌ها را دور می‌ریزد، چون پیام WireGuard نیستند، پس
+سرور به چیزی نیاز ندارد.
+
+آن را زیر **Masks for Xray apps** در زبانه‌ی **Basic** اندپوینت تنظیم کنید.
+خط‌ها همان خط‌های اینباند هستند ([[use/inbounds]]): `rand`، `str`، `hex`،
+`base64` و `exp`، به‌علاوه‌ی **Noise again after silence**. WireGuard هر ۲۵
+ثانیه یک keepalive می‌فرستد، پس مقدار ۲۵ یا بیشتر هیچ‌وقت عمل نمی‌کند. noise
+اندپوینت بر noise نود و پنل غلبه می‌کند ([[use/subscriptions#app-masks]])؛
+**No noise from above** چیزی از آن‌ها نمی‌گیرد.
+
+فقط اشتراک Xray این noise را می‌برد. فایل `.conf`، لینک‌های WireGuard و اپ‌های
+sing-box و Clash جایی برای آن ندارند.
+
 ## OpenVPN و OpenConnect {#openvpn-and-openconnect}
 
 اندپوینت `openvpn-server` یا `openconnect-server` هر کاربر را با نام حساب و

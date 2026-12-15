@@ -24,6 +24,7 @@ sub-themes/
 
 - `index.html` 是一个 [Go `html/template`](https://pkg.go.dev/html/template)：普通的 HTML，带有 `{{ … }}` 占位符，面板在每次访问时填充它们。面板会按每个值所在的位置对其转义，因此用户的备注无法往页面里添加标记。
 - 目录中的其他文件通过 `{{ .AssetBase }}/<name>` 提供：`<link rel="stylesheet" href="{{ .AssetBase }}/style.css">`。名称以点开头的文件永远不会被提供。
+- `{{ .AssetBase }}/vazirmatn.woff2` 总是有响应：主题自己的同名文件，没有时则是面板自带的 Vazirmatn（可变字重，SIL OFL 1.1）。内置页面从这里加载波斯语字体，因此不依赖 Google Fonts；主题也可以用限定于阿拉伯文字的 `@font-face` 这样做（`unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F`）。
 - 目录名就是主题在面板中的名称：字母、数字、`.`、`_` 和 `-`，最多 64 个字符。
 - 字面的 `<title>` 是主题在面板选择器中的名称。标题中含有占位符时，选择器显示目录名。
 - 不需要构建步骤。修改后几秒内面板会重新读取文件，无需重启。

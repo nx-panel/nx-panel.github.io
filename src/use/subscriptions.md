@@ -142,11 +142,13 @@ App config files (`.conf`, `.ovpn`) keep their own file names.
 **Masks for Xray apps** on this page sets the fragment and the noise that Xray
 apps such as v2rayN and v2rayNG receive, for every node and inbound at once.
 The fields are the ones an inbound has ([[use/inbounds]]): the fragment applies
-to vless, vmess and trojan entries, the noise to hysteria2 entries.
+to vless, vmess and trojan entries, the noise to hysteria2 and WireGuard
+entries.
 
 Each level wins over the one after it:
 
-1. the inbound's own masks;
+1. the inbound's own masks, or a WireGuard endpoint's own noise
+   ([[use/endpoints#app-noise]]);
 2. the node's, under **Masks for Xray apps** in the node form;
 3. this page.
 
@@ -188,6 +190,12 @@ usage, expiry, the history of their traffic, and each way to connect with a QR
 code, a copy button and buttons that import the subscription into common
 apps. WireGuard, OpenVPN and OpenConnect users also get their app config files
 there. The page follows the user's browser language.
+
+A link sent in a messenger (Telegram, WhatsApp, Signal, Viber, Discord and the
+like) is fetched by the messenger to draw its preview. That fetch gets the page
+too, the way a browser does, and never counts as the subscription being
+installed: it raises no **Subscription installed** notice and is not the
+user's last fetch.
 
 **Settings → Subscriptions → Subscription page**:
 

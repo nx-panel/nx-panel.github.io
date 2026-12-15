@@ -126,8 +126,8 @@ The row menu holds the rest:
 - **Check for an update** (signed addons).
 - **Review the update**, when one is waiting.
 - **Certificate**.
-- **Update on its host** and **Remove from its host**, for an addon the panel
-  installed over SSH or on this server.
+- **Update on its host**, **Change settings** and **Remove from its host**, for
+  an addon the panel installed over SSH or on this server.
 - **Suspend** or **Resume**.
 - **Remove**, last, asked once more before it goes.
 
@@ -173,6 +173,35 @@ press **Check for an update**:
 Installing the new version itself happens where the addon runs:
 **Update on its host** for an addon the panel installed, or its install command
 run again on its server. [[start/install-addon]] has the commands.
+
+## Changing its settings
+
+**Change settings** changes the answers an addon was installed with, such as
+its port, its HTTPS mode or its bot token, for an addon the panel installed
+over SSH or on this server. The panel runs the install script of the release
+installed there again, with only the answers you fill in; the script keeps
+every other answer, and nothing is upgraded.
+
+The panel does not keep an addon's answers, because secrets are among them,
+so it does not know the current values: every field starts empty, and an empty
+field keeps what the addon has. Only what you fill in is checked, the same way
+the install checks it. The change log records which settings changed, never
+their values, and a secret the script prints back is masked in its log. Over
+SSH it asks for the same login as **Update on its host**.
+
+- Switching HTTPS to **panel** needs a certificate from the panel's store,
+  chosen in the dialog (the one the addon already has is kept), and the addon
+  registered, since it fetches the certificate with its own token.
+- Switching HTTPS away from **panel** leaves that certificate chosen and
+  unused; clear it under **Certificate** when you no longer need it.
+- A change of HTTPS, port, public address or path may move the address the
+  panel reaches the addon at. The dialog then shows that address; give the new
+  one, and the panel saves it once the change has run.
+
+An addon installed by its command has no **Change settings**: run its install
+command again on its server with `--opt KEY=VALUE` for each setting to change.
+When the release installed there can no longer be run (its files are gone from
+GitHub), the panel says so: update it first, then change its settings.
 
 ## Certificates from the panel
 
