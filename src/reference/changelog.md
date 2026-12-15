@@ -14,6 +14,59 @@ and [the node](https://github.com/nx-panel/node/releases).
 
 ## Panel
 
+### v0.3.1 — 15 December 2026 {#panel-v0-3-1}
+
+Installs from the update button ([[use/panel-update]]). Take a backup first,
+then update the panel and, straight after it, every node: Reality Check's
+answer changed between the two. A node on v0.3.0 has no Reality Check, and the
+panel says it is too old. A node built from source before this release answers
+the old way, and a scan through it can drop found sites that are not listed;
+they come back on the next scan. Listed sites and Host pool sites are never
+touched.
+
+- **Reality Check:** REALITY targets near each node, found and checked from
+  the node itself, then tested from your other nodes through a real REALITY
+  connection. A node can have its own target, which an inbound can follow, and
+  a Host pool for inbounds whose host is empty. Needs node v0.3.1
+  ([[protocols/vless-reality#reality-check]]).
+- **The report at start:** each time the panel starts, it sends one report to
+  nx-panel.org, whether the update check is on or off. It carries the panel's
+  version and platform, a checksum of its binary and the path it is installed
+  at, and whether it holds a licence. nx-panel.org also records the address it
+  came from and that address's country. The daily check now sends nothing
+  about the panel. This is in clause 4 of the licence and on the install and
+  update pages ([[start/install-panel#what-nx-panel-org-records]],
+  [[start/update#what-nx-panel-org-records]]).
+- **Switched-off accounts:** kept on their nodes, refused, for a week, so
+  their apps' retries are counted as refused rather than as failed handshakes.
+  Needs node v0.3.1 ([[use/users#disabling-and-enabling]]).
+- **Messenger previews:** a link sent in a messenger and fetched for its
+  preview gets the subscription page and no longer counts as an install
+  ([[use/subscriptions#the-subscription-page]]); the device list shows each
+  device's app ([[use/users#devices-and-addresses]]).
+- **Renew:** on a user's row menu, adds days or calendar months and traffic
+  and zeroes the usage in one step (#18); **Extend and gift** can zero the
+  usage too ([[use/users#renewing-an-account]],
+  [[use/user-operations#extend-and-gift]]).
+- **Dates:** a dialog on the row menu with an account's timeline; an imported
+  account keeps its creation date, and **Oldest first** and **Newest first**
+  sort by it ([[use/users#live-connections]],
+  [[use/users#search-filters-and-sort]]).
+- **Xray apps:** the Xray subscription writes its outbounds in the flat form
+  that Xray apps now need, and WireGuard entries carry the noise, with `exp`
+  packets and a reset after silence ([[use/endpoints#app-noise]]).
+- **Addons:** **Change settings** for an addon the panel installed
+  ([[use/addons#changing-its-settings]]).
+- Every table keeps its rows per page in the browser
+  ([[use/index#how-list-pages-work]]); Persian is drawn in Vazirmatn, which
+  the panel serves itself ([[addons/sub-themes#what-a-theme-is]]); high
+  contrast reaches every component ([[use/index#theme-colour-and-density]]);
+  Escape closes only the topmost dialog, and a user dialog closes while its
+  request runs ([[use/index#how-dialogs-behave]]); amount fields send what was
+  typed, such as 1.5 GB; dns-01 propagation is checked on the zone's own
+  nameservers ([[use/certificates#acme-challenges]]); multipath TCP is off;
+  updated dependencies and Go 1.27.5.
+
 ### v0.3.0 — 4 December 2026 {#panel-v0-3-0}
 
 Installs from the update button ([[use/panel-update]]). Take a backup first,
@@ -347,6 +400,29 @@ its **Update** page ([[use/panel-update]]).
 
 ## Node
 
+### v0.3.1 — 15 December 2026 {#node-v0-3-1}
+
+**Update the panel to v0.3.1 first**, then every node straight after:
+Reality Check's answer changed between the two, and a node built from source
+before this release can make a scan drop found sites that are not listed
+until the next scan. Until a node is on v0.3.1, a switched-off account is
+taken off it at once, as before.
+
+- **Reality Check:** the node finds sites near its own addresses and checks
+  each one from its own network, keeping nothing; its answer says how a run
+  ended, so a run cut short removes nothing
+  ([[protocols/vless-reality#reality-check]]).
+- **Switched-off accounts:** refused for a week and counted apart from failed
+  handshakes ([[use/users#disabling-and-enabling]], [[addons/insight]]).
+- **Half-closed connections** close after 30 seconds of silence, instead of
+  piling up when a peer never finishes closing (#19).
+- **Fixes:** a second GET on a live XHTTP session is refused; a client feeding
+  QUIC fragments can no longer hold a connection in sniffing; UDP sessions'
+  queues are bounded; multipath TCP is off on every listener; dns-01
+  propagation is checked on the zone's own nameservers
+  ([[use/certificates#acme-challenges]]).
+- Updated dependencies and Go 1.27.5.
+
 ### v0.3.0 — 4 December 2026 {#node-v0-3-0}
 
 **Update the panel to v0.3.0 first**, then each node from the Nodes page. A
@@ -519,11 +595,13 @@ updated from the panel ([[start/add-node]]).
 
 | Release | Date | Notes |
 |---|---|---|
+| NX Mesh v0.1.1 | 15 December 2026 | Package updates, among them Tailscale 1.106.5; the admin has its own icon and serves its Persian font; multipath TCP is off; Go 1.27.5 ([[addons/mesh]]) |
 | NX Mesh v0.1.0 | 3 December 2026 | First release, free and open source; needs panel v0.3.0, and nodes v0.3.0 for the **Tailnet** drawer ([[addons/mesh]]) |
+| NX Insight v0.0.6 | 15 December 2026 | Clients on a node's own internal networks get a table of their own on the overview and are never judged; the matrix shows the connections a node refused, which needs panel and nodes v0.3.1 ([[addons/insight#overview]]); reads the newer form of NX's report; serves its Persian font; multipath TCP is off; package updates and Go 1.27.5 |
 | NX Insight v0.0.5 | 4 December 2026 | Needs panel v0.2.1. Mode B shares only the countries ticked on the **NX network** page, of Iran, Russia and China; NX's two feeds — hourly, how each client network and region fared, and daily, for licensed panels, how each protocol shape fared — in the **NX** tab of the AI analysis page; a node or inbound with too little traffic of its own for a network is placed in the subscription order by the daily feed ([[addons/insight]]) |
 | NX Insight v0.0.2 | 25 November 2026 | Needs panel v0.2.1. **Mode B**, off until turned on: hourly batches to NX and NX's report back ([[addons/insight]]); a **Settings** page for alerts, the AI model, the metrics token and the account |
 | NX Insight v0.0.1 | 23 November 2026 | First release; needs panel and nodes v0.2.0 ([[addons/insight]]) |
-| NX Shop v0.4.0 | not released yet | A switch that keeps customers in the chat, without the Telegram Mini App ([[addons/shop-portal#one-app-two-places]]); your own storefront's new accounts given to a panel operator or reseller ([[addons/shop-storefronts#making-a-storefront]]); accounts made on the panel before Shop: imported from the panel's contact field ([[addons/shop-import#from-this-panel]]), linked by hand on a customer's page, or added by the customer with the subscription link ([[addons/shop#accounts-from-before-shop]]) |
+| NX Shop v0.3.1 | 15 December 2026 | A switch that keeps customers in the chat, without the Telegram Mini App ([[addons/shop-portal#one-app-two-places]]); your own storefront's new accounts given to a panel operator or reseller ([[addons/shop-storefronts#making-a-storefront]]); accounts made on the panel before Shop: imported from the panel's contact field ([[addons/shop-import#from-this-panel]]), linked by hand on a customer's page, or added by the customer with the subscription link ([[addons/shop#accounts-from-before-shop]]); a storefront's own domain served behind a trusted proxy, such as the panel's addresses ([[addons/shop-storefronts#own-domain-behind-the-panel]]); fixes to matching phones when adopting accounts: Persian and Arabic digits, a trunk prefix after the country code, and a phone gate with several codes ([[addons/shop-import#from-this-panel]]); price fields take Persian digits and the minus sign; long field notes moved behind an ⓘ; Go 1.27.5 |
 | NX Shop v0.3.0 | 14 December 2026 | Storefronts: an agent sells your products under its own Telegram bot, name, colour, logo and prices, with its own admin and web app at `/s/<slug>/app/` or a domain of its own; its customers pay its own cards and gateways from its prepaid wallet, or yours with its margin to its wallet ([[addons/shop-storefronts]]). A bot serves one storefront: a token another storefront has is refused. A product made while Shop was registered with another panel is no longer sold ([[addons/shop#a-product]]). Support tickets in the bot, the web app and your group; new configs and last online for a service; the group's daily report and sale and error messages; a phone gate; a flood guard ([[addons/shop-support]]). Daily caps per card, receipts approved by themselves, USDT on TRON to your own address, the epay protocol for a gateway ([[addons/shop-payments]]). Agency applications, end dates and monthly minimums ([[addons/shop-agents]]). Import from MirzaBot ([[addons/shop-import]]). The admin's language and theme menus, as in the panel: light, dark or high contrast, five colours, a compact density, kept in the browser ([[addons/shop#the-admin]]) |
 | NX Shop v0.2.1 | 3 December 2026 | The admin opens inside Telegram when Shop's public address already ends with the admin's path ([[addons/shop-telegram#admin]]); `/receipts` in the bot's chat lists the receipts waiting; **🛠 Admin** in the bot's menu for a bound admin; a Telegram account that approves receipts only is told how to bind it; the pairing message names `/admin` and `/find` |
 | NX Shop v0.2.0 | 3 December 2026 | Product categories ([[addons/shop#categories]]); a plan sold as a renewal too, with its limits ([[addons/shop#renewing-from-a-plan]]); cancel, resume and delete a service with a full, pro-rata or typed refund, partial refunds, product archive, customer delete ([[addons/shop#cancel-and-delete]]); the admin in Telegram: pairing bound to your admin account, the admin as a mini-app, `/admin` and `/find` ([[addons/shop-telegram]]). Telegram accounts paired before approve receipts only until paired again |
@@ -535,6 +613,7 @@ updated from the panel ([[start/add-node]]).
 | NX Shop v0.0.3 | 24 October 2026 | Package and security updates |
 | NX Shop v0.0.2 | 9 October 2026 | |
 | NX Shop v0.0.1 | 4 October 2026 | First release |
+| Notifier v0.4.5 | 15 December 2026 | Package updates; serves its Persian font; multipath TCP is off; Go 1.27.5 |
 | Notifier v0.4.4 | 25 November 2026 | Package updates; opening an SMTP connection over TLS stops when its send is cancelled; its own icon in the browser tab |
 | Notifier v0.4.3 | 12 November 2026 | Package and security updates |
 | Notifier v0.4.2 | 7 November 2026 | Refuses writes sent from another origin; asks for trusted proxies and a listen address at install ([[addons/notifier#install]]) |
@@ -544,6 +623,7 @@ updated from the panel ([[start/add-node]]).
 | Notifier v0.3.0 | 9 October 2026 | |
 | Notifier v0.2.0 | 4 October 2026 | |
 | Notifier v0.1.0 | 4 October 2026 | First release |
+| nx-migrate v0.1.5 | 15 December 2026 | Package updates and small fixes ([[start/migrate]]) |
 | nx-migrate v0.1.4 | 11 December 2026 | Users are created in the order of their ids in the old panel (Marzban: the order its API lists them) and keep the date they were created there (every panel except Hiddify, and older 3x-ui and x-ui versions that record none); a Marzban or PasarGuard date written without a time zone no longer stops the user list from being read; the wizard ships its own Persian font; Go 1.27.5 with security fixes ([[start/migrate]]) |
 | nx-migrate v0.1.3 | 25 November 2026 | Package updates and small fixes found by a linter ([[start/migrate]]) |
 | nx-migrate v0.1.2 | 22 November 2026 | Works with panel 0.1.1 and later. The old panel's subscription addresses (3x-ui's random path on port 2096, s-ui's and x-ui's path, Marzban's prefix) can become redirects in NX's Addresses, so customers' existing links keep working; they are off unless ticked, since they change NX's own addresses. An account or admin NX already has is reported as existing rather than failed; Go 1.27.4 and SQLite driver updates ([[start/migrate]]) |
