@@ -14,6 +14,12 @@ and [the node](https://github.com/nx-panel/node/releases).
 
 ## Panel
 
+### v0.3.2 — 16 December 2026 {#panel-v0-3-2}
+
+Installs from the update button ([[use/panel-update]]). Nodes stay on v0.3.1.
+
+- On an address with **Host must match the handshake**, a browser that reuses a connection for another name the certificate carries is told to reconnect (421 Misdirected Request) instead of getting a 404: an addon behind the panel's addresses, such as Shop, no longer disappears in Chrome after another tab opened the panel or another addon under the same certificate ([[use/ingress]]).
+
 ### v0.3.1 — 15 December 2026 {#panel-v0-3-1}
 
 Installs from the update button ([[use/panel-update]]). Take a backup first,
@@ -613,6 +619,7 @@ updated from the panel ([[start/add-node]]).
 | NX Shop v0.0.3 | 24 October 2026 | Package and security updates |
 | NX Shop v0.0.2 | 9 October 2026 | |
 | NX Shop v0.0.1 | 4 October 2026 | First release |
+| Notifier v0.4.6 | 16 December 2026 | The dashboard no longer shows the panel's version, which it recorded at registration and never updated |
 | Notifier v0.4.5 | 15 December 2026 | Package updates; serves its Persian font; multipath TCP is off; Go 1.27.5 |
 | Notifier v0.4.4 | 25 November 2026 | Package updates; opening an SMTP connection over TLS stops when its send is cancelled; its own icon in the browser tab |
 | Notifier v0.4.3 | 12 November 2026 | Package and security updates |

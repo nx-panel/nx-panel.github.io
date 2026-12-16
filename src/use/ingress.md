@@ -60,7 +60,7 @@ the compose file.
 | **TLS** | **Plain HTTP**, **A certificate from the store** (from [[use/certificates]]) or **Certificate files on disk**. |
 | **More certificates** | Further certificates from the store. A client asking for a name one of them carries gets that one; anything else gets the listener's own. |
 | **Refuse unknown names** | A TLS handshake asking for a name no certificate here carries is refused. Opening the panel by its IP still works when the certificate carries that IP. |
-| **Host must match the handshake** | A request whose host name differs from the name its TLS handshake asked for gets the fallback. |
+| **Host must match the handshake** | A request whose host name differs from the name its TLS handshake asked for gets the fallback. A browser reusing its connection for another name the certificate covers is told to reconnect. |
 | **Trusted proxies** | Addresses and CIDRs whose `X-Forwarded-For` this listener believes. The primary listener's list is the one on [[use/security#trusted-proxies]]. |
 | **Fallback** | What answers a request no route on this listener takes. |
 | **Passthrough** | Host names whose TLS connections are handed, untouched, to another `host:port` (below). |
