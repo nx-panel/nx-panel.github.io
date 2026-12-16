@@ -85,7 +85,8 @@ tags: [events]
 | `user.quota_warning`، `user.expiring` | حسابی به سقف ترافیک یا تاریخش نزدیک است |
 | `user.disabled` | حسابی به خاطر ترافیک یا تاریخ خاموش شده |
 | `node.disconnected`، `node.connected` | نودی پاسخ دادن را متوقف یا شروع کرده |
-| `node.disk_high`، `node.memory_high` | دیسک یا حافظه‌ی یک نود از آستانه‌اش گذشته |
+| `node.disk_high`، `node.memory_high`، `node.cpu_high` | دیسک، حافظه یا پردازنده‌ی یک نود از آستانه‌اش گذشته |
+| `panel.disk_high`، `panel.memory_high`، `panel.cpu_high` | همین، روی سرور خود پنل |
 | `panel.backup_failed`، `panel.backup_upload_failed` | یک پشتیبان یا بارگذاری‌اش شکست خورده |
 | `admin.login_new_ip` | حسابی از یک آدرس تازه وارد شده |
 

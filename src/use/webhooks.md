@@ -134,15 +134,22 @@ Rotate a secret in and give it to the receiver.
 
 ## Host alerts
 
-The **Host alerts** card sets when the panel raises its node alerts:
+The **Host alerts** card sets when the panel raises its alerts about the nodes and about its own server:
 
 | Field | Default | Raises |
 | --- | --- | --- |
 | **Disk usage** | 90 % | `node.disk_high` when a node's root filesystem crosses it, `node.disk_recovered` when it is five points back under |
 | **Memory usage** | 90 % | `node.memory_high` and `node.memory_recovered`, the same way |
+| **CPU usage** | 90 % | `node.cpu_high` when a node's CPU stays at or over it for the minutes below, `node.cpu_recovered` when it is five points back under |
+| **CPU over the line for** | 5 minutes | how long the CPU must stay over its line; rounded up to five-minute steps |
 | **Rejected connections per hour** | 100 | `node.rejections_high` when one node refuses more connections than this through one block outbound inside a sliding hour |
 
-Disk and memory are read from each connected node every five minutes. The
+Disk, memory and CPU are read from each connected node, and from the
+panel's own server, every five minutes. The CPU figure is the average of the
+five minutes since the previous reading, so a short spike never raises an
+alert; a node release from before CPU reporting is not judged on it. The panel's own
+server raises `panel.disk_high`, `panel.memory_high` and `panel.cpu_high`
+(each with its `*_recovered`) against the same thresholds. The
 rejection count comes from the node itself on every heartbeat: it counts
 connections refused through a block outbound, such as the torrent preset's
 `block-torrent` (see [[routing]]). Each alert is raised once per crossing,

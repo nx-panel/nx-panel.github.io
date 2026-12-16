@@ -56,7 +56,8 @@ Telegram 服务把面板的通知发送到 Telegram 聊天：某位客户即将�
 | `user.quota_warning`、`user.expiring` | 账户接近其流量上限或到期日期 |
 | `user.disabled` | 账户因流量或日期被停用 |
 | `node.disconnected`、`node.connected` | 节点停止或恢复响应 |
-| `node.disk_high`、`node.memory_high` | 节点的磁盘或内存超过阈值 |
+| `node.disk_high`、`node.memory_high`、`node.cpu_high` | 节点的磁盘、内存或 CPU 超过阈值 |
+| `panel.disk_high`、`panel.memory_high`、`panel.cpu_high` | 面板自身服务器的同样情况 |
 | `panel.backup_failed`、`panel.backup_upload_failed` | 备份或其上传失败 |
 | `admin.login_new_ip` | 某个账户从新地址登录 |
 

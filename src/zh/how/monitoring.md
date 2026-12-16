@@ -183,6 +183,8 @@ groups:
 | `node.disconnected`、`node.connected` | 节点停止或开始应答 |
 | `node.disk_high`、`node.disk_recovered` | 磁盘使用率越过阈值（默认 90%）；低于阈值五个百分点时视为恢复 |
 | `node.memory_high`、`node.memory_recovered` | 内存同上 |
+| `node.cpu_high`、`node.cpu_recovered` | CPU 的五分钟平均值持续高于阈值（默认 90%），默认持续 5 分钟；低于阈值五个百分点时视为恢复 |
+| `panel.disk_high`、`panel.memory_high`、`panel.cpu_high` | 面板自身服务器的同样三项，阈值相同，各有对应的 `*_recovered` |
 | `node.rejections_high` | 经由某个拦截出站的拒绝次数超过每小时速率（默认 100） |
 | `node.limit_reached` | 节点的周期流量限制停用了它 |
 

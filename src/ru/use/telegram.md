@@ -89,7 +89,8 @@ tags: [events]
 | `user.quota_warning`, `user.expiring` | аккаунт близок к пределу трафика или к дате окончания |
 | `user.disabled` | аккаунт выключен из-за трафика или даты |
 | `node.disconnected`, `node.connected` | узел перестал или начал отвечать |
-| `node.disk_high`, `node.memory_high` | диск или память узла превысили порог |
+| `node.disk_high`, `node.memory_high`, `node.cpu_high` | диск, память или процессор узла превысили порог |
+| `panel.disk_high`, `panel.memory_high`, `panel.cpu_high` | то же на сервере самой панели |
 | `panel.backup_failed`, `panel.backup_upload_failed` | резервная копия или её загрузка не удалась |
 | `admin.login_new_ip` | аккаунт вошёл с нового адреса |
 

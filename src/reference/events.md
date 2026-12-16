@@ -167,11 +167,15 @@ Most `node.*` events carry the node's id and name:
 | `node.disk_recovered` | `nodes:read` | It fell back under the threshold by at least five points. | host fields |
 | `node.memory_high` | `nodes:read` | The node's memory crossed **Memory usage** (default 90 %). Once per crossing. | host fields |
 | `node.memory_recovered` | `nodes:read` | It fell back under the threshold by at least five points. | host fields |
+| `node.cpu_high` | `nodes:read` | The node's CPU stayed at or over **CPU usage** (default 90 %) for **CPU over the line for** (default 5 minutes). Each reading is the average of a five-minute interval, so a short spike raises nothing. `minutes` is how long it has been over. Once per crossing. | CPU fields |
+| `node.cpu_recovered` | `nodes:read` | The CPU's average over one interval fell back under the threshold by at least five points. | CPU fields |
 | `node.rejections_high` | `nodes:read` | The node refused more connections through one block outbound inside an hour than **Rejected connections per hour** (default 100). `outbound` is that outbound's tag; `window` is `1h`. Once per crossing. | `nodeId`, `name`, `outbound`, `count`, `threshold`, `window` |
 
 The host fields are `nodeId`, `name`, `resource` (`disk` or `memory`),
 `usedPercent`, `threshold`, `used` and `total` (bytes). Disk and memory are
-read every five minutes.
+read every five minutes. The CPU fields are `nodeId`, `name`, `resource`
+(`cpu`), `usedPercent`, `threshold` and, on `node.cpu_high`, `minutes`. A
+node release from before CPU reporting raises no CPU alert.
 
 ## admin.*
 
@@ -191,6 +195,12 @@ read every five minutes.
 | `panel.started` | `stats:read` | The panel came up. `restored` says a restore was applied on the way. | `version`, `listen`, `restored` |
 | `panel.stopping` | `stats:read` | The panel is shutting down cleanly, a restart included. A `panel.started` with no `panel.stopping` before it means the panel stopped unexpectedly. | `version` |
 | `panel.crashed` | `stats:read` | An internal error was caught while answering a request; the panel is still running. At most once per route and message every five minutes. | `method`, `path`, `error`, `version` |
+| `panel.disk_high` | `stats:read` | The panel's own server's root filesystem crossed **Disk usage**. Once per crossing. | panel host fields |
+| `panel.disk_recovered` | `stats:read` | It fell back under the threshold by at least five points. | panel host fields |
+| `panel.memory_high` | `stats:read` | The panel's own server's memory crossed **Memory usage**. Once per crossing. | panel host fields |
+| `panel.memory_recovered` | `stats:read` | It fell back under the threshold by at least five points. | panel host fields |
+| `panel.cpu_high` | `stats:read` | The panel's own server's CPU stayed over **CPU usage** for **CPU over the line for**, measured as `node.cpu_high` is. | panel host fields |
+| `panel.cpu_recovered` | `stats:read` | It fell back under the threshold by at least five points. | panel host fields |
 | `panel.setup_completed` | `settings:read` | The setup wizard finished and the main admin exists. | `username`, `restart` |
 | `panel.settings_changed` | `settings:read` | A panel-wide setting (address, TLS, base path and the like) was changed. The value is never carried. | `setting`, `actor` |
 | `panel.restore_applied` | `users:read` | A backup was restored over this panel. | `superseded`, `tables`, `rows` |
@@ -212,6 +222,11 @@ read every five minutes.
 | `panel.addon_recovered` | `tokens:write` | An unhealthy addon answered its health path again. | addon fields |
 | `panel.addon_update_waiting` | `tokens:write` | A newer version of a signed addon asks for more than it holds and waits for approval. | addon fields, `version` |
 | `panel.ping` | any | The test event **Send test event** sends to one subscriber. | `subscriberId`, `name`, `by` |
+
+The panel host fields are `resource` (`disk`, `memory` or `cpu`),
+`usedPercent` and `threshold`, then `used` and `total` (bytes) for disk and
+memory and `minutes` on `panel.cpu_high`. They are read every five minutes,
+with the same thresholds as the nodes.
 
 The certificate fields are `kind` (`node` or `panel`), `certificateId`,
 `nodeId`, `name` and `notAfter`. The addon fields are `addonId`, `slug`,

@@ -169,11 +169,15 @@ def verify(secret: bytes, header: str, body: bytes, max_skew: int = 300) -> bool
 | `node.disk_recovered` | `nodes:read` | دست‌کم پنج واحد زیر آستانه برگشت. | فیلدهای میزبان |
 | `node.memory_high` | `nodes:read` | حافظهٔ نود از **مصرف حافظه** (پیش‌فرض ۹۰٪) گذشت. یک بار برای هر عبور. | فیلدهای میزبان |
 | `node.memory_recovered` | `nodes:read` | دست‌کم پنج واحد زیر آستانه برگشت. | فیلدهای میزبان |
+| `node.cpu_high` | `nodes:read` | پردازندهٔ نود به مدت **مدت بالای خط پردازنده** (پیش‌فرض ۵ دقیقه) روی **مصرف پردازنده** (پیش‌فرض ۹۰٪) یا بالاتر ماند. هر خواندن میانگین یک بازهٔ پنج‌دقیقه‌ای است، پس یک جهش کوتاه چیزی ایجاد نمی‌کند. `minutes` می‌گوید چند دقیقه بالای خط بوده. یک بار برای هر عبور. | فیلدهای پردازنده |
+| `node.cpu_recovered` | `nodes:read` | میانگین پردازنده در یک بازه دست‌کم پنج واحد زیر آستانه برگشت. | فیلدهای پردازنده |
 | `node.rejections_high` | `nodes:read` | نود در یک ساعت بیش از **اتصال‌های ردشده در ساعت** (پیش‌فرض ۱۰۰) اتصال را از راه یک اوتباند مسدودکننده رد کرد. `outbound` تگ آن اوتباند است؛ `window` برابر `1h` است. یک بار برای هر عبور. | `nodeId`، `name`، `outbound`، `count`، `threshold`، `window` |
 
 فیلدهای میزبان این‌هاست: `nodeId`، `name`، `resource` (`disk` یا `memory`)،
 `usedPercent`، `threshold`، `used` و `total` (بایت). دیسک و حافظه هر پنج دقیقه
-خوانده می‌شوند.
+خوانده می‌شوند. فیلدهای پردازنده `nodeId`، `name`، `resource` (`cpu`)،
+`usedPercent`، `threshold` و در `node.cpu_high`، `minutes` است. نسخه‌ای از نود که
+هنوز پردازنده را گزارش نمی‌کند هشدار پردازنده نمی‌دهد.
 
 ## admin.* {#admin}
 
@@ -193,6 +197,12 @@ def verify(secret: bytes, header: str, body: bytes, max_skew: int = 300) -> bool
 | `panel.started` | `stats:read` | پنل بالا آمد. `restored` می‌گوید در این میان یک بازیابی اعمال شده است. | `version`، `listen`، `restored` |
 | `panel.stopping` | `stats:read` | پنل به‌درستی خاموش می‌شود، از جمله در راه‌اندازی مجدد. `panel.started` بدون `panel.stopping` پیش از آن یعنی پنل غیرمنتظره متوقف شده است. | `version` |
 | `panel.crashed` | `stats:read` | هنگام جواب دادن به یک درخواست خطای داخلی‌ای گرفته شد؛ پنل هنوز در حال اجراست. حداکثر یک بار برای هر مسیر و پیام در هر پنج دقیقه. | `method`، `path`، `error`، `version` |
+| `panel.disk_high` | `stats:read` | فایل‌سیستم ریشهٔ سرور خود پنل از **مصرف دیسک** گذشت. یک بار برای هر عبور. | فیلدهای میزبان پنل |
+| `panel.disk_recovered` | `stats:read` | دست‌کم پنج واحد زیر آستانه برگشت. | فیلدهای میزبان پنل |
+| `panel.memory_high` | `stats:read` | حافظهٔ سرور خود پنل از **مصرف حافظه** گذشت. یک بار برای هر عبور. | فیلدهای میزبان پنل |
+| `panel.memory_recovered` | `stats:read` | دست‌کم پنج واحد زیر آستانه برگشت. | فیلدهای میزبان پنل |
+| `panel.cpu_high` | `stats:read` | پردازندهٔ سرور خود پنل به مدت **مدت بالای خط پردازنده** بالای **مصرف پردازنده** ماند، به همان روش `node.cpu_high`. | فیلدهای میزبان پنل |
+| `panel.cpu_recovered` | `stats:read` | دست‌کم پنج واحد زیر آستانه برگشت. | فیلدهای میزبان پنل |
 | `panel.setup_completed` | `settings:read` | ویزارد راه‌اندازی تمام شد و مدیر اصلی وجود دارد. | `username`، `restart` |
 | `panel.settings_changed` | `settings:read` | یک تنظیم سراسری پنل (آدرس، TLS، مسیر پایه و مانند آن) تغییر کرد. مقدار هرگز فرستاده نمی‌شود. | `setting`، `actor` |
 | `panel.restore_applied` | `users:read` | یک پشتیبان روی این پنل بازیابی شد. | `superseded`، `tables`، `rows` |
@@ -214,6 +224,10 @@ def verify(secret: bytes, header: str, body: bytes, max_skew: int = 300) -> bool
 | `panel.addon_recovered` | `tokens:write` | افزونهٔ ناسالم دوباره به مسیر سلامتش جواب داد. | فیلدهای افزونه |
 | `panel.addon_update_waiting` | `tokens:write` | نسخهٔ جدیدتر یک افزونهٔ امضاشده بیش از آنچه دارد می‌خواهد و منتظر تأیید است. | فیلدهای افزونه، `version` |
 | `panel.ping` | هر کدام | رویداد آزمایشی که **ارسال رویداد آزمایشی** به یک مشترک می‌فرستد. | `subscriberId`، `name`، `by` |
+
+فیلدهای میزبان پنل `resource` (`disk`، `memory` یا `cpu`)، `usedPercent` و
+`threshold` است، سپس `used` و `total` (بایت) برای دیسک و حافظه و `minutes` در
+`panel.cpu_high`. هر پنج دقیقه با همان آستانه‌های نودها خوانده می‌شوند.
 
 فیلدهای گواهی این‌هاست: `kind` (`node` یا `panel`)، `certificateId`، `nodeId`،
 `name` و `notAfter`. فیلدهای افزونه: `addonId`، `slug`، `name` و `signed`.
