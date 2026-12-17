@@ -53,6 +53,16 @@ configs stops, and the customer imports them again from **the same link**:
 the subscription address does not change. New configs can be made once in
 ten minutes per service.
 
+## A new subscription link {#new-link}
+
+When the link itself was shared, posted in a group or left on a lost phone,
+new configs are not enough: whoever has the link takes the new ones at their
+next update. **🔗 New subscription link**, beside New configs in the bot,
+the web app and the customer's page in the admin, gives the service a new
+link and new configs at once. The old link stops working, and the new one
+is shown straight away. New configs and a new link share the ten minutes:
+one or the other, once in that time.
+
 ## Last online {#last-online}
 
 A service shows when it last carried traffic ("online now" within a minute
