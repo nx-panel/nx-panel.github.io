@@ -195,6 +195,47 @@ names was deleted, the account still gets its days and the order is done.
 **Backup** lists it as *renewed, but the plan's limits were refused*, for you
 to set them on the panel ([[shop-backup]]).
 
+## Renewal behaviour {#renewal-behaviour}
+
+What a renewal does with the days and traffic an account has left is set on
+**Settings** for the shop (**Renewal**) and, when one product should differ,
+on the product:
+
+| Behaviour | Days | Traffic |
+| --- | --- | --- |
+| **Classic** (the default) | Added from the expiry, or from now when it has passed | A plan sets its volume and starts the cycle over; a renewal product adds its traffic and starts over when it says so |
+| **Add** | Added from the expiry, or from now | The renewal's traffic is added to what is left; nothing starts over |
+| **Fresh** | The period starts today: the days left are dropped | The renewal's volume, the cycle started over |
+
+A customer with 10 days and 10 GB left who renews a 30-day 30 GB plan has
+40 days and 30 GB under Classic, 40 days and 40 GB under Add, and 30 days
+and 30 GB under Fresh. An account on hold (a plan counted from the first
+connection) keeps its own clock under Fresh. An order keeps the behaviour
+it was placed under. The bot and the web app tell the customer what Add and
+Fresh do before they pay.
+
+## Account names {#account-names}
+
+Shop names the panel accounts it makes `shop-<order>-<3 characters>` until
+you give it a template on **Settings**: one for a bought account, one for a
+trial, one for an account an agent buys for its own customer. A template
+holds your text and these values:
+
+| Variable | Is |
+| --- | --- |
+| `{tg}` | The customer's Telegram id (the order number for a customer without Telegram) |
+| `{username}` | Their Telegram username, else the id |
+| `{order}` | The order number |
+| `{storefront}` | The storefront's slug (`main` for yours) |
+| `{rand}` | Three random characters |
+| `{tag}` | The agent's tag |
+
+`vm-{tg}` names a customer's first account `vm-123456789` and the second
+`vm-123456789-2`: a name the panel or Shop already has gets the next
+suffix, asked of the panel before the account is made. Only letters, digits,
+`.`, `_` and `-` are kept. The form shows the name a sample customer would
+get. Accounts made before keep their names.
+
 ## Accounts from before Shop {#accounts-from-before-shop}
 
 A customer who had an account on the panel before you installed Shop
