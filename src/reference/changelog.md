@@ -14,6 +14,26 @@ and [the node](https://github.com/nx-panel/node/releases).
 
 ## Panel
 
+### v0.4.0 — not released yet {#panel-v0-4-0}
+
+Node v0.4.0 comes with it. Take a backup, update the panel first, then the
+nodes. A node still on v0.3 keeps working for this
+release: the panel sends it the shape it reads.
+
+- **Cloudflare WARP is an endpoint.** On its first start the panel moves
+  every WARP outbound (type `masque`) to the endpoint pool as type `warp`,
+  with the same tag, settings and templates, so routing rules that name it
+  keep working and each node keeps its WARP device. The outbound API refuses
+  type `masque` from now on ([[endpoints#warp]], [[reference/api#own-warp]]).
+- **TLS fragment is one choice.** An outbound's **Fragment ClientHello** and
+  a routing rule's **TLS fragment** take `segment`, `disorder` (new) or
+  `record`. Stored switches are rewritten to that choice; a node before
+  v0.4.0 is sent the switches back, `disorder` as `segment`
+  ([[outbounds]]).
+- A tun inbound loses its **Stack** field, which the node no longer reads.
+- Three more client-only rule items are refused on a template: DNS server
+  address, DNS search domain and gateway MAC address.
+
 ### v0.3.2 — 16 December 2026 {#panel-v0-3-2}
 
 Installs from the update button ([[use/panel-update]]). Nodes stay on v0.3.1.
@@ -192,7 +212,7 @@ update, because the login cookie changed ([[how/security#sessions]]).
 - **WARP:** a **WARP+ licence key** on a WARP outbound (needs node v0.1.2); a
   template whose WARP outbound names one profile on two or more nodes is
   warned of; no generate button on the WARP key fields
-  ([[use/outbounds#warp]]).
+  ([[use/endpoints#warp]]).
 - **OpenVPN:** sing-box subscriptions pin the server certificate's name, as
   the `.ovpn` does, and a certificate with no name is pinned by its
   fingerprint, so users download their file again after a renewal
@@ -406,6 +426,20 @@ its **Update** page ([[use/panel-update]]).
 
 ## Node
 
+### v0.4.0 — not released yet {#node-v0-4-0}
+
+A new core release. Update the panel to v0.4.0 first ([[start/update]]).
+
+- WireGuard, OpenVPN and OpenConnect run on a lighter network stack inside
+  the node.
+- WARP is the `warp` endpoint, on the core's own MASQUE client; a panel
+  still on v0.3 can send the old `masque` outbound for this release. The node
+  keeps its WARP device across the update.
+- Obfuscated hysteria and hysteria2 inbounds (salamander, gecko, XPlus) keep
+  their obfuscation on the new QUIC stack.
+- Half-closed connections out of an endpoint are still closed after 30
+  seconds of silence.
+
 ### v0.3.1 — 15 December 2026 {#node-v0-3-1}
 
 **Update the panel to v0.3.1 first**, then every node straight after:
@@ -492,7 +526,7 @@ licence key.
 - **WARP+ licence key**, put on the node's own WARP device without
   registering a new one; a refused key is logged with Cloudflare's reason and
   the node stays on free WARP. A WARP outbound that names an existing profile
-  by id and token now enrols ([[use/outbounds#warp-plus]]).
+  by id and token now enrols ([[use/endpoints#warp-plus]]).
 - **Nothing in a config can start a program:** the node refuses a
   configuration with OpenConnect's wrapper paths, Tor's executable path, extra
   arguments and plugins, or Tailscale's SSH server, naming the option.

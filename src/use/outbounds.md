@@ -36,13 +36,17 @@ most fleets want. You add outbounds when traffic should go somewhere else:
 | `shadowsocks`, `vmess`, `vless`, `trojan` | Forwards to another proxy server speaking that protocol, with its own transport and TLS. |
 | `hysteria`, `hysteria2`, `tuic` | Forwards over QUIC to a server speaking that protocol. |
 | `shadowtls`, `anytls`, `ssh`, `naive`, `mieru`, `snell`, `sudoku`, `trusttunnel`, `tor` | Further upstream types, for operators who already run such a server. |
-| `masque` | Cloudflare WARP: traffic leaves through Cloudflare's network instead of the node's own address. See [WARP](#warp). |
 | `selector` | A group of other outbounds; one of them is used, chosen by you. |
 | `urltest` | A group of other outbounds; the one with the lowest measured delay is used. |
 
 For a proxy upstream, fill in the server address, port and credentials on
 **Basic** and **Protocol**, and its transport and TLS on their tabs. The TLS
 tab offers **None**, **TLS** or **REALITY**, as the far server expects.
+Under its advanced fields, **Fragment ClientHello** splits the TLS
+handshake so that a filter cannot read the server name in one packet:
+`segment` splits it into TCP segments, `disorder` sends those segments out
+of order, and `record` splits it into TLS records. A node before v0.4.0 is
+sent `disorder` as `segment`.
 
 A `selector` or `urltest` lists the tags of the outbounds it chooses from.
 Those outbounds must be in the same template.
@@ -52,6 +56,8 @@ extra arguments or transport plugins in its JSON are refused when it is
 saved, with the option named, and an outbound stored with one before has it
 left out on its way to the node. Its data directory is kept in the node's
 cache directory, whatever path is typed.
+
+Cloudflare WARP was an outbound (`masque`) before panel and node v0.4.0. It is an endpoint now: [[endpoints#warp]].
 
 ## Adding an outbound
 
@@ -89,49 +95,6 @@ WireGuard server comes in as its `.conf` on the endpoints page
 ([[endpoints#import]]). The links are not kept. The new outbounds are on no
 template yet: add them to a template and write the routing rules that use
 them.
-
-## Cloudflare WARP {#warp}
-
-A WARP outbound sends traffic out through Cloudflare's network, so the
-destination sees a Cloudflare address instead of the node's. It is useful for
-sites that refuse your server's address.
-
-1. Open **Core configs → Outbounds** and click **From a preset**.
-2. Pick **Cloudflare WARP**. The ordinary form opens with the type `masque`
-   and the tag `warp` filled in. Leave the profile fields empty; a WARP+ key
-   is the one exception ([WARP+](#warp-plus)).
-3. Click **Save**, select it in a template's **Outbounds**, and write the
-   routing rules that send traffic to `warp` yourself. The preset adds no
-   rules.
-
-There is no account to create. On its first start each node registers its own
-WARP device with Cloudflare and keeps it, so no two nodes share one. That first
-registration needs the node to reach Cloudflare's API. Where it cannot, set
-**Profile detour** to an outbound that can reach it.
-
-A profile filled in by hand (its id and token) names one WARP device, which a
-node enrols on. On a template that two or more enabled nodes run, they would
-all share that device, and the device keeps only the last node's key: one
-node holds the tunnel and the others stop connecting. The panel saves such a
-template but warns of it: its row on the Templates page shows **Check**, and
-its editor names the outbound ([[templates#checked-on-save]]). Leave the
-profile empty and use a WARP+ key instead, or put each node on a template of
-its own. The WARP key fields have no generate button: a made-up value is never
-right there.
-
-### WARP+ {#warp-plus}
-
-A WARP+ key moves the nodes onto Cloudflare's paid WARP. Paste it in **WARP+
-licence key** in the outbound's form and save. Each node puts the key on the
-WARP device it already has; no new device is registered.
-
-- Every node is a device of its own, and a key covers only a few devices
-  (five at the time of writing). Past that, Cloudflare refuses the key and the
-  node stays on free WARP; the node's log says why.
-- Clearing the field does not take the nodes back to free WARP. **Recreate
-  profile** does, with a new device on each node.
-- A node from before this field refuses an outbound carrying it. Update the
-  nodes before you set a key ([[start/update]]).
 
 ## How routing names an outbound
 

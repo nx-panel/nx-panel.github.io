@@ -27,6 +27,7 @@ tags: [protocols]
 | `openvpn-client` | | 是 |
 | `openconnect` | | 是 |
 | `tailscale` | | 加入 Tailscale 网络 |
+| `warp` | | Cloudflare WARP（[WARP](#warp)） |
 
 **客户端地址**列显示用户隧道地址所取自的地址池。
 
@@ -77,6 +78,25 @@ v2rayN、v2rayNG 等 Xray 应用可以在 WireGuard 隧道的第一个数据包�
 `openconnect` 端点可以用**一次性密码**（TOTP 或 RSA SecurID）回应第二因素认证，用**登录表单答案**回应额外的登录字段，因为节点上没有人可以输入它们。证书以文本粘贴；表单不引用节点上的任何文件。
 
 节点也不会为端点运行任何程序。在 JSON 中指定 Cisco Secure Desktop、GlobalProtect HIP 或 Pulse TNCC 包装程序（带 `wrapper_path` 的 `csd`、`hip` 或 `tncc`）的端点在保存时会被拒绝；此前已保存的端点在发往节点时会去掉该路径。坚持要求此类检查的服务器无法从节点连接。
+
+## Cloudflare WARP {#warp}
+
+WARP 端点让流量经 Cloudflare 的网络出去，目标看到的是 Cloudflare 的地址而不是节点的地址。适用于拒绝你服务器地址的网站。在面板和节点 v0.4.0 之前，WARP 是一个出站（类型 `masque`）；更新面板会把每个 WARP 出站连同其标签、设置和模板一起移到这里（[[reference/changelog]]）。
+
+1. 打开**核心配置 → 端点**，点击**从预设添加**。
+2. 选择 **Cloudflare WARP**。普通表单会打开，类型 `warp`、标签 `warp` 已填好。配置文件字段留空；唯一的例外是 WARP+ 密钥（[WARP+](#warp-plus)）。
+3. 点击**保存**，在某个模板的**端点**中选中它，并自己编写把流量发往 `warp` 的路由规则。预设不会添加任何规则。
+
+无需创建账号。每个节点首次启动时会自行向 Cloudflare 注册自己的 WARP 设备并保存下来，所以任何两个节点都不会共用一个账号。首次注册时节点需要能访问 Cloudflare 的 API；如果不能，把 **Profile detour** 设为一个能访问它的出站。**HTTP/2 mode** 通过 TCP 连接 Cloudflare，适用于封锁 QUIC 的网络。
+
+手动填写的配置文件（其 ID 和令牌）指定的是同一台 WARP 设备，节点会注册到这台设备上。在由两个或更多已启用节点运行的模板中，这些节点会共用这台设备，而设备只保留最后一个节点的密钥：只有一个节点能保持隧道，其余节点无法再连接。面板会保存这样的模板，但会给出警告：它在模板页面的行会显示 **请检查**，编辑器中会指出是哪个端点（[[templates#checked-on-save]]）。请改为将配置文件留空并填写 WARP+ 密钥，或为每个节点使用单独的模板。WARP 密钥字段没有生成按钮：在这里随意生成的值永远不对。
+
+### WARP+ {#warp-plus}
+
+WARP+ 密钥让节点改用 Cloudflare 的付费 WARP。把它粘贴到端点表单的 **WARP+ licence key** 中并保存。每个节点会把密钥绑定到它已有的 WARP 设备上，不会注册新设备。
+
+- 每个节点都是一台独立的设备，而一个密钥只覆盖少数几台设备（撰写本文时为五台）。超出后 Cloudflare 会拒绝该密钥，节点继续使用免费 WARP，原因写在节点日志中。
+- 清空该字段不会让节点回到免费 WARP；**Recreate profile** 才会，并在每个节点上注册一台新设备。
 
 ## 导入端点 {#import}
 

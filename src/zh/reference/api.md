@@ -122,37 +122,6 @@ curl -s https://panel.example.com:28431/api/v1/users?limit=5 \
 
 - `fallback` 是一台真实的 SSH 服务器，不属于面板用户的登录会被转交给它：它的 `server` 和 `server_port`（留空为 22）、拨号选项，以及 `ca`、`issue_ca`、`host_key`、`host_key_path`、`host_key_algorithms` 和 `client_version`。
 
-### MASQUE 出站（`masque`） {#own-masque}
-
-| 键 | 表单中 |
-|---|---|
-| `profile.id` | Profile ID |
-| `profile.auth_token` | Auth token |
-| `profile.license` | WARP+ licence key |
-| `profile.recreate` | Recreate profile |
-| `profile.detour` | Profile detour (outbound) |
-| `name` | Interface name |
-| `use_http2` | HTTP/2 mode |
-| `use_ipv6` | Use IPv6 |
-| `allowed_ips` | Allowed IPs |
-| `congestion_controller` | Congestion controller |
-| `cwnd` | CWND |
-| `tls.insecure` | Allow insecure TLS |
-| `system` | *仅 JSON* |
-| `udp_timeout` | *仅 JSON* |
-| `udp_keepalive_period` | *仅 JSON* |
-| `udp_initial_packet_size` | *仅 JSON* |
-| `reconnect_delay` | *仅 JSON* |
-| `tls.cipher_suites` | *仅 JSON* |
-| `tls.curve_preferences` | *仅 JSON* |
-| `tls.fragment` | *仅 JSON* |
-| `tls.fragment_fallback_delay` | *仅 JSON* |
-| `tls.record_fragment` | *仅 JSON* |
-| `tls.kernel_tx` | *仅 JSON* |
-| `tls.kernel_rx` | *仅 JSON* |
-
-- `profile.private_key` 会被接受但忽略：出站会注册自己的密钥。
-
 ### OpenConnect 服务器端点（`openconnect-server`） {#own-openconnect-server}
 
 | 键 | 表单中 |
@@ -175,6 +144,34 @@ curl -s https://panel.example.com:28431/api/v1/users?limit=5 \
 | `name` | *仅 JSON* |
 
 - `tls` 是所有 TLS 入站共有的 TLS 块；表单提供上面的键。
+
+### WARP 端点（`warp`） {#own-warp}
+
+| 键 | 表单中 |
+|---|---|
+| `profile.id` | Profile ID |
+| `profile.auth_token` | Auth token |
+| `profile.license` | WARP+ licence key |
+| `profile.recreate` | Recreate profile |
+| `profile.detour` | Profile detour (outbound) |
+| `name` | Interface name |
+| `use_http2` | HTTP/2 mode |
+| `use_ipv6` | Use IPv6 |
+| `tls.insecure` | Allow insecure TLS |
+| `system` | *JSON only* |
+| `udp_timeout` | *JSON only* |
+| `udp_keepalive_period` | *JSON only* |
+| `udp_initial_packet_size` | *JSON only* |
+| `tls.cipher_suites` | *JSON only* |
+| `tls.curve_preferences` | *JSON only* |
+| `tls.fragment` | *JSON only* |
+| `tls.fragment_fallback_delay` | *JSON only* |
+| `tls.kernel_tx` | *JSON only* |
+| `tls.kernel_rx` | *JSON only* |
+
+- `tls.fragment` 是一种方式：`segment`、`disorder` 或 `record`。旧的 `fragment: true` 和 `record_fragment: true` 会被接受，并按该方式保存。
+- `allowed_ips`、`congestion_controller`、`cwnd` 和 `reconnect_delay`（v0.4.0 之前的出站所接受的键）会被接受，但不起作用。
+- 在 v0.3 及以前，WARP 是带有同样这些键的 `masque` 出站。面板现在会在 `/api/outbounds` 上拒绝 `masque` 类型，并已把已保存的出站以 `warp` 类型移到 `/api/endpoints`。
 
 ### NX 为其他协议添加的键 {#own-keys-on-other-protocols}
 

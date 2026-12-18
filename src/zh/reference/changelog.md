@@ -11,6 +11,15 @@ tags: [reference]
 
 ## 面板 {#panel}
 
+### v0.4.0 — 尚未发布 {#panel-v0-4-0}
+
+与节点 v0.4.0 一同发布。请先备份，先更新面板，再更新节点。仍在 v0.3 的节点在此版本中继续工作：面板会按它能读懂的形式发送配置。
+
+- **Cloudflare WARP 成为端点。** 面板首次启动时会把每个 WARP 出站（类型 `masque`）以 `warp` 类型移入端点池，标签、设置和模板保持不变，因此引用它的路由规则继续有效，每个节点也保留自己的 WARP 设备。从此出站 API 会拒绝 `masque` 类型（[[endpoints#warp]]、[[reference/api#own-warp]]）。
+- **TLS 分片改为单一选项。** 出站的 **Fragment ClientHello** 和路由规则的 **TLS fragment** 可选 `segment`、`disorder`（新增）或 `record`。已保存的开关会改写为该选项；对 v0.4.0 之前的节点仍发送开关，`disorder` 作为 `segment`（[[outbounds]]）。
+- tun 入站不再有节点已不再读取的 **Stack** 字段。
+- 模板中另有三个仅客户端的条件会被拒绝：DNS 服务器地址、DNS 搜索域和网关 MAC 地址。
+
 ### v0.3.2 — 2026 年 12 月 16 日 {#panel-v0-3-2}
 
 通过更新按钮安装（[[use/panel-update]]）。节点保持 v0.3.1。
@@ -117,7 +126,7 @@ v0.1.2 节点配合使用，它们只是缺少下面的路径计数；v0.2.0 节
 - **入站在订阅中的位置** 由其 Basic 标签页上的顺序号决定（[[use/inbounds#client-settings]]）。
 - **按月查看用量并导出 CSV**，适用于节点上各用户的用量和用户在各节点上的用量；超过 30 天的用户流量按天保存（[[use/nodes#stats-health-history-and-uptime]]）。
 - **配置文件保留扩展名**：Safari 和 Android 上的 Chrome 曾把 `.conf` 或 `.ovpn` 保存为 `.conf.txt` 或 `.ovpn.txt`（[[addons/sub-themes]]）。
-- **WARP：** WARP 出站上的 **WARP+ 许可证密钥**（需要节点 v0.1.2）；若模板的 WARP 出站在两个或更多节点上指定同一个配置文件，会显示警告；WARP 密钥字段不再有生成按钮（[[use/outbounds#warp]]）。
+- **WARP：** WARP 出站上的 **WARP+ 许可证密钥**（需要节点 v0.1.2）；若模板的 WARP 出站在两个或更多节点上指定同一个配置文件，会显示警告；WARP 密钥字段不再有生成按钮（[[use/endpoints#warp]]）。
 - **OpenVPN：** sing-box 订阅会像 `.ovpn` 一样固定服务器证书的名称；没有名称的证书按指纹固定，因此证书续期后用户需要重新下载文件（[[protocols/openvpn]]）。
 - **默认更安全：** 面板拒绝来自其他 origin 页面的写入请求；通过 HTTPS 时，登录 cookie 为 `Secure`，绑定到所在路由的路径，并且是 `SameSite=Strict`；修改路由的前缀会让该路由上的所有人都需要重新登录（[[how/security#sessions]]）。配置中的任何内容都不能在节点上启动程序：OpenConnect 的包装程序路径、Tor 的可执行文件路径、额外参数和插件，以及 Tailscale 的 SSH 服务器，在保存时都会被拒绝（[[use/endpoints#connecting-out]]）。把同一个标签选择两次的模板会被拒绝，去掉其路由仍在引用的条目的更新也会被拒绝（[[use/templates#checked-on-save]]）。
 - 以周日为起点的每周重置会保持在周日。此前以周日为起点创建的账户和套餐被保存成了周一；请检查它们（[[use/users#reset-cycles]]）。
@@ -207,6 +216,15 @@ v0.1.2 节点配合使用，它们只是缺少下面的路径计数；v0.2.0 节
 
 ## 节点 {#node}
 
+### v0.4.0 — 尚未发布 {#node-v0-4-0}
+
+新的核心版本。请先把面板更新到 v0.4.0（[[start/update]]）。
+
+- WireGuard、OpenVPN 和 OpenConnect 改用节点内更轻量的网络栈。
+- WARP 成为使用核心自带 MASQUE 客户端的 `warp` 端点；仍在 v0.3 的面板在此版本中仍可发送旧的 `masque` 出站。节点在更新后保留自己的 WARP 设备。
+- 带混淆的 hysteria 和 hysteria2 入站（salamander、gecko、XPlus）在新的 QUIC 栈上保留混淆。
+- 从端点出去的半关闭连接仍会在静默 30 秒后关闭。
+
 ### v0.3.1 — 2026 年 12 月 15 日 {#node-v0-3-1}
 
 **请先将面板更新到 v0.3.1**，然后紧接着更新所有节点：Reality Check 的应答在两者之间发生了变化，在本版本之前
@@ -265,7 +283,7 @@ tailnet 报告。如果某个模板的路由规则设置了 `fallback_delay`，�
 **请先把面板更新到 v0.1.2**，然后在 **节点** 页面逐个更新节点。v0.1.1 的节点仍可与它一起工作，但没有 OpenConnect 的 DTLS 和 WARP+ 许可证密钥。
 
 - **OpenConnect 的 DTLS 重新可以连接。** DTLS 会话可以恢复，不打招呼就离开的客户端会在 30 秒后被发现，空闲的客户端会在 70 秒后被断开，握手失败会作为一条带用户名的警告记入日志（[[protocols/openvpn#openconnect]]）。
-- **WARP+ 许可证密钥** 会绑定到节点自己的 WARP 设备上，不注册新设备；被拒绝的密钥会连同 Cloudflare 给出的原因记入日志，节点继续使用免费 WARP。通过 ID 和令牌指定现有配置文件的 WARP 出站现在可以注册（[[use/outbounds#warp-plus]]）。
+- **WARP+ 许可证密钥** 会绑定到节点自己的 WARP 设备上，不注册新设备；被拒绝的密钥会连同 Cloudflare 给出的原因记入日志，节点继续使用免费 WARP。通过 ID 和令牌指定现有配置文件的 WARP 出站现在可以注册（[[use/endpoints#warp-plus]]）。
 - **配置中的任何内容都不能启动程序：** 带有 OpenConnect 包装程序路径、Tor 可执行文件路径、额外参数和插件，或 Tailscale SSH 服务器的配置会被节点拒绝，并指出是哪个选项。
 - Tor 出站的数据目录和在核心设置中指定的日志文件保存在节点的 `cache/` 目录中（[[reference/files-and-ports#node-files]]）。
 - 出站检查在节点上有完整的时间，因此从不响应的服务器会显示 *timed out*。

@@ -34,6 +34,7 @@ An endpoint does one of two jobs, and the listen port decides which:
 | `openvpn-client` | | yes |
 | `openconnect` | | yes |
 | `tailscale` | | joins a Tailscale network |
+| `warp` | | Cloudflare WARP ([WARP](#warp)) |
 
 The **Client addresses** column shows the address pool users draw their
 tunnel address from.
@@ -134,6 +135,50 @@ Desktop, GlobalProtect HIP or Pulse TNCC wrapper in its JSON (`csd`, `hip` or
 `tncc` with a `wrapper_path`) is refused when it is saved, and an endpoint
 stored with one before has the path left out on its way to the node. A server
 that insists on such a check cannot be reached from a node.
+
+## Cloudflare WARP {#warp}
+
+A WARP endpoint sends traffic out through Cloudflare's network, so the
+destination sees a Cloudflare address instead of the node's. It is useful for
+sites that refuse your server's address. WARP was an outbound (type `masque`)
+before panel and node v0.4.0; updating the panel moves every WARP outbound
+here with its tag, its settings and its templates ([[reference/changelog]]).
+
+1. Open **Core configs → Endpoints** and click **From a preset**.
+2. Pick **Cloudflare WARP**. The ordinary form opens with the type `warp`
+   and the tag `warp` filled in. Leave the profile fields empty; a WARP+ key
+   is the one exception ([WARP+](#warp-plus)).
+3. Click **Save**, select it in a template's **Endpoints**, and write the
+   routing rules that send traffic to `warp` yourself. The preset adds no
+   rules.
+
+There is no account to create. On its first start each node registers its own
+WARP device with Cloudflare and keeps it, so no two nodes share one. That first
+registration needs the node to reach Cloudflare's API. Where it cannot, set
+**Profile detour** to an outbound that can reach it. **HTTP/2 mode** connects
+to Cloudflare over TCP, for a network that blocks QUIC.
+
+A profile filled in by hand (its id and token) names one WARP device, which a
+node enrols on. On a template that two or more enabled nodes run, they would
+all share that device, and the device keeps only the last node's key: one
+node holds the tunnel and the others stop connecting. The panel saves such a
+template but warns of it: its row on the Templates page shows **Check**, and
+its editor names the endpoint ([[templates#checked-on-save]]). Leave the
+profile empty and use a WARP+ key instead, or put each node on a template of
+its own. The WARP key fields have no generate button: a made-up value is never
+right there.
+
+### WARP+ {#warp-plus}
+
+A WARP+ key moves the nodes onto Cloudflare's paid WARP. Paste it in **WARP+
+licence key** in the endpoint's form and save. Each node puts the key on the
+WARP device it already has; no new device is registered.
+
+- Every node is a device of its own, and a key covers only a few devices
+  (five at the time of writing). Past that, Cloudflare refuses the key and the
+  node stays on free WARP; the node's log says why.
+- Clearing the field does not take the nodes back to free WARP. **Recreate
+  profile** does, with a new device on each node.
 
 ## Importing endpoints {#import}
 

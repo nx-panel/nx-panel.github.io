@@ -68,8 +68,8 @@ or a selector still names; the message says which.
 
 Some things are saved but warned of. The template's row shows **Check**, with
 the reason on hover, and the editor shows it at the top. One such case is a
-WARP outbound naming one profile on two or more enabled nodes, which would
-share one WARP device ([[outbounds#warp]]).
+WARP endpoint naming one profile on two or more enabled nodes, which would
+share one WARP device ([[endpoints#warp]]).
 
 ## Giving a template to nodes
 
