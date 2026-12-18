@@ -214,6 +214,18 @@ connection) keeps its own clock under Fresh. An order keeps the behaviour
 it was placed under. The bot and the web app tell the customer what Add and
 Fresh do before they pay.
 
+### When the traffic runs out {#auto-renew-on-traffic}
+
+A customer's automatic renewal, paid from the wallet, runs at the expiry.
+Tick **Auto-renew also when the traffic runs out** under **Settings** and it
+also runs when the panel cuts an account off for its traffic, so a customer
+on a volume plan is not left without service until the expiry. Only a
+renewal that brings traffic back is made: a plan renewal, or a renewal
+product that adds traffic or starts the usage over; otherwise the customer
+is told as before. With Classic or Add nothing left is lost; with Fresh the
+days left are dropped. A wallet that is short is told, and the customer
+renews by hand once it is topped up.
+
 ## Account names {#account-names}
 
 Shop names the panel accounts it makes `shop-<order>-<3 characters>` until
