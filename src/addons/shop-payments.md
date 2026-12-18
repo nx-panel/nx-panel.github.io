@@ -41,6 +41,23 @@ matched to its payment.
 - One customer opens at most 10 card payments a day by default, so
   abandoned taps or a script cannot hold every amount near a price.
 
+### Plain amounts {#plain-amounts}
+
+Under **Payment methods → Payment settings**, **Most added to make an amount
+unique** is how many amounts each price has: the price plus 1 up to that many
+units. At 1 a price has one amount, so while one customer's card payment is
+unpaid (up to a day, above) nobody else can pay that price by card; they are
+told every amount near it is held. Keep it well above the number of customers
+who may pay one price at once.
+
+At **0** a card payment asks the plain price and holds nothing. Your bank's
+SMS cannot match those payments, since it names only an amount, so each
+receipt waits for a person, who matches it by its tracking number; a
+tracking number already used is still refused. Approval by itself
+(below) works as before. The customer's card message no longer says that
+units were added; a card message you edited under **Bot texts** keeps what
+you wrote.
+
 ### Daily caps {#daily-caps}
 
 A card may have a **daily amount cap** and a **daily payments cap**: what it
@@ -86,6 +103,13 @@ A customer is no longer approved this way once one of their receipts
 approved by themselves was turned down afterwards, or while a person turned
 down one of their card receipts in the last 30 days. Their receipts wait for
 a person.
+
+A customer you know from before Shop starts with no receipts approved. Tick
+**Trusted for card receipts** on their page under **Customers** (a seller:
+for its own customers, while it takes its own money): their receipts then
+need no receipts approved before. The window, the limit and every other
+condition here still apply, and so does the paragraph above: a trusted
+customer held back by a turned-down receipt is marked so on their page.
 
 You can still turn it down afterwards from **Receipts → Decided**: the money
 is taken back out of the customer's wallet, below zero when it was spent,

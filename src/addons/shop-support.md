@@ -53,6 +53,34 @@ configs stops, and the customer imports them again from **the same link**:
 the subscription address does not change. New configs can be made once in
 ten minutes per service.
 
+## A new subscription link {#new-link}
+
+When the link itself was shared, posted in a group or left on a lost phone,
+new configs are not enough: whoever has the link takes the new ones at their
+next update. **🔗 New subscription link**, beside New configs in the bot,
+the web app and the customer's page in the admin, gives the service a new
+link and new configs at once. The old link stops working, and the new one
+is shown straight away. New configs and a new link share the ten minutes:
+one or the other, once in that time.
+
+## The customer buttons {#customer-buttons}
+
+**➕ Extra traffic** shows on a service only when the customer has a traffic
+product to buy, so a shop that sells none never shows it.
+
+Under **Settings**, **Customer buttons** decides the rest, for the bot and
+the web app:
+
+- **Customers may make new configs** and **Customers may make a new
+  subscription link**, both on by default. Off, the button is gone and a
+  customer cannot make them; you still can, from the customer's page. A
+  button the bot sent before shows the service again instead.
+- **Keep the trial button after it is used**, off by default. On, a customer
+  who took the trial still sees the button; pressed again, it answers with
+  the text `trial.used`.
+
+A seller sets its own on its **Bot** page, or follows yours.
+
 ## Last online {#last-online}
 
 A service shows when it last carried traffic ("online now" within a minute
