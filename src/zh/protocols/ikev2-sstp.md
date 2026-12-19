@@ -65,6 +65,15 @@ Windows 自带 SSTP 客户端。面板为每个用户按端点和节点生成一
 
 macOS、iOS 和 Android 没有自带的 SSTP 客户端。sing-box 应用 1.15 及以上会得到一个条目。
 
+## 对外连接 {#connecting-out}
+
+节点也可以连接到 IKEv2/IPsec 网关或 SSTP 服务器，并让流量经由它发出：**端点 → 添加**，类型选 `ikev2-client` 或 `sstp-client`，然后像出站一样在路由中使用它的标签。另一端可以是另一个节点的 `ikev2-server` 或 `sstp-server`，也可以是你的节点群之外的网关。
+
+- `ikev2-client`：**Server**、**Server identity**（其证书中的名称；留空即服务器地址）、**Server CA certificate**（留空：证书必须链到公共根证书），以及用于 EAP 的 **Username** 和 **Password**。高级字段中：用 **Pre-shared key**，或 **Client certificate** 和 **Client key** 代替密码；**Transport**（UDP，或在丢弃 UDP 的网络中用 TCP）以及端口。
+- `sstp-client`：**Server**、**Server port**（443）、**Username**、**Password**、**TLS server name** 和 **Server CA certificate**。
+
+两者都需要 v0.4.0 或更高版本的节点。旧节点会收到一个同标签的 block 代替它们，因此引用该标签的规则仍然有效，流量也不会从别处流出。
+
 ## MASQUE {#masque}
 
 `masque-server` 把隧道放在 HTTP/3 或基于 TCP 的 HTTP/2 中传输，因此在网络上看起来像通过 TLS 访问网站。字段有 **Listen port** 和 **Client IP pool (CIDR)**，高级字段有 **HTTP versions**（2 基于 TCP，3 基于 QUIC；留空为三者全部）、**URI template path**、**Advertised routes**、**MTU** 和 **UDP timeout**。只有 sing-box 应用 1.15 及以上能读取它；既没有 HTTP/2 也没有 HTTP/3 的服务器不会得到条目。

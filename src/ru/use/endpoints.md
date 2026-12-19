@@ -38,8 +38,14 @@ tags: [protocols]
 | `masque-server` | да | |
 | `openvpn-client` | | да |
 | `openconnect` | | да |
+| `ikev2-client` | | да, к серверу IKEv2/IPsec ([[protocols/ikev2-sstp#connecting-out]]) |
+| `sstp-client` | | да, к серверу SSTP |
 | `tailscale` | | входит в сеть Tailscale |
 | `warp` | | Cloudflare WARP ([WARP](#warp)) |
+
+Там, где маршрутизация просит тег, клиентский эндпоинт предлагается среди
+аутбаундов (итоговый, аутбаунд правила, detour), а серверный — среди инбаундов
+(условие правила по инбаунду); WireGuard и Tailscale — в обоих списках.
 
 Столбец **Адреса клиентов** показывает пул, из которого пользователи получают
 адрес в туннеле.

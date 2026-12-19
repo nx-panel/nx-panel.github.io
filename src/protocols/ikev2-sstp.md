@@ -102,6 +102,26 @@ by hand instead:
 macOS, iOS and Android have no SSTP client of their own. sing-box apps 1.15
 and later get an entry.
 
+## Connecting out {#connecting-out}
+
+A node can also connect to an IKEv2/IPsec gateway or an SSTP server and send
+traffic through it: **Endpoints → Add**, type `ikev2-client` or
+`sstp-client`, then name its tag in routing as you would an outbound. The
+other side can be another node's `ikev2-server` or `sstp-server`, or a
+gateway outside your fleet.
+
+- `ikev2-client`: **Server**, **Server identity** (the name in its
+  certificate; empty is the server address), **Server CA certificate**
+  (empty: the certificate must chain to a public root), and **Username** and
+  **Password** for EAP. Under the advanced fields: a **Pre-shared key**, or a
+  **Client certificate** and **Client key**, instead of the password;
+  **Transport** (UDP, or TCP for networks that drop UDP) and the ports.
+- `sstp-client`: **Server**, **Server port** (443), **Username**,
+  **Password**, **TLS server name** and **Server CA certificate**.
+
+Both need node v0.4.0 or later. An older node is sent a block in their place,
+so rules that name the tag stay valid and nothing leaves another way.
+
 ## MASQUE {#masque}
 
 A `masque-server` carries the tunnel inside HTTP/3, or HTTP/2 over TCP, so on

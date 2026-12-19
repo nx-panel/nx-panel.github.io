@@ -29,8 +29,12 @@ tags: [protocols]
 | `masque-server` | 是 | |
 | `openvpn-client` | | 是 |
 | `openconnect` | | 是 |
+| `ikev2-client` | | 是，连接到 IKEv2/IPsec 服务器（[[protocols/ikev2-sstp#connecting-out]]） |
+| `sstp-client` | | 是，连接到 SSTP 服务器 |
 | `tailscale` | | 加入 Tailscale 网络 |
 | `warp` | | Cloudflare WARP（[WARP](#warp)） |
+
+在路由要求填写标签的地方，客户端端点出现在出站之中（最终出站、规则的出站、detour），服务器端点出现在入站之中（规则的入站匹配）；WireGuard 和 Tailscale 两处都有。
 
 **客户端地址**列显示用户隧道地址所取自的地址池。
 

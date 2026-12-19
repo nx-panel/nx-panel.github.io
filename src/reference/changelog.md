@@ -36,6 +36,12 @@ release: the panel sends it the shape it reads.
   app, with a Windows script; `masque-server` for sing-box apps 1.15 and
   later. A change to their users reaches the node without disconnecting
   anyone else ([[protocols/ikev2-sstp]]).
+- **IKEv2 and SSTP out:** `ikev2-client` and `sstp-client` endpoints connect
+  a node to an IKEv2/IPsec gateway or an SSTP server; a node before v0.4.0 is
+  sent a block of the same tag ([[protocols/ikev2-sstp#connecting-out]]).
+- **Endpoint tags by role:** routing offers a client endpoint only among the
+  outbounds and a server endpoint only among the inbounds; WireGuard and
+  Tailscale in both ([[endpoints#serving-users-or-connecting-out]]).
 - **HTTP/2 and HTTP/3 on HTTP proxies:** an `http` inbound can serve them and
   an `http` outbound can use them, with their tuning fields
   ([[protocols/more#socks-http-and-mixed]], [[outbounds]]).
@@ -454,6 +460,7 @@ A new core release. Update the panel to v0.4.0 first ([[start/update]]).
 - Serves `ikev2-server`, `sstp-server` and `masque-server` endpoints, whose
   users change without a restart: the others stay connected, and a removed
   user is disconnected at once.
+- Connects out through `ikev2-client` and `sstp-client` endpoints.
 - HTTP/2 and HTTP/3 on `http` inbounds and outbounds.
 
 ### v0.3.1 — 15 December 2026 {#node-v0-3-1}

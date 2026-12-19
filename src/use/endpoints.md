@@ -36,8 +36,15 @@ An endpoint does one of two jobs, and the listen port decides which:
 | `masque-server` | yes | |
 | `openvpn-client` | | yes |
 | `openconnect` | | yes |
+| `ikev2-client` | | yes, to an IKEv2/IPsec server ([[protocols/ikev2-sstp#connecting-out]]) |
+| `sstp-client` | | yes, to an SSTP server |
 | `tailscale` | | joins a Tailscale network |
 | `warp` | | Cloudflare WARP ([WARP](#warp)) |
+
+Where routing asks for a tag, a client endpoint is offered among the
+outbounds (the final, a rule's outbound, a detour) and a server endpoint among
+the inbounds (a rule's inbound match); WireGuard and Tailscale are offered in
+both.
 
 The **Client addresses** column shows the address pool users draw their
 tunnel address from.

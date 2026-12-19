@@ -18,6 +18,8 @@ tags: [reference]
 - **Cloudflare WARP 成为端点。** 面板首次启动时会把每个 WARP 出站（类型 `masque`）以 `warp` 类型移入端点池，标签、设置和模板保持不变，因此引用它的路由规则继续有效，每个节点也保留自己的 WARP 设备。从此出站 API 会拒绝 `masque` 类型（[[endpoints#warp]]、[[reference/api#own-warp]]）。
 - **TLS 分片改为单一选项。** 出站的 **Fragment ClientHello** 和路由规则的 **TLS fragment** 可选 `segment`、`disorder`（新增）或 `record`。已保存的开关会改写为该选项；对 v0.4.0 之前的节点仍发送开关，`disorder` 作为 `segment`（[[outbounds]]）。
 - **供用户连接的新服务器：** `ikev2-server` 用于 Windows、macOS、iOS 和 Android 内置的 VPN 客户端，每个用户有一个 Apple 描述文件、一个 strongSwan 配置和一个 Windows 脚本；`sstp-server` 用于无需应用的 Windows，附 Windows 脚本；`masque-server` 用于 sing-box 应用 1.15 及以上。它们的用户变化无需断开其他人即可到达节点（[[protocols/ikev2-sstp]]）。
+- **IKEv2 和 SSTP 对外连接：** `ikev2-client` 和 `sstp-client` 端点将节点连接到 IKEv2/IPsec 网关或 SSTP 服务器；v0.4.0 之前的节点会收到同标签的 block（[[protocols/ikev2-sstp#connecting-out]]）。
+- **按角色提供端点标签：** 路由只在出站中提供客户端端点，只在入站中提供服务器端点；WireGuard 和 Tailscale 两者都有（[[endpoints#serving-users-or-connecting-out]]）。
 - **HTTP 代理上的 HTTP/2 和 HTTP/3：** `http` 入站可以提供它们，`http` 出站可以使用它们，并带有微调字段（[[protocols/more#socks-http-and-mixed]]、[[outbounds]]）。
 - **按版本区分的 sing-box 应用：** 1.15 及以上的应用得到更新的形式和新服务器的条目；较旧的应用保留它们能读取的内容（[[use/subscriptions#app-versions]]）。
 - tun 入站不再有节点已不再读取的 **Stack** 字段。
@@ -228,6 +230,7 @@ v0.1.2 节点配合使用，它们只是缺少下面的路径计数；v0.2.0 节
 - 带混淆的 hysteria 和 hysteria2 入站（salamander、gecko、XPlus）在新的 QUIC 栈上保留混淆。
 - 从端点出去的半关闭连接仍会在静默 30 秒后关闭。
 - 提供 `ikev2-server`、`sstp-server` 和 `masque-server` 端点，其用户变化无需重启：其他人保持连接，被删除的用户立即断开。
+- 通过 `ikev2-client` 和 `sstp-client` 端点对外连接。
 - `http` 入站和出站支持 HTTP/2 和 HTTP/3。
 
 ### v0.3.1 — 2026 年 12 月 15 日 {#node-v0-3-1}

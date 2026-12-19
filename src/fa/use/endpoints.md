@@ -36,8 +36,14 @@ WireGuard، OpenVPN و OpenConnect اندپوینت‌اند: کاربران ب�
 | `masque-server` | بله | |
 | `openvpn-client` | | بله |
 | `openconnect` | | بله |
+| `ikev2-client` | | بله، به یک سرور IKEv2/IPsec ([[protocols/ikev2-sstp#connecting-out]]) |
+| `sstp-client` | | بله، به یک سرور SSTP |
 | `tailscale` | | به یک شبکه‌ی Tailscale می‌پیوندد |
 | `warp` | | Cloudflare WARP ([WARP](#warp)) |
+
+هر جا مسیریابی یک تگ می‌خواهد، اندپوینت کلاینت در میان اوتباندها
+(مقصد نهایی، اوتباند یک قانون، detour) و اندپوینت سرور در میان اینباندها
+(تطبیق اینباند یک قانون) پیشنهاد می‌شود؛ WireGuard و Tailscale در هر دو.
 
 ستون **نشانی کاربران** مجموعه‌ی آدرسی را نشان می‌دهد که کاربران آدرس تونلشان را
 از آن می‌گیرند.
