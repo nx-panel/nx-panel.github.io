@@ -162,6 +162,10 @@ Plain proxies: `socks`, `http`, and `mixed` (SOCKS and HTTP on one port).
 - **Apps**: `socks` and `mixed` reach every format (share links, Clash apps,
   sing-box apps, Xray-based apps); `http` reaches Clash apps, sing-box apps
   and Xray-based apps.
+- **HTTP versions** (advanced, node v0.4.0): an `http` inbound can serve
+  HTTP/2 and HTTP/3 beside HTTP/1.1, with HTTP/2 and QUIC tuning fields
+  beside it; HTTP/3 needs TLS. Empty is HTTP/1.1 and 2. An inbound without
+  HTTP/1.1 reaches only sing-box apps 1.15 and later.
 
 ::: warning Never served without users
 A SOCKS, HTTP or mixed inbound with no users would be an open proxy for anyone

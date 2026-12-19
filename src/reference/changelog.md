@@ -30,6 +30,18 @@ release: the panel sends it the shape it reads.
   `record`. Stored switches are rewritten to that choice; a node before
   v0.4.0 is sent the switches back, `disorder` as `segment`
   ([[outbounds]]).
+- **New servers users connect to:** `ikev2-server` for the VPN client built
+  into Windows, macOS, iOS and Android, with an Apple profile, a strongSwan
+  profile and a Windows script per user; `sstp-server` for Windows with no
+  app, with a Windows script; `masque-server` for sing-box apps 1.15 and
+  later. A change to their users reaches the node without disconnecting
+  anyone else ([[protocols/ikev2-sstp]]).
+- **HTTP/2 and HTTP/3 on HTTP proxies:** an `http` inbound can serve them and
+  an `http` outbound can use them, with their tuning fields
+  ([[protocols/more#socks-http-and-mixed]], [[outbounds]]).
+- **sing-box apps by version:** an app on 1.15 or later gets the newer shapes
+  and the new servers' entries; older apps keep what they read
+  ([[use/subscriptions#app-versions]]).
 - A tun inbound loses its **Stack** field, which the node no longer reads.
 - Three more client-only rule items are refused on a template: DNS server
   address, DNS search domain and gateway MAC address.
@@ -439,6 +451,10 @@ A new core release. Update the panel to v0.4.0 first ([[start/update]]).
   their obfuscation on the new QUIC stack.
 - Half-closed connections out of an endpoint are still closed after 30
   seconds of silence.
+- Serves `ikev2-server`, `sstp-server` and `masque-server` endpoints, whose
+  users change without a restart: the others stay connected, and a removed
+  user is disconnected at once.
+- HTTP/2 and HTTP/3 on `http` inbounds and outbounds.
 
 ### v0.3.1 — 15 December 2026 {#node-v0-3-1}
 

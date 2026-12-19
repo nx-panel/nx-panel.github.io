@@ -101,6 +101,7 @@ Telegram 自己的代理协议，供 Telegram 应用使用。它只承载 Telegr
 - **用户** 用账户名和 **密码** 登录。
 - SOCKS 和普通 HTTP 不加密。`http` 入站可以使用 TLS（HTTPS 代理）或 REALITY；`socks` 和 `mixed` 不行。请在你信任的网络上使用它们，供只支持普通代理的工具使用，或用来串联服务器。
 - **应用**：`socks` 和 `mixed` 适用于所有格式（分享链接、Clash 应用、sing-box 应用、Xray 客户端）；`http` 适用于 Clash 应用、sing-box 应用和 Xray 客户端。
+- **HTTP versions**（高级，节点 v0.4.0）：`http` 入站除 HTTP/1.1 外还可以提供 HTTP/2 和 HTTP/3，旁边有 HTTP/2 和 QUIC 的微调字段；HTTP/3 需要 TLS。留空为 HTTP/1.1 和 2。没有 HTTP/1.1 的入站只能到达 sing-box 应用 1.15 及以上。
 
 ::: warning 没有用户时绝不提供服务
 没有用户的 SOCKS、HTTP 或 mixed 入站，对任何发现该端口的人都是一个开放代理。在至少有一个用户之前，面板不会把它下发给节点，节点也会拒绝它。

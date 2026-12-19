@@ -31,6 +31,9 @@ An endpoint does one of two jobs, and the listen port decides which:
 | `wireguard` | yes, with a listen port | yes, without one |
 | `openvpn-server` | yes | |
 | `openconnect-server` | yes | |
+| `ikev2-server` | yes ([IKEv2, SSTP and MASQUE](#ikev2-sstp-masque)) | |
+| `sstp-server` | yes | |
+| `masque-server` | yes | |
 | `openvpn-client` | | yes |
 | `openconnect` | | yes |
 | `tailscale` | | joins a Tailscale network |
@@ -113,6 +116,16 @@ to its template. A static-key OpenVPN server has no users and is started as it
 is.
 
 See [[protocols/openvpn]] for the options and for client apps.
+
+## IKEv2, SSTP and MASQUE {#ikev2-sstp-masque}
+
+An `ikev2-server` serves the VPN client built into Windows, macOS, iOS and
+Android, an `sstp-server` serves Windows with no app, and a `masque-server`
+serves sing-box apps 1.15 and later. They sign users in like the OpenVPN
+server, take a certificate the same way, and a change to the users reaches
+them without disconnecting anyone else. They need panel and node v0.4.0. See
+[[protocols/ikev2-sstp]] for their fields, the files the panel makes and how
+users set them up.
 
 ## Connecting out
 
@@ -228,7 +241,8 @@ tailnet addresses and how it reaches each peer.
 
 ## App config files
 
-WireGuard, OpenVPN and OpenConnect users import a file rather than a link. The
+WireGuard, OpenVPN, OpenConnect, IKEv2 and SSTP users import a file rather
+than a link. The
 panel builds one per user, per endpoint and node:
 
 | Endpoint | File | What it carries |
@@ -236,6 +250,8 @@ panel builds one per user, per endpoint and node:
 | WireGuard | `.conf` | The user's own private key and address, and the server's public key and address |
 | OpenVPN | `.ovpn` | The server's certificate, the user's name and password and, with control channel protection, its key — the server's one shared key, or with `tls_crypt_v2` the user's own — inline |
 | OpenConnect | `.txt` | The server address and the user's name and password |
+| IKEv2 | `.mobileconfig` (Apple), `.sswan` (strongSwan on Android), `.ps1` (Windows) | The server address, the user's name and password, and a self-signed certificate to trust; none when the ports are not 500 and 4500 ([[protocols/ikev2-sstp#ikev2]]) |
+| SSTP | `.ps1` (Windows) | The same, for the SSTP client built into Windows ([[protocols/ikev2-sstp#sstp]]) |
 
 Users find these files in two places:
 
@@ -266,7 +282,8 @@ and lists those references.
 
 ## Related
 
-- [[protocols/wireguard]], [[protocols/openvpn]]: protocol details.
+- [[protocols/wireguard]], [[protocols/openvpn]], [[protocols/ikev2-sstp]]:
+  protocol details.
 - [[templates]]: how endpoints reach nodes and users.
 - [[use/certificates]]: certificates for OpenVPN and OpenConnect.
 - [[use/subscriptions]]: the subscription page that offers the files.

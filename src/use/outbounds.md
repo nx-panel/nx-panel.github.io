@@ -48,6 +48,11 @@ handshake so that a filter cannot read the server name in one packet:
 of order, and `record` splits it into TLS records. A node before v0.4.0 is
 sent `disorder` as `segment`.
 
+An `http` outbound can talk HTTP/2 or HTTP/3 to its proxy (**HTTP version**,
+advanced, node v0.4.0), and falls back to HTTP/1.1 unless **No version
+fallback** is on. The HTTP/2 and QUIC tuning fields sit beside it. A node
+before v0.4.0 is sent none of them, so it speaks HTTP/1.1.
+
 A `selector` or `urltest` lists the tags of the outbounds it chooses from.
 Those outbounds must be in the same template.
 

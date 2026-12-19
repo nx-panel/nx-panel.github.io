@@ -31,6 +31,9 @@ WireGuard، OpenVPN و OpenConnect اندپوینت‌اند: کاربران ب�
 | `wireguard` | بله، با پورت شنود | بله، بدون پورت شنود |
 | `openvpn-server` | بله | |
 | `openconnect-server` | بله | |
+| `ikev2-server` | بله ([IKEv2، SSTP و MASQUE](#ikev2-sstp-masque)) | |
+| `sstp-server` | بله | |
+| `masque-server` | بله | |
 | `openvpn-client` | | بله |
 | `openconnect` | | بله |
 | `tailscale` | | به یک شبکه‌ی Tailscale می‌پیوندد |
@@ -111,6 +114,15 @@ OpenConnect این مجموعه **Client IP pool (CIDR)** است، همراه **
 سرور OpenVPN با کلید ثابت کاربری ندارد و همان‌طور که هست راه‌اندازی می‌شود.
 
 برای گزینه‌ها و اپ‌های کلاینت، [[protocols/openvpn]] را ببینید.
+
+## IKEv2، SSTP و MASQUE {#ikev2-sstp-masque}
+
+`ikev2-server` به کلاینت VPN داخلی ویندوز، macOS، iOS و اندروید سرو می‌کند،
+`sstp-server` به ویندوز بدون هیچ اپی، و `masque-server` به اپ‌های sing-box
+نسخه‌ی 1.15 به بعد. کاربرها را مثل سرور OpenVPN وارد می‌کنند، گواهی را به همان
+شکل می‌گیرند، و تغییر کاربرها بدون قطع شدن بقیه به آن‌ها می‌رسد. به پنل و نود
+v0.4.0 نیاز دارند. فیلدها، فایل‌هایی که پنل می‌سازد و راه‌اندازی برای کاربرها
+در [[protocols/ikev2-sstp]] آمده است.
 
 ## اتصال به بیرون {#connecting-out}
 
@@ -221,7 +233,7 @@ WARP‌ای می‌گذارد که از قبل دارد؛ دستگاه تازه�
 
 ## فایل‌های کانفیگ اپ {#app-config-files}
 
-کاربران WireGuard، OpenVPN و OpenConnect به‌جای لینک یک فایل وارد می‌کنند. پنل
+کاربران WireGuard، OpenVPN، OpenConnect، IKEv2 و SSTP به‌جای لینک یک فایل وارد می‌کنند. پنل
 برای هر کاربر، هر اندپوینت و هر نود یک فایل می‌سازد:
 
 | اندپوینت | فایل | چه چیزی در آن است |
@@ -229,6 +241,8 @@ WARP‌ای می‌گذارد که از قبل دارد؛ دستگاه تازه�
 | WireGuard | `.conf` | کلید خصوصی و آدرس خود کاربر، و کلید عمومی و آدرس سرور |
 | OpenVPN | `.ovpn` | گواهی سرور، نام و گذرواژه‌ی کاربر و، با محافظت از کانال کنترل، کلید آن — همان یک کلید مشترک سرور، یا با `tls_crypt_v2` کلید خود کاربر — درون فایل |
 | OpenConnect | `.txt` | آدرس سرور و نام و گذرواژه‌ی کاربر |
+| IKEv2 | `.mobileconfig` (اپل)، `.sswan` (strongSwan روی اندروید)، `.ps1` (ویندوز) | آدرس سرور، نام و گذرواژه‌ی کاربر، و گواهی خودامضایی که باید به آن اعتماد شود؛ اگر پورت‌ها 500 و 4500 نباشند هیچ فایلی ساخته نمی‌شود ([[protocols/ikev2-sstp#ikev2]]) |
+| SSTP | `.ps1` (ویندوز) | همان، برای کلاینت SSTP داخلی ویندوز ([[protocols/ikev2-sstp#sstp]]) |
 
 کاربران این فایل‌ها را در دو جا پیدا می‌کنند:
 
@@ -259,7 +273,7 @@ WireGuard به یک شبکه‌ی بالادستی که فقط یک سرور ب�
 
 ## مرتبط {#related}
 
-- [[protocols/wireguard]]، [[protocols/openvpn]]: جزئیات پروتکل‌ها.
+- [[protocols/wireguard]]، [[protocols/openvpn]]، [[protocols/ikev2-sstp]]: جزئیات پروتکل‌ها.
 - [[templates]]: اندپوینت‌ها چطور به نودها و کاربران می‌رسند.
 - [[use/certificates]]: گواهی‌ها برای OpenVPN و OpenConnect.
 - [[use/subscriptions]]: صفحه‌ی اشتراکی که فایل‌ها را ارائه می‌کند.

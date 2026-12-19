@@ -24,6 +24,9 @@ tags: [protocols]
 | `wireguard` | 是，有监听端口时 | 是，没有监听端口时 |
 | `openvpn-server` | 是 | |
 | `openconnect-server` | 是 | |
+| `ikev2-server` | 是（[IKEv2、SSTP 和 MASQUE](#ikev2-sstp-masque)） | |
+| `sstp-server` | 是 | |
+| `masque-server` | 是 | |
 | `openvpn-client` | | 是 |
 | `openconnect` | | 是 |
 | `tailscale` | | 加入 Tailscale 网络 |
@@ -70,6 +73,10 @@ v2rayN、v2rayNG 等 Xray 应用可以在 WireGuard 隧道的第一个数据包�
 完全没有用户的 `tls` 模式 OpenVPN 服务端或 OpenConnect 服务端不会启动：在其模板有用户之前，面板不会把它包含在发送的配置中。静态密钥模式的 OpenVPN 服务端没有用户，会按原样启动。
 
 选项和客户端应用见 [[protocols/openvpn]]。
+
+## IKEv2、SSTP 和 MASQUE {#ikev2-sstp-masque}
+
+`ikev2-server` 服务于 Windows、macOS、iOS 和 Android 内置的 VPN 客户端，`sstp-server` 服务于无需应用的 Windows，`masque-server` 服务于 sing-box 应用 1.15 及以上。它们像 OpenVPN 服务器一样让用户登录，以同样方式获取证书，用户的变化无需断开其他人即可到达它们。需要面板和节点 v0.4.0。字段、面板生成的文件以及用户如何设置，见 [[protocols/ikev2-sstp]]。
 
 ## 向外连接 {#connecting-out}
 
@@ -118,13 +125,15 @@ NordVPN 和 PIA 的服务器会变成 WireGuard 端点。点击 **转换** 后�
 
 ## 应用配置文件 {#app-config-files}
 
-WireGuard、OpenVPN 和 OpenConnect 用户导入的是文件，而不是链接。面板为每个用户在每个端点和节点上生成一个文件：
+WireGuard、OpenVPN、OpenConnect、IKEv2 和 SSTP 用户导入的是文件，而不是链接。面板为每个用户在每个端点和节点上生成一个文件：
 
 | 端点 | 文件 | 包含内容 |
 | --- | --- | --- |
 | WireGuard | `.conf` | 用户自己的私钥和地址，以及服务器的公钥和地址 |
 | OpenVPN | `.ovpn` | 内嵌的服务器证书、用户名和密码，以及启用控制通道保护时的密钥（服务器共用的那一个密钥；使用 `tls_crypt_v2` 时为用户自己的密钥） |
 | OpenConnect | `.txt` | 服务器地址以及用户名和密码 |
+| IKEv2 | `.mobileconfig`（Apple）、`.sswan`（Android 上的 strongSwan）、`.ps1`（Windows） | 服务器地址、用户名和密码，以及需要信任的自签名证书；端口不是 500 和 4500 时不生成文件（[[protocols/ikev2-sstp#ikev2]]） |
+| SSTP | `.ps1`（Windows） | 同上，用于 Windows 内置的 SSTP 客户端（[[protocols/ikev2-sstp#sstp]]） |
 
 用户可以在两个地方找到这些文件：
 
@@ -143,7 +152,7 @@ WireGuard、OpenVPN 和 OpenConnect 用户导入的是文件，而不是链接�
 
 ## 相关页面 {#related}
 
-- [[protocols/wireguard]]、[[protocols/openvpn]]：协议详情。
+- [[protocols/wireguard]]、[[protocols/openvpn]]、[[protocols/ikev2-sstp]]：协议详情。
 - [[templates]]：端点如何到达节点和用户。
 - [[use/certificates]]：OpenVPN 和 OpenConnect 的证书。
 - [[use/subscriptions]]：提供这些文件的订阅页面。

@@ -35,6 +35,8 @@ tags: [routing]
 
 对于代理上游，在 **Basic** 和 **Protocol** 中填写服务器地址、端口和凭据，在对应标签页中填写其传输和 TLS。TLS 标签页按远端服务器的要求提供**无**、**TLS** 或 **REALITY**。其高级字段中的 **Fragment ClientHello** 会拆分 TLS 握手，使过滤器无法在一个包里读到服务器名称：`segment` 将其拆成多个 TCP 分段，`disorder` 以乱序发送这些分段，`record` 将其拆成多个 TLS 记录。对于 v0.4.0 之前的节点，`disorder` 会作为 `segment` 发送。
 
+`http` 出站可以用 HTTP/2 或 HTTP/3 与其代理通信（**HTTP version**，高级，节点 v0.4.0），除非开启 **No version fallback**，否则会回退到 HTTP/1.1。HTTP/2 和 QUIC 的微调字段在旁边。v0.4.0 之前的节点不会收到这些字段，使用 HTTP/1.1。
+
 `selector` 或 `urltest` 列出它从中选择的出站的标签。这些出站必须在同一个模板中。
 
 `tor` 出站不会在节点上启动任何程序。其 JSON 中的可执行文件路径、额外参数或传输插件在保存时会被拒绝，并指出是哪个选项；此前带着它们保存的出站在发往节点时会去掉这些选项。无论填写什么路径，它的数据目录都保存在节点的缓存目录中。

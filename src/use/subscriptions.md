@@ -102,6 +102,16 @@ protocol pages say which.
 sing-box and Xray formats is built from, one tab each. The generated entries
 are merged into it. Leave a tab empty to use the built-in base.
 
+### sing-box apps by version {#app-versions}
+
+sing-box apps (SFA, SFI, SFM) write their version in each request, and the
+panel answers each one in the shapes that version reads: an app on 1.15 or
+later gets the TLS fragment as one choice, and the entries for IKEv2, SSTP
+and MASQUE servers ([[protocols/ikev2-sstp]]). Any other app that reads the
+sing-box format, an older version or one that names none (Hiddify, Karing),
+gets the shapes every version reads, without those entries, because an app
+refuses a whole profile over one entry it does not know.
+
 ## Naming the entries
 
 **Link names** sets what every entry in a subscription is called. Empty, the

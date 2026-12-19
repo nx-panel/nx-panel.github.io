@@ -33,6 +33,9 @@ tags: [protocols]
 | `wireguard` | да, с портом прослушивания | да, без него |
 | `openvpn-server` | да | |
 | `openconnect-server` | да | |
+| `ikev2-server` | да ([IKEv2, SSTP и MASQUE](#ikev2-sstp-masque)) | |
+| `sstp-server` | да | |
+| `masque-server` | да | |
 | `openvpn-client` | | да |
 | `openconnect` | | да |
 | `tailscale` | | входит в сеть Tailscale |
@@ -120,6 +123,16 @@ OpenConnect пул задаётся в **Client IP pool (CIDR)**, вместе �
 пользователей не имеет и запускается как есть.
 
 Параметры и клиентские приложения описаны в [[protocols/openvpn]].
+
+## IKEv2, SSTP и MASQUE {#ikev2-sstp-masque}
+
+`ikev2-server` обслуживает встроенный VPN-клиент Windows, macOS, iOS и
+Android, `sstp-server` — Windows без приложений, а `masque-server` —
+приложения sing-box 1.15 и новее. Они пускают пользователей так же, как сервер
+OpenVPN, берут сертификат тем же способом, а изменение пользователей доходит
+до них, не отключая остальных. Нужны панель и узел v0.4.0. Поля, файлы,
+которые делает панель, и настройка у пользователей описаны на
+[[protocols/ikev2-sstp]].
 
 ## Подключение наружу {#connecting-out}
 
@@ -237,7 +250,8 @@ tailnet узла и то, как он достигает каждого пира
 
 ## Файлы конфигурации приложений {#app-config-files}
 
-Пользователи WireGuard, OpenVPN и OpenConnect импортируют файл, а не ссылку.
+Пользователи WireGuard, OpenVPN, OpenConnect, IKEv2 и SSTP импортируют файл,
+а не ссылку.
 Панель собирает по одному файлу на пользователя, эндпоинт и узел:
 
 | Эндпоинт | Файл | Что в нём |
@@ -245,6 +259,8 @@ tailnet узла и то, как он достигает каждого пира
 | WireGuard | `.conf` | Собственные закрытый ключ и адрес пользователя, открытый ключ и адрес сервера |
 | OpenVPN | `.ovpn` | Сертификат сервера, имя и пароль пользователя и, с защитой канала управления, его ключ — один общий ключ сервера, а с `tls_crypt_v2` собственный ключ пользователя, — встроенные в файл |
 | OpenConnect | `.txt` | Адрес сервера и имя и пароль пользователя |
+| IKEv2 | `.mobileconfig` (Apple), `.sswan` (strongSwan на Android), `.ps1` (Windows) | Адрес сервера, имя и пароль пользователя и самоподписанный сертификат, которому нужно доверять; если порты не 500 и 4500, файлов нет ([[protocols/ikev2-sstp#ikev2]]) |
+| SSTP | `.ps1` (Windows) | То же для встроенного клиента SSTP в Windows ([[protocols/ikev2-sstp#sstp]]) |
 
 Пользователи находят эти файлы в двух местах:
 
@@ -277,7 +293,8 @@ WireGuard к вышестоящей сети, которым должен пол
 
 ## Связанные страницы {#related}
 
-- [[protocols/wireguard]], [[protocols/openvpn]]: подробности протоколов.
+- [[protocols/wireguard]], [[protocols/openvpn]], [[protocols/ikev2-sstp]]:
+  подробности протоколов.
 - [[templates]]: как эндпоинты доходят до узлов и пользователей.
 - [[use/certificates]]: сертификаты для OpenVPN и OpenConnect.
 - [[use/subscriptions]]: страница подписки, на которой предлагаются файлы.
