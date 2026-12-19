@@ -145,7 +145,9 @@ curl -s https://panel.example.com:28431/api/v1/users?limit=5 \
 
 - `tls` 是所有 TLS 入站共有的 TLS 块；表单提供上面的键。
 
-### WARP 端点（`warp`） {#own-warp}
+### WARP 端点（`masque-client`） {#own-warp}
+
+不填 `server` 的 `masque-client` 是 Cloudflare WARP，使用下列键。填了服务器的则是连接该服务器的核心 MASQUE 客户端，改用它自己的键：`server`、`server_port`、`username`、`password`、`tls`、`path`、`version`、`headers`、`protocol`、`http2_connect_mode`、`capsule_include_context_id`、`address` 以及拨号选项。
 
 | 键 | 表单中 |
 |---|---|
@@ -171,7 +173,7 @@ curl -s https://panel.example.com:28431/api/v1/users?limit=5 \
 
 - `tls.fragment` 是一种方式：`segment`、`disorder` 或 `record`。旧的 `fragment: true` 和 `record_fragment: true` 会被接受，并按该方式保存。
 - `allowed_ips`、`congestion_controller`、`cwnd` 和 `reconnect_delay`（v0.4.0 之前的出站所接受的键）会被接受，但不起作用。
-- 在 v0.3 及以前，WARP 是带有同样这些键的 `masque` 出站。面板现在会在 `/api/outbounds` 上拒绝 `masque` 类型，并已把已保存的出站以 `warp` 类型移到 `/api/endpoints`。
+- 在 v0.3 及以前，WARP 是带有同样这些键的 `masque` 出站。面板现在会在 `/api/outbounds` 上拒绝 `masque` 类型，并已把已保存的出站以 `masque-client` 类型移到 `/api/endpoints`。
 
 ### NX 为其他协议添加的键 {#own-keys-on-other-protocols}
 

@@ -180,7 +180,13 @@ curl -s https://panel.example.com:28431/api/v1/users?limit=5 \
 
 - `tls` — тот же TLS-блок, что у любого инбаунда с TLS; форма предлагает ключи выше.
 
-### Эндпоинт WARP (`warp`) {#own-warp}
+### Эндпоинт WARP (`masque-client`) {#own-warp}
+
+`masque-client`, который не называет `server`, — это Cloudflare WARP с ключами
+ниже. Если сервер назван, это клиент MASQUE ядра к этому серверу со своими
+ключами: `server`, `server_port`, `username`, `password`, `tls`, `path`,
+`version`, `headers`, `protocol`, `http2_connect_mode`,
+`capsule_include_context_id`, `address` и параметры подключения.
 
 | Ключ | В форме |
 |---|---|
@@ -211,7 +217,7 @@ curl -s https://panel.example.com:28431/api/v1/users?limit=5 \
   принимал аутбаунд до v0.4.0, принимаются и ничего не делают.
 - До v0.3 WARP был аутбаундом `masque` с теми же ключами. Теперь панель
   отклоняет тип `masque` на `/api/outbounds`, а сохранённые записи перенесла в
-  `/api/endpoints` с типом `warp`.
+  `/api/endpoints` с типом `masque-client`.
 
 ### Ключи, которые NX добавляет к другим протоколам {#own-keys-on-other-protocols}
 

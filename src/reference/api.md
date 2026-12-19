@@ -177,7 +177,13 @@ What each field does is on [[protocols/more]].
 
 - `tls` is the TLS block every TLS inbound has; the form offers the keys above.
 
-### WARP endpoint (`warp`) {#own-warp}
+### WARP endpoint (`masque-client`) {#own-warp}
+
+A `masque-client` that names no `server` is Cloudflare WARP and takes the keys
+below. One that names a server is the core's MASQUE client to that server and
+takes its keys instead: `server`, `server_port`, `username`, `password`,
+`tls`, `path`, `version`, `headers`, `protocol`, `http2_connect_mode`,
+`capsule_include_context_id`, `address` and the dial options.
 
 | Key | On the form |
 |---|---|
@@ -208,7 +214,7 @@ What each field does is on [[protocols/more]].
   the outbound took before v0.4.0, are accepted and do nothing.
 - Up to v0.3, WARP was the `masque` outbound with the same keys. The panel
   refuses type `masque` on `/api/outbounds` now and moved the stored ones to
-  `/api/endpoints` as type `warp`.
+  `/api/endpoints` as type `masque-client`.
 
 ### Keys NX adds to other protocols {#own-keys-on-other-protocols}
 

@@ -179,7 +179,13 @@ curl -s https://panel.example.com:28431/api/v1/users?limit=5 \
 
 - `tls` همان بلوک TLS است که هر اینباند TLS دارد؛ فرم کلیدهای بالا را ارائه می‌دهد.
 
-### اندپوینت WARP (`warp`) {#own-warp}
+### اندپوینت WARP (`masque-client`) {#own-warp}
+
+یک `masque-client` که `server` را نام نمی‌برد Cloudflare WARP است و کلیدهای زیر
+را می‌گیرد. اگر سروری نام ببرد، کلاینت MASQUE هسته به آن سرور است و به‌جای آن
+کلیدهای خودش را می‌گیرد: `server`، `server_port`، `username`، `password`،
+`tls`، `path`، `version`، `headers`، `protocol`، `http2_connect_mode`،
+`capsule_include_context_id`، `address` و گزینه‌های dial.
 
 | کلید | در فرم |
 |---|---|
@@ -209,7 +215,7 @@ curl -s https://panel.example.com:28431/api/v1/users?limit=5 \
 - `allowed_ips`، `congestion_controller`، `cwnd` و `reconnect_delay` که اوتباند
   پیش از v0.4.0 می‌گرفت، پذیرفته می‌شوند و کاری نمی‌کنند.
 - تا v0.3، WARP اوتباند `masque` با همین کلیدها بود. پنل حالا نوع `masque` را
-  روی `/api/outbounds` رد می‌کند و ردیف‌های ذخیره‌شده را با نوع `warp` به
+  روی `/api/outbounds` رد می‌کند و ردیف‌های ذخیره‌شده را با نوع `masque-client` به
   `/api/endpoints` برده است.
 
 ### کلیدهایی که NX به پروتکل‌های دیگر اضافه می‌کند {#own-keys-on-other-protocols}

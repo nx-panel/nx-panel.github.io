@@ -21,7 +21,8 @@ nodes. A node still on v0.3 keeps working for this
 release: the panel sends it the shape it reads.
 
 - **Cloudflare WARP is an endpoint.** On its first start the panel moves
-  every WARP outbound (type `masque`) to the endpoint pool as type `warp`,
+  every WARP outbound (type `masque`) to the endpoint pool as type
+  `masque-client`,
   with the same tag, settings and templates, so routing rules that name it
   keep working and each node keeps its WARP device. The outbound API refuses
   type `masque` from now on ([[endpoints#warp]], [[reference/api#own-warp]]).
@@ -37,8 +38,9 @@ release: the panel sends it the shape it reads.
   later. A change to their users reaches the node without disconnecting
   anyone else ([[protocols/ikev2-sstp]]).
 - **IKEv2 and SSTP out:** `ikev2-client` and `sstp-client` endpoints connect
-  a node to an IKEv2/IPsec gateway or an SSTP server; a node before v0.4.0 is
-  sent a block of the same tag ([[protocols/ikev2-sstp#connecting-out]]).
+  a node to an IKEv2/IPsec gateway or an SSTP server, typed in or imported
+  from a `.sswan`, `.mobileconfig` or `.ps1`; a node before v0.4.0 is sent a
+  block of the same tag ([[protocols/ikev2-sstp#connecting-out]]).
 - **Endpoint tags by role:** routing offers a client endpoint only among the
   outbounds and a server endpoint only among the inbounds; WireGuard and
   Tailscale in both ([[endpoints#serving-users-or-connecting-out]]).
@@ -458,7 +460,8 @@ A new core release. Update the panel to v0.4.0 first ([[start/update]]).
 
 - WireGuard, OpenVPN and OpenConnect run on a lighter network stack inside
   the node.
-- WARP is the `warp` endpoint, on the core's own MASQUE client; a panel
+- WARP is a `masque-client` endpoint, on the core's own MASQUE client, which
+  with a server named is a plain MASQUE client; a panel
   still on v0.3 can send the old `masque` outbound for this release. The node
   keeps its WARP device across the update.
 - Obfuscated hysteria and hysteria2 inbounds (salamander, gecko, XPlus) keep

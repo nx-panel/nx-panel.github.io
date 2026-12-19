@@ -15,10 +15,10 @@ tags: [reference]
 
 与节点 v0.4.0 一同发布。请先备份，先更新面板，再更新节点。仍在 v0.3 的节点在此版本中继续工作：面板会按它能读懂的形式发送配置。
 
-- **Cloudflare WARP 成为端点。** 面板首次启动时会把每个 WARP 出站（类型 `masque`）以 `warp` 类型移入端点池，标签、设置和模板保持不变，因此引用它的路由规则继续有效，每个节点也保留自己的 WARP 设备。从此出站 API 会拒绝 `masque` 类型（[[endpoints#warp]]、[[reference/api#own-warp]]）。
+- **Cloudflare WARP 成为端点。** 面板首次启动时会把每个 WARP 出站（类型 `masque`）以 `masque-client` 类型移入端点池，标签、设置和模板保持不变，因此引用它的路由规则继续有效，每个节点也保留自己的 WARP 设备。从此出站 API 会拒绝 `masque` 类型（[[endpoints#warp]]、[[reference/api#own-warp]]）。
 - **TLS 分片改为单一选项。** 出站的 **Fragment ClientHello** 和路由规则的 **TLS fragment** 可选 `segment`、`disorder`（新增）或 `record`。已保存的开关会改写为该选项；对 v0.4.0 之前的节点仍发送开关，`disorder` 作为 `segment`（[[outbounds]]）。
 - **供用户连接的新服务器：** `ikev2-server` 用于 Windows、macOS、iOS 和 Android 内置的 VPN 客户端，每个用户有一个 Apple 描述文件、一个 strongSwan 配置和一个 Windows 脚本；`sstp-server` 用于无需应用的 Windows，附 Windows 脚本；`masque-server` 用于 sing-box 应用 1.15 及以上。它们的用户变化无需断开其他人即可到达节点（[[protocols/ikev2-sstp]]）。
-- **IKEv2 和 SSTP 对外连接：** `ikev2-client` 和 `sstp-client` 端点将节点连接到 IKEv2/IPsec 网关或 SSTP 服务器；v0.4.0 之前的节点会收到同标签的 block（[[protocols/ikev2-sstp#connecting-out]]）。
+- **IKEv2 和 SSTP 对外连接：** `ikev2-client` 和 `sstp-client` 端点将节点连接到 IKEv2/IPsec 网关或 SSTP 服务器，可手动填写，也可从 `.sswan`、`.mobileconfig` 或 `.ps1` 导入；v0.4.0 之前的节点会收到同标签的 block（[[protocols/ikev2-sstp#connecting-out]]）。
 - **按角色提供端点标签：** 路由只在出站中提供客户端端点，只在入站中提供服务器端点；WireGuard 和 Tailscale 两者都有（[[endpoints#serving-users-or-connecting-out]]）。
 - **端点覆盖节点的每个地址：** 端点的订阅条目和应用配置文件会像链接一样为节点的每个链接地址各生成一份；第一个地址上的副本保留原名（[[endpoints#app-config-files]]）。
 - **订阅页面按协议和系统组织：** 配置文件按协议分块，只有 WireGuard 附带二维码（其应用会扫描）；应用列表和 IKEv2 文件默认打开用户自己的系统。主题新增 `.AppGroups` 和 `.Platform`（[[addons/sub-themes]]）。
@@ -228,7 +228,7 @@ v0.1.2 节点配合使用，它们只是缺少下面的路径计数；v0.2.0 节
 新的核心版本。请先把面板更新到 v0.4.0（[[start/update]]）。
 
 - WireGuard、OpenVPN 和 OpenConnect 改用节点内更轻量的网络栈。
-- WARP 成为使用核心自带 MASQUE 客户端的 `warp` 端点；仍在 v0.3 的面板在此版本中仍可发送旧的 `masque` 出站。节点在更新后保留自己的 WARP 设备。
+- WARP 成为使用核心自带 MASQUE 客户端的 `masque-client` 端点，填写服务器时即为普通 MASQUE 客户端；仍在 v0.3 的面板在此版本中仍可发送旧的 `masque` 出站。节点在更新后保留自己的 WARP 设备。
 - 带混淆的 hysteria 和 hysteria2 入站（salamander、gecko、XPlus）在新的 QUIC 栈上保留混淆。
 - 从端点出去的半关闭连接仍会在静默 30 秒后关闭。
 - 提供 `ikev2-server`、`sstp-server` 和 `masque-server` 端点，其用户变化无需重启：其他人保持连接，被删除的用户立即断开。

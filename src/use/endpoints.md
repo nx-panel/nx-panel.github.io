@@ -39,7 +39,7 @@ An endpoint does one of two jobs, and the listen port decides which:
 | `ikev2-client` | | yes, to an IKEv2/IPsec server ([[protocols/ikev2-sstp#connecting-out]]) |
 | `sstp-client` | | yes, to an SSTP server |
 | `tailscale` | | joins a Tailscale network |
-| `warp` | | Cloudflare WARP ([WARP](#warp)) |
+| `masque-client` | | Cloudflare WARP with no server ([WARP](#warp)); with one, a MASQUE client to another node's `masque-server` or any MASQUE server |
 
 Where routing asks for a tag, a client endpoint is offered among the
 outbounds (the final, a rule's outbound, a detour) and a server endpoint among
@@ -163,11 +163,14 @@ destination sees a Cloudflare address instead of the node's. It is useful for
 sites that refuse your server's address. WARP was an outbound (type `masque`)
 before panel and node v0.4.0; updating the panel moves every WARP outbound
 here with its tag, its settings and its templates ([[reference/changelog]]).
+A WARP endpoint is of type `masque-client` and names no server; the same type
+with a **Server** filled in is a plain MASQUE client to that server.
 
 1. Open **Core configs → Endpoints** and click **From a preset**.
-2. Pick **Cloudflare WARP**. The ordinary form opens with the type `warp`
-   and the tag `warp` filled in. Leave the profile fields empty; a WARP+ key
-   is the one exception ([WARP+](#warp-plus)).
+2. Pick **Cloudflare WARP**. The ordinary form opens with the type
+   `masque-client` and the tag `warp` filled in. Leave **Server** and the
+   profile fields empty; a WARP+ key is the one exception
+   ([WARP+](#warp-plus)).
 3. Click **Save**, select it in a template's **Endpoints**, and write the
    routing rules that send traffic to `warp` yourself. The preset adds no
    rules.
@@ -204,10 +207,13 @@ WARP device it already has; no new device is registered.
 
 The **⋯** button (**Operations**) beside **Add** opens the import menu:
 
-- **From a configuration file**: a WireGuard `.conf` or an OpenVPN `.ovpn`
-  becomes an endpoint that connects out. Keys and certificates must be inside
-  the file. A profile that asks for a sign-in takes its username and password
-  in the dialog.
+- **From a configuration file**: a WireGuard `.conf`, an OpenVPN `.ovpn`, an
+  IKEv2 profile (strongSwan `.sswan` or Apple `.mobileconfig`) or a Windows
+  `.ps1` that adds an SSTP or IKEv2 connection becomes an endpoint that
+  connects out. Keys and certificates must be inside the file. A file without
+  the username and password (a profile that asks for a sign-in, a `.sswan`
+  without its password) takes them in the dialog. An IKEv2 profile that signs
+  in with a certificate is not taken.
 - **From NordVPN**: an access token from your Nord Account (NordVPN, then
   Manual setup), or the NordLynx private key itself. Pick a **Country**, then
   servers from NordVPN's live list, with their city and load; one conversion
@@ -270,6 +276,9 @@ Users find these files in two places:
 - You can give them out from the user's row: **QR / Links** opens
   **Client apps**, with **Save file** and a QR code for each. A file too large
   for a QR code is offered as text and download only.
+
+A MikroTik router takes its values from these files too
+([[protocols/mikrotik]]).
 
 A config file names one address, so there is one file for each of the node's
 link addresses ([[nodes#link-addresses]]). The file on the first address keeps
