@@ -20,6 +20,8 @@ tags: [reference]
 - **供用户连接的新服务器：** `ikev2-server` 用于 Windows、macOS、iOS 和 Android 内置的 VPN 客户端，每个用户有一个 Apple 描述文件、一个 strongSwan 配置和一个 Windows 脚本；`sstp-server` 用于无需应用的 Windows，附 Windows 脚本；`masque-server` 用于 sing-box 应用 1.15 及以上。它们的用户变化无需断开其他人即可到达节点（[[protocols/ikev2-sstp]]）。
 - **IKEv2 和 SSTP 对外连接：** `ikev2-client` 和 `sstp-client` 端点将节点连接到 IKEv2/IPsec 网关或 SSTP 服务器；v0.4.0 之前的节点会收到同标签的 block（[[protocols/ikev2-sstp#connecting-out]]）。
 - **按角色提供端点标签：** 路由只在出站中提供客户端端点，只在入站中提供服务器端点；WireGuard 和 Tailscale 两者都有（[[endpoints#serving-users-or-connecting-out]]）。
+- **端点覆盖节点的每个地址：** 端点的订阅条目和应用配置文件会像链接一样为节点的每个链接地址各生成一份；第一个地址上的副本保留原名（[[endpoints#app-config-files]]）。
+- **订阅页面按协议和系统组织：** 配置文件按协议分块，只有 WireGuard 附带二维码（其应用会扫描）；应用列表和 IKEv2 文件默认打开用户自己的系统。主题新增 `.AppGroups` 和 `.Platform`（[[addons/sub-themes]]）。
 - **HTTP 代理上的 HTTP/2 和 HTTP/3：** `http` 入站可以提供它们，`http` 出站可以使用它们，并带有微调字段（[[protocols/more#socks-http-and-mixed]]、[[outbounds]]）。
 - **按版本区分的 sing-box 应用：** 1.15 及以上的应用得到更新的形式和新服务器的条目；较旧的应用保留它们能读取的内容（[[use/subscriptions#app-versions]]）。
 - tun 入站不再有节点已不再读取的 **Stack** 字段。

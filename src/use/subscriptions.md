@@ -198,8 +198,11 @@ user opening anything:
 Opened in a browser, the subscription address shows a page with the user's
 usage, expiry, the history of their traffic, and each way to connect with a QR
 code, a copy button and buttons that import the subscription into common
-apps. WireGuard, OpenVPN and OpenConnect users also get their app config files
-there. The page follows the user's browser language.
+apps. WireGuard, OpenVPN, OpenConnect, IKEv2 and SSTP users also get their app
+config files there, one block per protocol
+([[use/endpoints#app-config-files]]). The list of apps, and the IKEv2 files,
+open on the system the user's browser runs on. The page follows the user's
+browser language.
 
 A link sent in a messenger (Telegram, WhatsApp, Signal, Viber, Discord and the
 like) is fetched by the messenger to draw its preview. That fetch gets the page

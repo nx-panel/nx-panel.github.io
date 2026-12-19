@@ -80,9 +80,10 @@ should reach the node at another address: a domain, a public IP when the
 panel uses a private one, or a second address that is filtered less.
 
 - Each entry has an optional **Label** and an **Address or domain**.
-- Every address adds a copy of each of the node's links to the subscription.
-- The first address is the primary: endpoints, app configs and tunnels use it.
-  Move entries with the arrows.
+- Every address adds a copy of each of the node's links, endpoints and app
+  config files to the subscription.
+- The first address is the primary: tunnels use it, and the copies on it keep
+  their names. Move entries with the arrows.
 - Nothing is sent to the node: a change shows up on the users' next
   subscription fetch, with no sync.
 

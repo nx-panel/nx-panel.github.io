@@ -42,6 +42,14 @@ release: the panel sends it the shape it reads.
 - **Endpoint tags by role:** routing offers a client endpoint only among the
   outbounds and a server endpoint only among the inbounds; WireGuard and
   Tailscale in both ([[endpoints#serving-users-or-connecting-out]]).
+- **Endpoints on every node address:** an endpoint's subscription entries and
+  app config files are made for each of the node's link addresses, as links
+  are; the copy on the first address keeps its name
+  ([[endpoints#app-config-files]]).
+- **Subscription page by protocol and system:** config files come one block
+  per protocol, with a QR code only for WireGuard, whose apps scan one; the
+  list of apps and the IKEv2 files open on the user's own system. Themes get
+  `.AppGroups` and `.Platform` ([[addons/sub-themes]]).
 - **HTTP/2 and HTTP/3 on HTTP proxies:** an `http` inbound can serve them and
   an `http` outbound can use them, with their tuning fields
   ([[protocols/more#socks-http-and-mixed]], [[outbounds]]).

@@ -250,7 +250,7 @@ tailnet addresses and how it reaches each peer.
 
 WireGuard, OpenVPN, OpenConnect, IKEv2 and SSTP users import a file rather
 than a link. The
-panel builds one per user, per endpoint and node:
+panel builds one per user, per endpoint, node and node address:
 
 | Endpoint | File | What it carries |
 | --- | --- | --- |
@@ -262,16 +262,20 @@ panel builds one per user, per endpoint and node:
 
 Users find these files in two places:
 
-- On their [[~subscription-page|subscription page]], each with a QR code, the
-  text, and a download button.
+- On their [[~subscription-page|subscription page]], grouped by protocol,
+  each with the text, a copy button and a download button. WireGuard files
+  also carry a QR code, which the WireGuard apps scan; the other protocols'
+  apps scan none, so their files are a table. The IKEv2 files sit behind a
+  choice of system, opened on the user's own.
 - You can give them out from the user's row: **QR / Links** opens
   **Client apps**, with **Save file** and a QR code for each. A file too large
   for a QR code is offered as text and download only.
 
-A config file names one address. It uses the node's first link address, the
-primary, so reordering a node's link addresses changes the files users
-download afterwards. Files users already saved keep the old address; send them
-a new one. See [[nodes]].
+A config file names one address, so there is one file for each of the node's
+link addresses ([[nodes#link-addresses]]). The file on the first address keeps
+its name; a file on another address has that address's label, or the address
+itself, after it. Files users already saved keep the address they name; when
+you change an address, send them a new one.
 
 ## An endpoint for one node only {#per-node-endpoints}
 
