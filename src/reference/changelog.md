@@ -64,6 +64,9 @@ release: the panel sends it the shape it reads.
   the apps then use the stack they pick.
 - Three more client-only rule items are refused on a template: DNS server
   address, DNS search domain and gateway MAC address.
+- A node names a naive inbound whose certificate lasts longer than naive
+  clients accept (200 days now, 100 from March 2027) among its warnings,
+  with what to serve instead ([[protocols/naive]]).
 
 ### v0.3.2 — 16 December 2026 {#panel-v0-3-2}
 
