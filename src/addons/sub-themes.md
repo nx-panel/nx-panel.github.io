@@ -154,7 +154,8 @@ server into `2001:db8::1:443`, which reads as neither.
 
 `.Links` is the same share links as a plain list.
 
-`.Apps` is the config files for WireGuard, OpenVPN and OpenConnect users:
+`.Apps` is the config files for WireGuard, OpenVPN, OpenConnect, IKEv2 and SSTP
+users, one per endpoint and node address:
 `.Name`, `.Type`, `.FileName` and `.Content`, the whole file. Offer a QR code,
 a download and a copy button:
 
@@ -168,6 +169,25 @@ a download and a copy button:
 ```
 
 Give the download `application/octet-stream`, not `text/plain`: Safari and Chrome on Android add `.txt` to a text file whose extension they do not know, and no app opens a `.conf.txt` or an `.ovpn.txt`.
+
+`.AppGroups` is `.Apps` again, one group per protocol the user has, in the
+order they first appear. Each group has `.Protocol` (`wireguard`, `openvpn`,
+`openconnect`, `ikev2`, `sstp`), `.Title` (`WireGuard`, `OpenVPN`, …),
+`.Apps`, and `.QR`, which is true where the protocol's apps import a file
+from a QR code: WireGuard alone. OpenVPN Connect scans only a link to an
+OpenVPN Access Server, and strongSwan, the AnyConnect and OpenConnect apps and
+the systems' own IKEv2 and SSTP clients scan none, so the built-in pages show
+those files as a table. IKEv2 gives each system a file of its own, so its
+group also has `.Platforms`, one per system with a file (iOS, Android,
+Windows, macOS; iOS and macOS take the same profile), each with `.ID`,
+`.Label`, `.Apps` and `.Default`, set on the viewer's system, else on the
+first.
+
+`.Platform` is the viewer's system, as the browser names it: `ios`,
+`android`, `windows`, `macos`, `linux`, or empty. The built-in pages open
+their list of apps on it. An iPad asking for the desktop site, as Safari does
+by default, says it is a Mac; the built-in pages check `navigator.maxTouchPoints`
+in the browser and switch to iOS.
 
 ### The subscription: `.Sub`
 

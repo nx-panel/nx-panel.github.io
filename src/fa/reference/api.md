@@ -156,37 +156,6 @@ curl -s https://panel.example.com:28431/api/v1/users?limit=5 \
   `issue_ca`، `host_key`، `host_key_path`، `host_key_algorithms` و
   `client_version`.
 
-### اوتباند MASQUE (`masque`) {#own-masque}
-
-| کلید | در فرم |
-|---|---|
-| `profile.id` | Profile ID |
-| `profile.auth_token` | Auth token |
-| `profile.license` | WARP+ licence key |
-| `profile.recreate` | Recreate profile |
-| `profile.detour` | Profile detour (outbound) |
-| `name` | Interface name |
-| `use_http2` | HTTP/2 mode |
-| `use_ipv6` | Use IPv6 |
-| `allowed_ips` | Allowed IPs |
-| `congestion_controller` | Congestion controller |
-| `cwnd` | CWND |
-| `tls.insecure` | Allow insecure TLS |
-| `system` | *فقط JSON* |
-| `udp_timeout` | *فقط JSON* |
-| `udp_keepalive_period` | *فقط JSON* |
-| `udp_initial_packet_size` | *فقط JSON* |
-| `reconnect_delay` | *فقط JSON* |
-| `tls.cipher_suites` | *فقط JSON* |
-| `tls.curve_preferences` | *فقط JSON* |
-| `tls.fragment` | *فقط JSON* |
-| `tls.fragment_fallback_delay` | *فقط JSON* |
-| `tls.record_fragment` | *فقط JSON* |
-| `tls.kernel_tx` | *فقط JSON* |
-| `tls.kernel_rx` | *فقط JSON* |
-
-- `profile.private_key` پذیرفته و نادیده گرفته می‌شود: اوتباند کلید خودش را ثبت می‌کند.
-
 ### اندپوینت سرور OpenConnect (`openconnect-server`) {#own-openconnect-server}
 
 | کلید | در فرم |
@@ -209,6 +178,45 @@ curl -s https://panel.example.com:28431/api/v1/users?limit=5 \
 | `name` | *فقط JSON* |
 
 - `tls` همان بلوک TLS است که هر اینباند TLS دارد؛ فرم کلیدهای بالا را ارائه می‌دهد.
+
+### اندپوینت WARP (`masque-client`) {#own-warp}
+
+یک `masque-client` که `server` را نام نمی‌برد Cloudflare WARP است و کلیدهای زیر
+را می‌گیرد. اگر سروری نام ببرد، کلاینت MASQUE هسته به آن سرور است و به‌جای آن
+کلیدهای خودش را می‌گیرد: `server`، `server_port`، `username`، `password`،
+`tls`، `path`، `version`، `headers`، `protocol`، `http2_connect_mode`،
+`capsule_include_context_id`، `address` و گزینه‌های dial.
+
+| کلید | در فرم |
+|---|---|
+| `profile.id` | Profile ID |
+| `profile.auth_token` | Auth token |
+| `profile.license` | WARP+ licence key |
+| `profile.recreate` | Recreate profile |
+| `profile.detour` | Profile detour (outbound) |
+| `name` | Interface name |
+| `use_http2` | HTTP/2 mode |
+| `use_ipv6` | Use IPv6 |
+| `tls.insecure` | Allow insecure TLS |
+| `system` | *JSON only* |
+| `udp_timeout` | *JSON only* |
+| `udp_keepalive_period` | *JSON only* |
+| `udp_initial_packet_size` | *JSON only* |
+| `tls.cipher_suites` | *JSON only* |
+| `tls.curve_preferences` | *JSON only* |
+| `tls.fragment` | *JSON only* |
+| `tls.fragment_fallback_delay` | *JSON only* |
+| `tls.kernel_tx` | *JSON only* |
+| `tls.kernel_rx` | *JSON only* |
+
+- `tls.fragment` یک روش است: `segment`، `disorder` یا `record`. شکل قدیمی
+  `fragment: true` و `record_fragment: true` پذیرفته و به‌صورت همان روش ذخیره
+  می‌شود.
+- `allowed_ips`، `congestion_controller`، `cwnd` و `reconnect_delay` که اوتباند
+  پیش از v0.4.0 می‌گرفت، پذیرفته می‌شوند و کاری نمی‌کنند.
+- تا v0.3، WARP اوتباند `masque` با همین کلیدها بود. پنل حالا نوع `masque` را
+  روی `/api/outbounds` رد می‌کند و ردیف‌های ذخیره‌شده را با نوع `masque-client` به
+  `/api/endpoints` برده است.
 
 ### کلیدهایی که NX به پروتکل‌های دیگر اضافه می‌کند {#own-keys-on-other-protocols}
 

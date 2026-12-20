@@ -14,6 +14,60 @@ and [the node](https://github.com/nx-panel/node/releases).
 
 ## Panel
 
+### v0.4.0 — not released yet {#panel-v0-4-0}
+
+Node v0.4.0 comes with it. Take a backup, update the panel first, then the
+nodes. A node still on v0.3 keeps working for this
+release: the panel sends it the shape it reads.
+
+- **Cloudflare WARP is an endpoint.** On its first start the panel moves
+  every WARP outbound (type `masque`) to the endpoint pool as type
+  `masque-client`,
+  with the same tag, settings and templates, so routing rules that name it
+  keep working and each node keeps its WARP device. The outbound API refuses
+  type `masque` from now on ([[endpoints#warp]], [[reference/api#own-warp]]).
+- **TLS fragment is one choice.** An outbound's **Fragment ClientHello** and
+  a routing rule's **TLS fragment** take `segment`, `disorder` (new) or
+  `record`. Stored switches are rewritten to that choice; a node before
+  v0.4.0 is sent the switches back, `disorder` as `segment`
+  ([[outbounds]]).
+- **New servers users connect to:** `ikev2-server` for the VPN client built
+  into Windows, macOS, iOS and Android, with an Apple profile, a strongSwan
+  profile and a Windows script per user; `sstp-server` for Windows with no
+  app, with a Windows script; `masque-server` for sing-box apps 1.15 and
+  later. A change to their users reaches the node without disconnecting
+  anyone else ([[protocols/ikev2-sstp]]).
+- **IKEv2 and SSTP out:** `ikev2-client` and `sstp-client` endpoints connect
+  a node to an IKEv2/IPsec gateway or an SSTP server, typed in or imported
+  from a `.sswan`, `.mobileconfig` or `.ps1`; a node before v0.4.0 is sent a
+  block of the same tag ([[protocols/ikev2-sstp#connecting-out]]).
+- **Endpoint tags by role:** routing offers a client endpoint only among the
+  outbounds and a server endpoint only among the inbounds; WireGuard and
+  Tailscale in both ([[endpoints#serving-users-or-connecting-out]]).
+- **Endpoints on every node address:** an endpoint's subscription entries and
+  app config files are made for each of the node's link addresses, as links
+  are; the copy on the first address keeps its name
+  ([[endpoints#app-config-files]]).
+- **Subscription page by protocol and system:** config files come one block
+  per protocol, with a QR code only for WireGuard, whose apps scan one; the
+  list of apps and the IKEv2 files open on the user's own system. Themes get
+  `.AppGroups` and `.Platform` ([[addons/sub-themes]]).
+- **HTTP/2 and HTTP/3 on HTTP proxies:** an `http` inbound can serve them and
+  an `http` outbound can use them, with their tuning fields
+  ([[protocols/more#socks-http-and-mixed]], [[outbounds]]).
+- **sing-box apps by version:** an app on 1.15 or later gets the newer shapes
+  and the new servers' entries; older apps keep what they read
+  ([[use/subscriptions#app-versions]]).
+- A tun inbound loses its **Stack** field, which the node no longer reads.
+  The base document for sing-box apps (**Subscription defaults**, [[use/subscriptions]]) drops a
+  tun inbound's `stack` too, in the shipped default and in one you saved;
+  the apps then use the stack they pick.
+- Three more client-only rule items are refused on a template: DNS server
+  address, DNS search domain and gateway MAC address.
+- A node names a naive inbound whose certificate lasts longer than naive
+  clients accept (200 days now, 100 from March 2027) among its warnings,
+  with what to serve instead ([[protocols/naive]]).
+
 ### v0.3.2 — 16 December 2026 {#panel-v0-3-2}
 
 Installs from the update button ([[use/panel-update]]). Nodes stay on v0.3.1.
@@ -192,7 +246,7 @@ update, because the login cookie changed ([[how/security#sessions]]).
 - **WARP:** a **WARP+ licence key** on a WARP outbound (needs node v0.1.2); a
   template whose WARP outbound names one profile on two or more nodes is
   warned of; no generate button on the WARP key fields
-  ([[use/outbounds#warp]]).
+  ([[use/endpoints#warp]]).
 - **OpenVPN:** sing-box subscriptions pin the server certificate's name, as
   the `.ovpn` does, and a certificate with no name is pinned by its
   fingerprint, so users download their file again after a renewal
@@ -406,6 +460,26 @@ its **Update** page ([[use/panel-update]]).
 
 ## Node
 
+### v0.4.0 — not released yet {#node-v0-4-0}
+
+A new core release. Update the panel to v0.4.0 first ([[start/update]]).
+
+- WireGuard, OpenVPN and OpenConnect run on a lighter network stack inside
+  the node.
+- WARP is a `masque-client` endpoint, on the core's own MASQUE client, which
+  with a server named is a plain MASQUE client; a panel
+  still on v0.3 can send the old `masque` outbound for this release. The node
+  keeps its WARP device across the update.
+- Obfuscated hysteria and hysteria2 inbounds (salamander, gecko, XPlus) keep
+  their obfuscation on the new QUIC stack.
+- Half-closed connections out of an endpoint are still closed after 30
+  seconds of silence.
+- Serves `ikev2-server`, `sstp-server` and `masque-server` endpoints, whose
+  users change without a restart: the others stay connected, and a removed
+  user is disconnected at once.
+- Connects out through `ikev2-client` and `sstp-client` endpoints.
+- HTTP/2 and HTTP/3 on `http` inbounds and outbounds.
+
 ### v0.3.1 — 15 December 2026 {#node-v0-3-1}
 
 **Update the panel to v0.3.1 first**, then every node straight after:
@@ -492,7 +566,7 @@ licence key.
 - **WARP+ licence key**, put on the node's own WARP device without
   registering a new one; a refused key is logged with Cloudflare's reason and
   the node stays on free WARP. A WARP outbound that names an existing profile
-  by id and token now enrols ([[use/outbounds#warp-plus]]).
+  by id and token now enrols ([[use/endpoints#warp-plus]]).
 - **Nothing in a config can start a program:** the node refuses a
   configuration with OpenConnect's wrapper paths, Tor's executable path, extra
   arguments and plugins, or Tailscale's SSH server, naming the option.
