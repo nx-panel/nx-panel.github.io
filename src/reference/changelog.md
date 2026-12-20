@@ -59,6 +59,9 @@ release: the panel sends it the shape it reads.
   and the new servers' entries; older apps keep what they read
   ([[use/subscriptions#app-versions]]).
 - A tun inbound loses its **Stack** field, which the node no longer reads.
+  The base document for sing-box apps (**Subscription defaults**, [[use/subscriptions]]) drops a
+  tun inbound's `stack` too, in the shipped default and in one you saved;
+  the apps then use the stack they pick.
 - Three more client-only rule items are refused on a template: DNS server
   address, DNS search domain and gateway MAC address.
 

@@ -25,6 +25,8 @@ tags: [reference]
 - **HTTP 代理上的 HTTP/2 和 HTTP/3：** `http` 入站可以提供它们，`http` 出站可以使用它们，并带有微调字段（[[protocols/more#socks-http-and-mixed]]、[[outbounds]]）。
 - **按版本区分的 sing-box 应用：** 1.15 及以上的应用得到更新的形式和新服务器的条目；较旧的应用保留它们能读取的内容（[[use/subscriptions#app-versions]]）。
 - tun 入站不再有节点已不再读取的 **Stack** 字段。
+  sing-box 应用的基础文档（**订阅默认配置**，[[use/subscriptions]]）中 tun 入站的 `stack` 也被去掉，
+  无论是面板自带的默认文档还是你保存的文档；应用会使用它们自己选择的栈。
 - 模板中另有三个仅客户端的条件会被拒绝：DNS 服务器地址、DNS 搜索域和网关 MAC 地址。
 
 ### v0.3.2 — 2026 年 12 月 16 日 {#panel-v0-3-2}
