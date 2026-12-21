@@ -305,20 +305,25 @@ them:
 Turn it on only when all your users run apps that send a device id. See
 [[users]].
 
-## Tell users to turn Mux off
+## Mux in Xray apps
 
-Xray-based apps (v2rayNG, v2rayN, Streisand) have a **Mux** switch. Your nodes
-do not speak the multiplexing protocol it turns on, so with Mux on the
-connection simply fails, with no message the user can act on. The panel cannot
-switch it off from its side.
+Xray-based apps (v2rayNG, v2rayN, Streisand) have a **Mux** switch, which
+sends the app's connections inside one. Users can leave it as they like: from
+node v0.4.0 it works over every proxy protocol these apps reach, TCP and UDP.
+Each connection inside is routed, counted and limited like any other of the
+user's. WireGuard is the exception, in the app itself and whatever the server:
+the Xray app looks up the Mux connection's internal name inside the tunnel,
+finds none, and the connection fails.
+A node still on v0.3 takes it over VLESS and VMess only, and over Trojan,
+Shadowsocks, SOCKS or HTTP the connection fails: update the node. The
+multiplexing settings in sing-box and Clash apps are a different feature, set
+on the inbound's **Multiplex** tab.
 
-The subscription page warns users about it in their language, under
-**Advanced**. Repeat it in your own setup instructions. The multiplexing
-settings in sing-box and Clash apps are a different feature and are fine.
+## v2rayNG updates the group on screen
 
-One more for v2rayNG: **Update subscription** refreshes only the group shown on
-screen. A user who imports your link and updates while another group is open
-sees an empty list and no error. Tell them to open the new group's tab first.
+**Update subscription** in v2rayNG refreshes only the group shown on screen. A
+user who imports your link and updates while another group is open sees an
+empty list and no error. Tell them to open the new group's tab first.
 
 ## Related
 

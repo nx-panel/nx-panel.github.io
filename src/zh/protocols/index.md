@@ -92,10 +92,6 @@ WireGuard、OpenVPN、OpenConnect、IKEv2、SSTP 和 MASQUE 是[[~endpoint|端�
 
 分享链接可以携带所有传输；某个应用能否拨通，取决于应用本身。
 
-::: tip 告诉用户关闭 Mux
-Xray 客户端有一个 **Mux** 开关。打开后连接会失败，而应用里没有任何提示说明原因。[[~subscription-page|订阅页面]]会提醒这一点；请在你自己的设置说明中再强调一次。参见 [[use/subscriptions]]。
-:::
-
 ## 如何选择 {#how-to-choose}
 
 - **从 [[protocols/vless-reality|VLESS + REALITY]] 开始。** 它不需要域名和证书，几乎所有应用都支持，并且是 **入站 → 从预设添加** 中的第一个预设。

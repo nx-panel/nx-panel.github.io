@@ -67,6 +67,11 @@ release: the panel sends it the shape it reads.
 - A node names a naive inbound whose certificate lasts longer than naive
   clients accept (200 days now, 100 from March 2027) among its warnings,
   with what to serve instead ([[protocols/naive]]).
+- **Mux in Xray apps works.** The subscription page no longer tells users to
+  turn **Mux** off: from node v0.4.0 it works over every proxy protocol an
+  Xray app reaches; WireGuard entries fail with it in the app itself. A node
+  still on v0.3 takes it over VLESS and VMess only
+  ([[use/subscriptions#mux-in-xray-apps]]).
 
 ### v0.3.2 — 16 December 2026 {#panel-v0-3-2}
 
@@ -479,6 +484,10 @@ A new core release. Update the panel to v0.4.0 first ([[start/update]]).
   user is disconnected at once.
 - Connects out through `ikev2-client` and `sstp-client` endpoints.
 - HTTP/2 and HTTP/3 on `http` inbounds and outbounds.
+- Xray apps with **Mux** on connect over Trojan, Shadowsocks, SOCKS and HTTP
+  too, TCP and UDP, not only over VLESS and VMess. Each connection inside is
+  routed, counted and limited as the user's own, and a user removed from the
+  inbound opens nothing more over a Mux connection that is still up.
 
 ### v0.3.1 — 15 December 2026 {#node-v0-3-1}
 

@@ -29,6 +29,7 @@ tags: [reference]
   无论是面板自带的默认文档还是你保存的文档；应用会使用它们自己选择的栈。
 - 模板中另有三个仅客户端的条件会被拒绝：DNS 服务器地址、DNS 搜索域和网关 MAC 地址。
 - 如果 naive 入站的证书有效期超过 naive 客户端接受的上限（目前 200 天，2027 年 3 月起为 100 天），节点会在警告中列出该入站，并说明应改用什么证书（[[protocols/naive]]）。
+- **Xray 应用中的 Mux 可以使用了。** 订阅页面不再提醒用户关闭 **Mux**：从节点 v0.4.0 起，它在 Xray 应用能连接的所有代理协议上都可用；WireGuard 条目开启它会在应用内失败。仍在 v0.3 的节点只在 VLESS 和 VMess 上接受它（[[use/subscriptions#mux-in-xray-apps]]）。
 
 ### v0.3.2 — 2026 年 12 月 16 日 {#panel-v0-3-2}
 
@@ -237,6 +238,7 @@ v0.1.2 节点配合使用，它们只是缺少下面的路径计数；v0.2.0 节
 - 提供 `ikev2-server`、`sstp-server` 和 `masque-server` 端点，其用户变化无需重启：其他人保持连接，被删除的用户立即断开。
 - 通过 `ikev2-client` 和 `sstp-client` 端点对外连接。
 - `http` 入站和出站支持 HTTP/2 和 HTTP/3。
+- 开启 **Mux** 的 Xray 应用在 Trojan、Shadowsocks、SOCKS 和 HTTP 上也能连接，TCP 和 UDP 都可以，而不只是 VLESS 和 VMess。其中的每条连接都作为该用户自己的连接被路由、计量和限制；被移出入站的用户无法再通过仍在线的 Mux 连接打开任何新连接。
 
 ### v0.3.1 — 2026 年 12 月 15 日 {#node-v0-3-1}
 

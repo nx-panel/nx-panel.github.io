@@ -45,9 +45,9 @@ TLS (never REALITY), a [[~front|domain front]] can carry it. See
 ## Multiplex
 
 The **Multiplex** tab lets apps that open several connections over one carry
-it to this inbound. sing-box apps and Clash apps have such a setting. It is
-unrelated to the **Mux** switch in Xray-based apps, which must stay off: with
-it on, the connection fails with nothing in the app to explain it.
+it to this inbound. sing-box apps and Clash apps have such a setting. The
+**Mux** switch in Xray-based apps is a different protocol and needs nothing
+here: the node takes it on every inbound ([[use/subscriptions#mux-in-xray-apps]]).
 
 ## Client apps
 

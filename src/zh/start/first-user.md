@@ -71,9 +71,8 @@ tags: [users, subscriptions, protocols]
 
 在浏览器中打开订阅地址，会显示用户的[[~subscription-page|订阅页面]]，包含用量和导入按钮。详情见 [[use/subscriptions]]。
 
-::: warning 两种看起来像链接坏了的情况
-- 在 v2rayNG 和其他基于 Xray 的应用中，**Mux** 必须保持关闭。开启后连接会无声地失败。
-- v2rayNG 只更新屏幕上当前显示的订阅分组。请先选中新分组的选项卡，再更新。
+::: warning 看起来像链接坏了的情况
+v2rayNG 只更新屏幕上当前显示的订阅分组。请先选中新分组的选项卡，再更新。
 :::
 
 ## 6. 检查能否连接 {#6-check-it-connects}

@@ -108,13 +108,6 @@ For VLESS, VMess and Trojan the transport decides as well:
 Share links carry every transport; whether a given app can dial it is the
 app's business.
 
-::: tip Tell users to turn Mux off
-Xray-based apps have a **Mux** switch. Turned on, the connection fails with
-nothing in the app to explain it. The [[~subscription-page|subscription page]]
-warns about it; repeat it in your own setup instructions. See
-[[use/subscriptions]].
-:::
-
 ## How to choose
 
 - **Start with [[protocols/vless-reality|VLESS + REALITY]].** It needs no

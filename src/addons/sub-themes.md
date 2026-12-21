@@ -234,7 +234,7 @@ ranges with radio buttons and no script.
 | --- | --- |
 | `.Panel.Title`, `.Panel.SupportURL`, `.Panel.Announce` | **Profile title**, **Support link** and **Announcement** |
 | `.Panel.Version` | The panel's version |
-| `.Notices` | Short warnings for users, already translated, each with a stable `.Key` and its `.Text`. Range over them, so a notice added later shows with no change to your theme |
+| `.Notices` | Short warnings for users, already translated, each with a stable `.Key` and its `.Text`. None is sent today (the `mux` one went with panel v0.4.0); range over them anyway, so a notice added later shows with no change to your theme |
 | `.Lang`, `.Dir` | The page's language (`en`, `fa`, `ru`, `zh`) and direction (`ltr`, `rtl`) |
 | `.T` | The built-in page's phrases in that language: `{{ index .T "copy" }}` |
 | `.AssetBase` | Where the theme's own files are served |
