@@ -13,7 +13,7 @@ tags: [protocols, certificates]
 | --- | --- | --- | --- |
 | `ikev2-server` | Windows、macOS 和 iOS 内置的 VPN 客户端；Android 上的 strongSwan；sing-box 应用 1.15 及以上 | UDP 500 和 4500，可选 TCP | `.mobileconfig`、`.sswan`、`.ps1` |
 | `sstp-server` | 无需应用的 Windows；sing-box 应用 1.15 及以上 | TCP，443 上的 TLS | `.ps1` |
-| `masque-server` | sing-box 应用 1.15 及以上 | UDP（HTTP/3）或 TCP（HTTP/2），带 TLS | 无：订阅条目 |
+| `masque-server` | sing-box 应用 1.15 及以上 | UDP（HTTP/3）或 TCP（HTTP/1.1），带 TLS | 无：订阅条目 |
 
 ::: warning 容易被识别
 IKEv2 就是 IPsec，过滤器一眼就能认出，许多网络会封锁它。SSTP 藏在 443 端口的 TLS 里，但它的握手广为人知。请把它们用于只允许办公 VPN 的网络和无法安装应用的设备，并与 [[protocols]] 中的协议一起提供，而不是替代它们。
@@ -25,9 +25,9 @@ IKEv2 就是 IPsec，过滤器一眼就能认出，许多网络会封锁它。SS
 
 ## 证书 {#certificate}
 
-三者都提供证书，选择方式与 OpenVPN 服务器相同：在 **Certificate source** 中选择节点证书、[[use/certificates]] 中已存储的证书，或端点自带的证书。都不选时使用节点的默认证书。
+三者都提供证书，选择方式与 OpenVPN 服务器相同：在 **TLS 证书** 中选择节点证书、[[use/certificates]] 中已存储的证书，或端点自带的证书。都不选时使用节点的默认证书。
 
-系统内置的客户端会检查证书是否包含它们所连接的地址，即节点的第一个链接地址（[[nodes]]）。最简单的是来自 ACME 的域名证书，设备上无需任何操作。使用自签名证书时，面板生成的文件会把它作为受信任证书安装到设备上：
+系统内置的客户端会检查证书是否包含它们所连接的地址。面板会为节点的每个链接地址生成文件（[[nodes#link-addresses]]），因此证书必须包含每一个地址。最简单的是来自 ACME 的域名证书，设备上无需任何操作。使用自签名证书时，面板生成的文件会把它作为受信任证书安装到设备上：
 
 - 在 iOS 上，安装描述文件后，用户需要在 Settings → General → About → Certificate Trust Settings 中为它开启完全信任。
 - 在 Windows 上，脚本会把它加入计算机的受信任根证书，所以要以管理员身份运行。
@@ -47,17 +47,17 @@ IKEv2 就是 IPsec，过滤器一眼就能认出，许多网络会封锁它。SS
 
 用户通过 EAP-MSCHAPv2 登录。端口不是 500 和 4500 时，面板不生成文件，只有 sing-box 应用能连接该服务器。
 
-面板为每个用户按端点和节点生成三个文件（[[use/endpoints#app-config-files]]）：
+面板为每个用户按端点和节点的每个链接地址生成三个文件（[[use/endpoints#app-config-files]]）：
 
 - **Apple**（`.mobileconfig`）：在 iPhone、iPad 或 Mac 上打开并安装：iOS 在 Settings → General → VPN & Device Management，macOS 在 System Settings → Privacy & Security → Profiles。文件包含登录信息，连接可直接使用。
 - **Android**（`.sswan`）：在 Google Play 的 strongSwan VPN Client 中导入。strongSwan 2.5.3 及以上从文件中读取密码；更旧的版本会询问一次。
-- **Windows**（`.ps1`）：在 PowerShell 中以管理员身份运行：`powershell -ExecutionPolicy Bypass -File .\name.ps1`。它会添加连接，设置服务器接受的加密算法（Windows 默认提议的已过时），并连接一次；Windows 会保存登录信息。
+- **Windows**（`.ps1`）：在 PowerShell 中以管理员身份运行：`powershell -ExecutionPolicy Bypass -File '.\name.ps1'`。它会添加连接，设置服务器接受的加密算法（Windows 默认提议的已过时），并连接一次；Windows 会保存登录信息。
 
 ## SSTP {#sstp}
 
 **端点 → 添加**，类型 `sstp-server`。字段有 **Listen port**（443）、**Client IP pool (CIDR)** 和 **Pushed DNS servers**，高级字段有 **Sign-in methods**、**MPPE encryption inside TLS**、**Search domains**、**Advertised routes** 和 **MTU**。
 
-Windows 自带 SSTP 客户端。面板为每个用户按端点和节点生成一个 `.ps1`；与 IKEv2 一样在 PowerShell 中以管理员身份运行。它使用 MS-CHAPv2 添加连接并连接一次。若要手动设置：
+Windows 自带 SSTP 客户端。面板为每个用户按端点和节点的每个链接地址生成一个 `.ps1`；与 IKEv2 一样在 PowerShell 中以管理员身份运行。它使用 MS-CHAPv2 添加连接并连接一次。若要手动设置：
 
 1. Settings → Network & internet → VPN → **Add VPN**。
 2. VPN provider 选 **Windows (built-in)**；Server name or address 填节点地址，端口不是 443 时加上 `:port`。
@@ -76,7 +76,7 @@ macOS、iOS 和 Android 没有自带的 SSTP 客户端。sing-box 应用 1.15 �
 
 ## MASQUE {#masque}
 
-`masque-server` 把隧道放在 HTTP/3 或基于 TCP 的 HTTP/2 中传输，因此在网络上看起来像通过 TLS 访问网站。字段有 **Listen port** 和 **Client IP pool (CIDR)**，高级字段有 **HTTP versions**（2 基于 TCP，3 基于 QUIC；留空为三者全部）、**URI template path**、**Advertised routes**、**MTU** 和 **UDP timeout**。只有 sing-box 应用 1.15 及以上能读取它；既没有 HTTP/2 也没有 HTTP/3 的服务器不会得到条目。
+`masque-server` 把隧道放在 HTTP/3 或基于 TCP 的 HTTP/1.1 中传输，因此在网络上看起来像通过 TLS 访问网站。字段有 **Listen port** 和 **Client IP pool (CIDR)**，高级字段有 **HTTP versions**（1 和 2 基于 TCP，3 基于 QUIC；留空为三者全部）、**URI template path**、**Advertised routes**、**MTU** 和 **UDP timeout**。没有客户端能通过 HTTP/2 连接，因此面板会拒绝仅含版本 2 的服务器：请加上 1 或 3。只有 sing-box 应用 1.15 及以上能读取它。
 
 ## 应用 {#apps}
 

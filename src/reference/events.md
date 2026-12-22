@@ -175,7 +175,7 @@ The host fields are `nodeId`, `name`, `resource` (`disk` or `memory`),
 `usedPercent`, `threshold`, `used` and `total` (bytes). Disk and memory are
 read every five minutes. The CPU fields are `nodeId`, `name`, `resource`
 (`cpu`), `usedPercent`, `threshold` and, on `node.cpu_high`, `minutes`. A
-node release from before CPU reporting raises no CPU alert.
+node before v0.4.0 does not report its CPU and raises no CPU alert.
 
 ## admin.*
 

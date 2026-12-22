@@ -176,8 +176,8 @@ def verify(secret: bytes, header: str, body: bytes, max_skew: int = 300) -> bool
 فیلدهای میزبان این‌هاست: `nodeId`، `name`، `resource` (`disk` یا `memory`)،
 `usedPercent`، `threshold`، `used` و `total` (بایت). دیسک و حافظه هر پنج دقیقه
 خوانده می‌شوند. فیلدهای پردازنده `nodeId`، `name`، `resource` (`cpu`)،
-`usedPercent`، `threshold` و در `node.cpu_high`، `minutes` است. نسخه‌ای از نود که
-هنوز پردازنده را گزارش نمی‌کند هشدار پردازنده نمی‌دهد.
+`usedPercent`، `threshold` و در `node.cpu_high`، `minutes` است. نود پیش از v0.4.0
+پردازنده را گزارش نمی‌کند و هشدار پردازنده نمی‌دهد.
 
 ## admin.* {#admin}
 

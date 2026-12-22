@@ -147,7 +147,8 @@ The **Host alerts** card sets when the panel raises its alerts about the nodes a
 Disk, memory and CPU are read from each connected node, and from the
 panel's own server, every five minutes. The CPU figure is the average of the
 five minutes since the previous reading, so a short spike never raises an
-alert; a node release from before CPU reporting is not judged on it. The panel's own
+alert; a node before v0.4.0 does not report its
+CPU and is not judged on it. The panel's own
 server raises `panel.disk_high`, `panel.memory_high` and `panel.cpu_high`
 (each with its `*_recovered`) against the same thresholds. The
 rejection count comes from the node itself on every heartbeat: it counts

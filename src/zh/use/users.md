@@ -162,7 +162,7 @@ Telegram、Bale 或 Soroush 的 id 是数字聊天 id 或 `@username`。客户�
 
 - **订阅**：各种格式的链接（自动、Clash、sing-box 配置、Xray JSON 配置、纯文本），每个都附有可扫描的二维码。
 - **链接**：每一条配置单独的分享链接和二维码。
-- **客户端应用**：供专用应用使用的文件，例如 WireGuard 的 `.conf` 或 OpenVPN 的 `.ovpn`。文件太大无法生成二维码时，可以复制或保存。
+- **客户端应用**：供专用应用使用的文件，例如 WireGuard 的 `.conf` 或 OpenVPN 的 `.ovpn`。每个文件都可以复制或保存；WireGuard 文件还有二维码。
 
 [[use/subscriptions]] 介绍订阅页面的外观和订阅域名，[[how/subscriptions]] 说明链接是如何生成的。
 

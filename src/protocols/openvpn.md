@@ -120,9 +120,9 @@ dialog under **Client apps** (**Save file**) and on their
 - the user's name and password are inside it too, so OpenVPN Connect 3 and
   OpenVPN 2.6 or later connect without asking.
 
-An `.ovpn` with a certificate inside is usually too large for a QR code; the
-dialog then offers copy and save only. The file names the node's first
-[[~link-address|link address]], since a saved file cannot list alternatives.
+An `.ovpn` has no QR code, since the OpenVPN apps scan none; the dialog
+offers copy and save. A file names one address, so a node with several [[~link-address|link addresses]] gives a file
+for each.
 
 Sing-box apps also get the endpoint as an entry in their subscription, with
 the same check: the certificate's domain, or its fingerprint when it has no

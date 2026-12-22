@@ -232,13 +232,25 @@ At the expiry, Classic and Add renew on the account's last day, so the
 service never stops. Fresh renews at the expiry itself, so no day is
 dropped: the account may be off for a few minutes, and for at most an hour
 if the panel's notice of the expiry is lost. A customer whose Fresh renewal
-is coming is not reminded to renew on the last day.
+is coming is not reminded to renew on the last day; one whose wallet is short
+of it is told so that day, while the service still runs.
 
 A customer's page under **Customers** shows each service's automatic
 renewal, off or with its product, and **Turn auto-renew off** stops it (a
 seller: for its own customers); the customer is told by the bot. Only the
-customer turns it on, since it spends their wallet. The wallet's lines on
-the same page show the note given with each credit or payout.
+customer turns it on, since it spends their wallet. For the operator, the
+wallet's lines on the same page show the note given with each credit or
+payout.
+
+A renewal the panel refused, or never answered until Shop stopped trying, is
+not paid a second time while its money is still with its order: the customer is
+told the service expired. Refund the order, or use **Send again** on one the
+panel never answered. A renewal bought by hand more than seven days before the
+expiry does not count: the automatic renewal is made and charged at its time.
+After a refund, a renewal the customer had bought by hand
+is made by the automatic renewal within the hour, if the service expired less
+than a day ago. An automatic renewal that failed at its date is not tried again
+for that date: renew the service by hand.
 
 ## Account names {#account-names}
 

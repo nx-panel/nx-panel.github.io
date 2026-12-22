@@ -202,10 +202,11 @@ cut-off the order for that network is left as it was.
 Under **Settings → Ordering**, **Order subscriptions by what works** turns
 this off: subscriptions keep the panel's own order (each inbound's order in
 subscriptions) at once, and the reports, the alerts and the NX network go
-on. Nodes and inbounds you leave out of the ordering on the same tab are not
-ranked: the panel puts them after the links Insight ranks, in its own order.
-Use it for a node about to move, or an inbound you keep where it is on
-purpose.
+on. A node you leave out of the ordering on the same tab is not ranked: the
+panel puts its links after the ones Insight ranks, in its own order. An
+inbound you leave out comes after its node's ranked inbounds and still moves
+with that node. Use it for a node about to move, or an inbound that should
+not lead its node.
 
 ## AI analysis
 

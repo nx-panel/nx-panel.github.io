@@ -47,7 +47,7 @@ none. **Behind a CDN** says whether a [[~front|domain front]] can carry it.
 | OpenConnect (endpoint) | TCP and UDP | TLS (certificate) | no | [[protocols/openvpn]] |
 | IKEv2 (endpoint) | UDP 500 and 4500 | IPsec, with a certificate | no | [[protocols/ikev2-sstp]] |
 | SSTP (endpoint) | TCP | TLS (certificate) | no | [[protocols/ikev2-sstp]] |
-| MASQUE (endpoint) | UDP (HTTP/3) or TCP (HTTP/2) | TLS (certificate) | no | [[protocols/ikev2-sstp]] |
+| MASQUE (endpoint) | UDP (HTTP/3) or TCP (HTTP/1.1) | TLS (certificate) | no | [[protocols/ikev2-sstp]] |
 
 VLESS, VMess and Trojan take a transport: `tcp (none)`, `ws`, `grpc`, `http`
 (HTTP/2), `httpupgrade`, `quic`, `xhttp` or `mkcp`. No other protocol has a

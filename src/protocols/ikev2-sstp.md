@@ -15,7 +15,7 @@ v0.4.0; a node on an older version is not sent them.
 | --- | --- | --- | --- |
 | `ikev2-server` | The VPN client built into Windows, macOS and iOS; strongSwan on Android; sing-box apps 1.15 and later | UDP 500 and 4500, optionally TCP | `.mobileconfig`, `.sswan`, `.ps1` |
 | `sstp-server` | Windows with no app; sing-box apps 1.15 and later | TCP, TLS on 443 | `.ps1` |
-| `masque-server` | sing-box apps 1.15 and later | UDP (HTTP/3) or TCP (HTTP/2), with TLS | none: the subscription entry |
+| `masque-server` | sing-box apps 1.15 and later | UDP (HTTP/3) or TCP (HTTP/1.1), with TLS | none: the subscription entry |
 
 ::: warning Easy to recognise
 IKEv2 is IPsec, which a filter recognises at once and many networks block.
@@ -35,12 +35,13 @@ An endpoint with nobody on it is not started.
 ## Certificate {#certificate}
 
 All three serve a certificate, chosen as on an OpenVPN server: under
-**Certificate source**, the node's certificate, a stored one from
+**TLS certificate**, the node's certificate, a stored one from
 [[use/certificates]], or the endpoint's own. With none, the node's default
 certificate is used.
 
 The clients built into the systems check that the certificate names the
-address they dial, which is the node's first link address ([[nodes]]). A
+address they dial. The panel makes files for every link address of the node
+([[nodes#link-addresses]]), so the certificate must name each of them. A
 domain certificate from ACME is the simplest choice and needs nothing on the
 device. With a self-signed certificate, the files the panel makes install it
 on the device as a trusted certificate:
@@ -66,7 +67,7 @@ on the device as a trusted certificate:
 Users sign in with EAP-MSCHAPv2. With ports other than 500 and 4500 the
 panel makes no files, and only sing-box apps reach the server.
 
-For every user the panel makes three files per endpoint and node
+For every user the panel makes three files per endpoint and node link address
 ([[use/endpoints#app-config-files]]):
 
 - **Apple** (`.mobileconfig`): open it on the iPhone, iPad or Mac and install
@@ -77,7 +78,7 @@ For every user the panel makes three files per endpoint and node
   Play. strongSwan 2.5.3 and later read the password from the file; an older
   version asks for it once.
 - **Windows** (`.ps1`): run it in PowerShell as administrator:
-  `powershell -ExecutionPolicy Bypass -File .\name.ps1`. It adds the
+  `powershell -ExecutionPolicy Bypass -File '.\name.ps1'`. It adds the
   connection, sets ciphers the server accepts (Windows offers outdated ones
   by default) and connects once; Windows keeps the sign-in.
 
@@ -89,7 +90,7 @@ For every user the panel makes three files per endpoint and node
 **Advertised routes** and **MTU** under the advanced ones.
 
 Windows has an SSTP client of its own. The panel makes a `.ps1` for every
-user per endpoint and node; run it in PowerShell as administrator, as for
+user per endpoint and node link address; run it in PowerShell as administrator, as for
 IKEv2. It adds the connection with MS-CHAPv2 and connects once. To set it up
 by hand instead:
 
@@ -124,13 +125,14 @@ so rules that name the tag stay valid and nothing leaves another way.
 
 ## MASQUE {#masque}
 
-A `masque-server` carries the tunnel inside HTTP/3, or HTTP/2 over TCP, so on
+A `masque-server` carries the tunnel inside HTTP/3, or HTTP/1.1 over TCP, so on
 the network it looks like a visit to a website over TLS. The fields are
-**Listen port** and **Client IP pool (CIDR)**, with **HTTP versions** (2 runs
-over TCP, 3 over QUIC; empty is all three), **URI template path**,
+**Listen port** and **Client IP pool (CIDR)**, with **HTTP versions** (1 and 2
+run over TCP, 3 over QUIC; empty is all three), **URI template path**,
 **Advertised routes**, **MTU** and **UDP timeout** under the advanced ones.
-Only sing-box apps 1.15 and later read it; a server with neither HTTP/2 nor
-HTTP/3 gets no entry.
+No client connects over HTTP/2, so the panel refuses a server with version 2
+alone: add 1 or 3.
+Only sing-box apps 1.15 and later read it.
 
 ## Apps {#apps}
 

@@ -56,9 +56,10 @@ one machine, so it repeats per node. A front is the CDN's name for the
 inbound, and the CDN chooses which origin server to forward to, so one front
 covers every node that serves the inbound.
 
-- **The first link address is the primary.** WireGuard, OpenVPN and
-  OpenConnect entries, and downloadable `.conf` and `.ovpn` files, use it
-  alone, since a saved file cannot carry alternatives.
+- **The first link address is the primary.** It leads an
+  inbound's links. Endpoint entries and downloadable files, which name one
+  address each, are made once per link address, the first one's keeping the
+  plain name ([[use/endpoints#app-config-files]]).
 - **The address the panel dials a node at is separate** from its link
   addresses. The panel can reach a node on a private address while users reach
   it on a public one.

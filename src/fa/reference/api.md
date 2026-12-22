@@ -198,16 +198,16 @@ curl -s https://panel.example.com:28431/api/v1/users?limit=5 \
 | `use_http2` | HTTP/2 mode |
 | `use_ipv6` | Use IPv6 |
 | `tls.insecure` | Allow insecure TLS |
-| `system` | *JSON only* |
-| `udp_timeout` | *JSON only* |
-| `udp_keepalive_period` | *JSON only* |
-| `udp_initial_packet_size` | *JSON only* |
-| `tls.cipher_suites` | *JSON only* |
-| `tls.curve_preferences` | *JSON only* |
-| `tls.fragment` | *JSON only* |
-| `tls.fragment_fallback_delay` | *JSON only* |
-| `tls.kernel_tx` | *JSON only* |
-| `tls.kernel_rx` | *JSON only* |
+| `system` | *فقط JSON* |
+| `udp_timeout` | *فقط JSON* |
+| `udp_keepalive_period` | *فقط JSON* |
+| `udp_initial_packet_size` | *فقط JSON* |
+| `tls.cipher_suites` | *فقط JSON* |
+| `tls.curve_preferences` | *فقط JSON* |
+| `tls.fragment` | *فقط JSON* |
+| `tls.fragment_fallback_delay` | *فقط JSON* |
+| `tls.kernel_tx` | *فقط JSON* |
+| `tls.kernel_rx` | *فقط JSON* |
 
 - `tls.fragment` یک روش است: `segment`، `disorder` یا `record`. شکل قدیمی
   `fragment: true` و `record_fragment: true` پذیرفته و به‌صورت همان روش ذخیره

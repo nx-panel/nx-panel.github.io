@@ -65,7 +65,7 @@ one or the other, once in that time.
 
 ## The customer buttons {#customer-buttons}
 
-**➕ Extra traffic** shows on a service only when the customer has a traffic
+**➕ More traffic** shows on a service only when the customer has a traffic
 product to buy, so a shop that sells none never shows it.
 
 Under **Settings**, **Customer buttons** decides the rest, for the bot and

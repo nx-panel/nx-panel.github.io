@@ -77,6 +77,16 @@ release: the panel sends it the shape it reads.
   usage starts over, and `user.renewed` is sent once with the final date and
   traffic. Shop v0.4.1 uses it for its Fresh renewals
   ([[addons/shop#renewal-behaviour]]).
+- **CPU alerts, and alerts for the panel's own server.** `node.cpu_high`
+  when a node's CPU stays over the line for the minutes you set, and
+  `panel.disk_high`, `panel.memory_high` and `panel.cpu_high` for the server
+  the panel runs on, each with its `*_recovered`; the CPU figures of a node
+  need node v0.4.0 ([[use/webhooks#host-alerts]]).
+- **No control characters in a user's name or credentials.** The API answers a
+  create or an edit that sets a user's name, or a text value of `config`, with
+  a line break or another control character in it with a 400: both are written
+  into the files VPN apps import. A user stored with one stays, and its other
+  fields can still be edited.
 
 ### v0.3.2 — 16 December 2026 {#panel-v0-3-2}
 
@@ -493,6 +503,29 @@ A new core release. Update the panel to v0.4.0 first ([[start/update]]).
   too, TCP and UDP, not only over VLESS and VMess. Each connection inside is
   routed, counted and limited as the user's own, and a user removed from the
   inbound opens nothing more over a Mux connection that is still up.
+- **Routing rules on a sniffed domain or protocol now hold for Trojan and VMess
+  over WebSocket and gRPC.** Until now a `sniff` rule read nothing on these
+  connections, so a rule that blocks or reroutes a domain or a protocol passed
+  over any connection that arrived with an address alone. Look through your
+  rules before you update: users on these transports may find a site blocked,
+  or going out another way, for the first time ([[use/routing]]).
+- With a `sniff` rule, services whose server speaks first, such as SSH and
+  SMTP, are reachable over TrustTunnel, multiplexed Sudoku, and Trojan and
+  VMess over XHTTP.
+- **The end of a download reaches the app at once.** When a website or server
+  closed the connection first, an app on Shadowsocks, on VMess, on Trojan over
+  WebSocket or XHTTP, or on any protocol over gRPC waited 30 seconds or longer
+  before it saw the end. The same held for Sudoku in `stream` and `poll` mode,
+  whose client also went on asking the node without a pause.
+- **A user cut off on gRPC is disconnected.** An account that was removed,
+  switched off or out of traffic kept a connection it already had over gRPC,
+  and went on using it.
+- A speed limit no longer cuts an upload when the other side has finished
+  sending, and a SOCKS app with one is told when its destination cannot be
+  reached.
+- UDP works over a Sudoku outbound with multiplex on.
+- Reports the server's CPU use to the panel, for its CPU alert
+  ([[use/webhooks#host-alerts]]).
 
 ### v0.3.1 — 15 December 2026 {#node-v0-3-1}
 
@@ -697,7 +730,7 @@ updated from the panel ([[start/add-node]]).
 | NX Insight v0.0.2 | 25 November 2026 | Needs panel v0.2.1. **Mode B**, off until turned on: hourly batches to NX and NX's report back ([[addons/insight]]); a **Settings** page for alerts, the AI model, the metrics token and the account |
 | NX Insight v0.0.1 | 23 November 2026 | First release; needs panel and nodes v0.2.0 ([[addons/insight]]) |
 | NX Shop v0.4.1 | not released yet | The automatic renewal on a customer's page, turned off by an admin, the customer told; under Fresh it runs at the expiry itself, no day dropped ([[addons/shop#auto-renew-timing]]); the renewed notice no longer counts the days a Fresh renewal drops, and with panel v0.4.0 the panel's own message to the admin names the right date and traffic too; the wallet's notes in the statement; a service named as the customer sees it, and imported customers named after their panel accounts ([[addons/shop#account-names]], [[addons/shop-import#from-this-panel]]); card groups: which cards a customer is offered ([[addons/shop-payments#card-groups]]); card receipts in three states, as the rule says, trusted always or always ask, with the counts on the customer's page, and a receipt turned down afterwards setting always ask ([[addons/shop-payments#approved-by-themselves]]) |
-| NX Shop v0.4.0 | 18 December 2026 | A new subscription link beside New configs ([[addons/shop-support#new-link]]); renewal behaviour, classic, add or fresh, for the shop and per product ([[addons/shop#renewal-behaviour]]); templates for the names of new panel accounts, and the customer's Telegram username kept, shown and searched ([[addons/shop#account-names]]); the customer buttons: Extra traffic only with a traffic product, New configs and New link switched off for customers, the trial button kept ([[addons/shop-support#customer-buttons]]); a customer trusted for card receipts ([[addons/shop-payments#approved-by-themselves]]); card payments at the plain price ([[addons/shop-payments#plain-amounts]]); automatic renewal when the traffic runs out ([[addons/shop#auto-renew-on-traffic]]) |
+| NX Shop v0.4.0 | 18 December 2026 | A new subscription link beside New configs ([[addons/shop-support#new-link]]); renewal behaviour, classic, add or fresh, for the shop and per product ([[addons/shop#renewal-behaviour]]); templates for the names of new panel accounts, and the customer's Telegram username kept, shown and searched ([[addons/shop#account-names]]); the customer buttons: More traffic only with a traffic product, New configs and New link switched off for customers, the trial button kept ([[addons/shop-support#customer-buttons]]); a customer trusted for card receipts ([[addons/shop-payments#approved-by-themselves]]); card payments at the plain price ([[addons/shop-payments#plain-amounts]]); automatic renewal when the traffic runs out ([[addons/shop#auto-renew-on-traffic]]) |
 | NX Shop v0.3.1 | 15 December 2026 | A switch that keeps customers in the chat, without the Telegram Mini App ([[addons/shop-portal#one-app-two-places]]); your own storefront's new accounts given to a panel operator or reseller ([[addons/shop-storefronts#making-a-storefront]]); accounts made on the panel before Shop: imported from the panel's contact field ([[addons/shop-import#from-this-panel]]), linked by hand on a customer's page, or added by the customer with the subscription link ([[addons/shop#accounts-from-before-shop]]); a storefront's own domain served behind a trusted proxy, such as the panel's addresses ([[addons/shop-storefronts#own-domain-behind-the-panel]]); fixes to matching phones when adopting accounts: Persian and Arabic digits, a trunk prefix after the country code, and a phone gate with several codes ([[addons/shop-import#from-this-panel]]); price fields take Persian digits and the minus sign; long field notes moved behind an ⓘ; Go 1.27.5 |
 | NX Shop v0.3.0 | 14 December 2026 | Storefronts: an agent sells your products under its own Telegram bot, name, colour, logo and prices, with its own admin and web app at `/s/<slug>/app/` or a domain of its own; its customers pay its own cards and gateways from its prepaid wallet, or yours with its margin to its wallet ([[addons/shop-storefronts]]). A bot serves one storefront: a token another storefront has is refused. A product made while Shop was registered with another panel is no longer sold ([[addons/shop#a-product]]). Support tickets in the bot, the web app and your group; new configs and last online for a service; the group's daily report and sale and error messages; a phone gate; a flood guard ([[addons/shop-support]]). Daily caps per card, receipts approved by themselves, USDT on TRON to your own address, the epay protocol for a gateway ([[addons/shop-payments]]). Agency applications, end dates and monthly minimums ([[addons/shop-agents]]). Import from MirzaBot ([[addons/shop-import]]). The admin's language and theme menus, as in the panel: light, dark or high contrast, five colours, a compact density, kept in the browser ([[addons/shop#the-admin]]) |
 | NX Shop v0.2.1 | 3 December 2026 | The admin opens inside Telegram when Shop's public address already ends with the admin's path ([[addons/shop-telegram#admin]]); `/receipts` in the bot's chat lists the receipts waiting; **🛠 Admin** in the bot's menu for a bound admin; a Telegram account that approves receipts only is told how to bind it; the pairing message names `/admin` and `/find` |

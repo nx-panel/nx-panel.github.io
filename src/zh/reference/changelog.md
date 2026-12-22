@@ -30,7 +30,9 @@ tags: [reference]
 - 模板中另有三个仅客户端的条件会被拒绝：DNS 服务器地址、DNS 搜索域和网关 MAC 地址。
 - 如果 naive 入站的证书有效期超过 naive 客户端接受的上限（目前 200 天，2027 年 3 月起为 100 天），节点会在警告中列出该入站，并说明应改用什么证书（[[protocols/naive]]）。
 - **Xray 应用中的 Mux 可以使用了。** 订阅页面不再提醒用户关闭 **Mux**：从节点 v0.4.0 起，它在 Xray 应用能连接的所有代理协议上都可用；WireGuard 条目开启它会在应用内失败。仍在 v0.3 的节点只在 VLESS 和 VMess 上接受它（[[use/subscriptions#mux-in-xray-apps]]）。
-- **续费可以从今天开始。** `POST /api/v1/users/renew/{id}` 支持 `fresh`，并可用 `volume` 设定新的流量上限：周期从此刻算起，用量重新计算，`user.renewed` 只发送一次，携带最终的日期和流量。Shop v0.4.1 的 Fresh 续订使用它（[[addons/shop#renewal-behaviour]]）。
+- **续费可以从今天开始。** `POST /api/v1/users/renew/{id}` 支持 `fresh`，并可用 `volume` 设定新的流量上限：周期从此刻算起，用量重新计算，`user.renewed` 只发送一次，携带最终的日期和流量。Shop v0.4.1 的“重新开始”续订使用它（[[addons/shop#renewal-behaviour]]）。
+- **CPU 告警，以及面板自身服务器的告警。** 节点 CPU 超过阈值达到您设置的分钟数时产生 `node.cpu_high`；面板所在服务器则有 `panel.disk_high`、`panel.memory_high` 和 `panel.cpu_high`，各有对应的 `*_recovered`。节点的 CPU 数据需要节点 v0.4.0（[[use/webhooks#host-alerts]]）。
+- **用户名称和凭据中不接受控制字符。** 创建或编辑用户时，如果名称或 `config` 的文本值含有换行或其他控制字符，API 返回 400：两者都会写入 VPN 应用导入的文件。已经保存了这类值的用户会保留，其他字段仍可编辑。
 
 ### v0.3.2 — 2026 年 12 月 16 日 {#panel-v0-3-2}
 
@@ -240,6 +242,13 @@ v0.1.2 节点配合使用，它们只是缺少下面的路径计数；v0.2.0 节
 - 通过 `ikev2-client` 和 `sstp-client` 端点对外连接。
 - `http` 入站和出站支持 HTTP/2 和 HTTP/3。
 - 开启 **Mux** 的 Xray 应用在 Trojan、Shadowsocks、SOCKS 和 HTTP 上也能连接，TCP 和 UDP 都可以，而不只是 VLESS 和 VMess。其中的每条连接都作为该用户自己的连接被路由、计量和限制；被移出入站的用户无法再通过仍在线的 Mux 连接打开任何新连接。
+- **按嗅探到的域名或协议匹配的路由规则，现在对 WebSocket 和 gRPC 上的 Trojan 与 VMess 也生效。** 此前 `sniff` 规则在这些连接上读不到任何内容，因此屏蔽或改道某个域名、某种协议的规则会漏掉只带地址到达的连接。更新前请检查您的规则：使用这些传输的用户可能会第一次发现某个网站被屏蔽，或改走另一条线路（[[use/routing]]）。
+- 使用 `sniff` 规则时，由服务器先发言的服务（如 SSH 和 SMTP）现在可以通过 TrustTunnel、多路复用的 Sudoku，以及 XHTTP 上的 Trojan 和 VMess 访问。
+- **下载结束会立即传达给应用。** 此前当网站或服务器先关闭连接时，使用 Shadowsocks、VMess、WebSocket 或 XHTTP 上的 Trojan，以及 gRPC 上任何协议的应用，要等 30 秒或更久才能看到结束。`stream` 和 `poll` 模式的 Sudoku 也是如此，其客户端还会不停地向节点发出请求。
+- **在 gRPC 上被切断的用户会真正断开。** 此前被删除、被停用或流量用尽的账户会保留已建立的 gRPC 连接并继续使用。
+- 当对方已发送完毕时，限速不再中断上传；目标无法到达时，也会告知受限速用户的 SOCKS 应用。
+- 开启 multiplex 的 Sudoku 出站可以传输 UDP。
+- 向面板上报服务器的 CPU 占用，用于 CPU 告警（[[use/webhooks#host-alerts]]）。
 
 ### v0.3.1 — 2026 年 12 月 15 日 {#node-v0-3-1}
 
@@ -378,8 +387,8 @@ tailnet 报告。如果某个模板的路由规则设置了 `fallback_delay`，�
 | NX Insight v0.0.5 | 2026 年 12 月 4 日 | 需要面板 v0.2.1。模式 B 只发送在 **NX 网络** 页面勾选的国家（伊朗、俄罗斯、中国中的若干个）；NX 的两个数据源——每小时各客户端网络和地区的状况，以及每天（仅限有许可证的面板）各协议形态的状况——显示在 AI 分析页面的 **NX** 选项卡中；对某网络自身流量不足的节点或 inbound，按每日数据源在订阅顺序中排位（[[addons/insight]]） |
 | NX Insight v0.0.2 | 2026 年 11 月 25 日 | 需要面板 v0.2.1。**Mode B**，开启前保持关闭：每小时向 NX 发送批次并取回 NX 的报告（[[addons/insight]]）；新增 **设置** 页面，用于告警、AI 模型、metrics 令牌和账户 |
 | NX Insight v0.0.1 | 2026 年 11 月 23 日 | 首个版本；需要面板和节点 v0.2.0（[[addons/insight]]） |
-| NX Shop v0.4.1 | 尚未发布 | 客户页面上的自动续订，可由管理员关闭并通知客户；Fresh 下在到期那一刻运行，不丢任何一天（[[addons/shop#auto-renew-timing]]）；续订通知不再计入 Fresh 丢弃的天数，配合面板 v0.4.0，面板发给管理员的消息也显示正确的日期和流量；对账单中显示钱包备注；按客户看到的方式为服务命名，导入的客户以其面板账户命名（[[addons/shop#account-names]]、[[addons/shop-import#from-this-panel]]）；卡组：客户可获得哪些卡（[[addons/shop-payments#card-groups]]）；银行卡凭证三种状态：按规则、始终信任或始终询问，客户页面显示计数，事后驳回的凭证会设为始终询问（[[addons/shop-payments#approved-by-themselves]]） |
-| NX Shop v0.4.0 | 2026 年 12 月 18 日 | “新配置”旁边的新订阅链接（[[addons/shop-support#new-link]]）；续订方式——经典、叠加或重新开始——可为商店和每个商品设定（[[addons/shop#renewal-behaviour]]）；面板新账户的名称模板，并保存、显示和搜索客户的 Telegram 用户名（[[addons/shop#account-names]]）；客户按钮：仅在有流量产品时显示额外流量，可对客户关闭新配置和新链接，使用后保留试用按钮（[[addons/shop-support#customer-buttons]]）；信任客户的卡付款凭证（[[addons/shop-payments#approved-by-themselves]]）；按原价进行卡付款（[[addons/shop-payments#plain-amounts]]）；流量用完时自动续订（[[addons/shop#auto-renew-on-traffic]]） |
+| NX Shop v0.4.1 | 尚未发布 | 客户页面上的自动续订，可由管理员关闭并通知客户；“重新开始”方式下在到期那一刻运行，不丢任何一天（[[addons/shop#auto-renew-timing]]）；续订通知不再计入“重新开始”丢弃的天数，配合面板 v0.4.0，面板发给管理员的消息也显示正确的日期和流量；对账单中显示钱包备注；按客户看到的方式为服务命名，导入的客户以其面板账户命名（[[addons/shop#account-names]]、[[addons/shop-import#from-this-panel]]）；卡组：客户可获得哪些卡（[[addons/shop-payments#card-groups]]）；银行卡凭证三种状态：按规则、始终信任或始终询问，客户页面显示计数，事后驳回的凭证会设为始终询问（[[addons/shop-payments#approved-by-themselves]]） |
+| NX Shop v0.4.0 | 2026 年 12 月 18 日 | “新配置”旁边的新订阅链接（[[addons/shop-support#new-link]]）；续订方式——经典、叠加或重新开始——可为商店和每个商品设定（[[addons/shop#renewal-behaviour]]）；面板新账户的名称模板，并保存、显示和搜索客户的 Telegram 用户名（[[addons/shop#account-names]]）；客户按钮：仅在有流量产品时显示增加流量，可对客户关闭新配置和新链接，使用后保留试用按钮（[[addons/shop-support#customer-buttons]]）；信任客户的卡付款凭证（[[addons/shop-payments#approved-by-themselves]]）；按原价进行卡付款（[[addons/shop-payments#plain-amounts]]）；流量用完时自动续订（[[addons/shop#auto-renew-on-traffic]]） |
 | NX Shop v0.3.1 | 2026 年 12 月 15 日 | 一个开关，让客户不用 Telegram 小程序、留在聊天中（[[addons/shop-portal#one-app-two-places]]）；你自己店铺的新账户交给面板的运营者或分销商（[[addons/shop-storefronts#making-a-storefront]]）；在 Shop 之前于面板上创建的账户：从面板联系信息导入（[[addons/shop-import#from-this-panel]]）、在客户页面手动关联，或由客户凭订阅链接自行添加（[[addons/shop#accounts-from-before-shop]]）；店铺的自有域名可放在受信任的代理之后，例如面板的地址（[[addons/shop-storefronts#own-domain-behind-the-panel]]）；修正接管面板账户时的手机号匹配：波斯文和阿拉伯文数字、国家代码之后的长途前缀 0 或 8，以及带多个代码的手机号验证（[[addons/shop-import#from-this-panel]]）；价格字段接受波斯文数字和负号；字段的长说明移到 ⓘ 后面；Go 1.27.5 |
 | NX Shop v0.3.0 | 2026 年 12 月 14 日 | 店铺：代理以自己的 Telegram 机器人、名称、颜色、标志和价格销售你的商品，拥有自己的后台和网页应用（`/s/<slug>/app/` 或自有域名）；其客户要么付款到代理自己的银行卡和网关、从其预付钱包扣除批发价，要么付款到你的、利润进入其钱包（[[addons/shop-storefronts]]）。一个机器人只服务一个店铺：其他店铺已在用的令牌会被拒绝。在 Shop 注册到其他面板时创建的商品不再出售（[[addons/shop#a-product]]）。机器人、网页应用和群组中的客服工单；新配置与最后在线；群组的每日报告及销售和错误消息；手机号验证；防刷屏（[[addons/shop-support]]）。银行卡每日上限、凭证自动通过、付到您自己地址的波场 USDT、网关的 epay 协议（[[addons/shop-payments]]）。代理申请、结束日期和每月最低额（[[addons/shop-agents]]）。从 MirzaBot 导入（[[addons/shop-import]]）。后台的语言与主题菜单与面板一致：浅色、深色或高对比度，五种主色，紧凑布局，保存在浏览器中（[[addons/shop#the-admin]]） |
 | NX Shop v0.2.1 | 2026 年 12 月 3 日 | 即使 Shop 的公开地址已以管理后台路径结尾，管理后台也能在 Telegram 内打开（[[addons/shop-telegram#admin]]）；在机器人聊天中发送 `/receipts` 会列出待审收据；已绑定的管理员在机器人菜单中有 **🛠 管理**；只审核收据的 Telegram 账户会收到如何绑定的说明；绑定消息会介绍 `/admin` 和 `/find` |

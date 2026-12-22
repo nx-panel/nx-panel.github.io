@@ -181,8 +181,8 @@ def verify(secret: bytes, header: str, body: bytes, max_skew: int = 300) -> bool
 Поля хоста: `nodeId`, `name`, `resource` (`disk` или `memory`),
 `usedPercent`, `threshold`, `used` и `total` (байты). Диск и память
 считываются каждые пять минут. Поля процессора: `nodeId`, `name`, `resource`
-(`cpu`), `usedPercent`, `threshold` и в `node.cpu_high` — `minutes`. Версия
-узла, ещё не сообщающая о процессоре, не создаёт оповещений о нём.
+(`cpu`), `usedPercent`, `threshold` и в `node.cpu_high` — `minutes`. Узел
+до v0.4.0 не сообщает о процессоре и не создаёт оповещений о нём.
 
 ## admin.* {#admin}
 

@@ -125,7 +125,8 @@ not over a state you set):
 
 A receipt approved by itself and turned down afterwards (below) sets its
 customer to **Always ask**, so their receipts wait for a person until you
-set them back; on a seller's card it covers that storefront's cards only.
+set them back; on a seller's card it covers that storefront's cards only,
+unless you had set the customer's state yourself, which stays yours.
 While a person turned down one of their card receipts in the last 30 days,
 their receipts wait for a person too, whatever the state; a turn-down does
 not start their count over. The page shows their card receipts approved by

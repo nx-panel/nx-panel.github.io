@@ -49,7 +49,7 @@ PEM), [[~reality|REALITY]] или без TLS. **За CDN** показывает,
 | OpenConnect (эндпоинт) | TCP и UDP | TLS (сертификат) | нет | [[protocols/openvpn]] |
 | IKEv2 (эндпоинт) | UDP 500 и 4500 | IPsec, с сертификатом | нет | [[protocols/ikev2-sstp]] |
 | SSTP (эндпоинт) | TCP | TLS (сертификат) | нет | [[protocols/ikev2-sstp]] |
-| MASQUE (эндпоинт) | UDP (HTTP/3) или TCP (HTTP/2) | TLS (сертификат) | нет | [[protocols/ikev2-sstp]] |
+| MASQUE (эндпоинт) | UDP (HTTP/3) или TCP (HTTP/1.1) | TLS (сертификат) | нет | [[protocols/ikev2-sstp]] |
 
 VLESS, VMess и Trojan принимают транспорт: `tcp (none)`, `ws`, `grpc`, `http`
 (HTTP/2), `httpupgrade`, `quic`, `xhttp` или `mkcp`. У других протоколов

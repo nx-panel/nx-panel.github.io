@@ -274,8 +274,8 @@ Users find these files in two places:
   apps scan none, so their files are a table. The IKEv2 files sit behind a
   choice of system, opened on the user's own.
 - You can give them out from the user's row: **QR / Links** opens
-  **Client apps**, with **Save file** and a QR code for each. A file too large
-  for a QR code is offered as text and download only.
+  **Client apps**, with **Save file** for each, and a QR code for the WireGuard
+  ones.
 
 A MikroTik router takes its values from these files too
 ([[protocols/mikrotik]]).

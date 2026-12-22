@@ -160,16 +160,16 @@ curl -s https://panel.example.com:28431/api/v1/users?limit=5 \
 | `use_http2` | HTTP/2 mode |
 | `use_ipv6` | Use IPv6 |
 | `tls.insecure` | Allow insecure TLS |
-| `system` | *JSON only* |
-| `udp_timeout` | *JSON only* |
-| `udp_keepalive_period` | *JSON only* |
-| `udp_initial_packet_size` | *JSON only* |
-| `tls.cipher_suites` | *JSON only* |
-| `tls.curve_preferences` | *JSON only* |
-| `tls.fragment` | *JSON only* |
-| `tls.fragment_fallback_delay` | *JSON only* |
-| `tls.kernel_tx` | *JSON only* |
-| `tls.kernel_rx` | *JSON only* |
+| `system` | *仅 JSON* |
+| `udp_timeout` | *仅 JSON* |
+| `udp_keepalive_period` | *仅 JSON* |
+| `udp_initial_packet_size` | *仅 JSON* |
+| `tls.cipher_suites` | *仅 JSON* |
+| `tls.curve_preferences` | *仅 JSON* |
+| `tls.fragment` | *仅 JSON* |
+| `tls.fragment_fallback_delay` | *仅 JSON* |
+| `tls.kernel_tx` | *仅 JSON* |
+| `tls.kernel_rx` | *仅 JSON* |
 
 - `tls.fragment` 是一种方式：`segment`、`disorder` 或 `record`。旧的 `fragment: true` 和 `record_fragment: true` 会被接受，并按该方式保存。
 - `allowed_ips`、`congestion_controller`、`cwnd` 和 `reconnect_delay`（v0.4.0 之前的出站所接受的键）会被接受，但不起作用。

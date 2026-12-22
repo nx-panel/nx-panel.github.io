@@ -49,7 +49,7 @@ tags: [protocols]
 | OpenConnect (اندپوینت) | TCP و UDP | TLS (گواهی) | خیر | [[protocols/openvpn]] |
 | IKEv2 (اندپوینت) | UDP 500 و 4500 | IPsec، با گواهی | خیر | [[protocols/ikev2-sstp]] |
 | SSTP (اندپوینت) | TCP | TLS (گواهی) | خیر | [[protocols/ikev2-sstp]] |
-| MASQUE (اندپوینت) | UDP (HTTP/3) یا TCP (HTTP/2) | TLS (گواهی) | خیر | [[protocols/ikev2-sstp]] |
+| MASQUE (اندپوینت) | UDP (HTTP/3) یا TCP (HTTP/1.1) | TLS (گواهی) | خیر | [[protocols/ikev2-sstp]] |
 
 VLESS، VMess و Trojan یک ترنسپورت می‌گیرند: `tcp (none)`، `ws`، `grpc`، `http`
 (HTTP/2)، `httpupgrade`، `quic`، `xhttp` یا `mkcp`. هیچ پروتکل دیگری ترنسپورت

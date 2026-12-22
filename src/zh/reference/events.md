@@ -152,7 +152,7 @@ def verify(secret: bytes, header: str, body: bytes, max_skew: int = 300) -> bool
 | `node.cpu_recovered` | `nodes:read` | CPU 在一个间隔内的平均值回落到阈值以下至少五个百分点。 | CPU 字段 |
 | `node.rejections_high` | `nodes:read` | 一小时内节点通过某个拦截出站拒绝的连接数超过了 **每小时被拒绝的连接数**（默认 100）。`outbound` 是该出站的标签；`window` 为 `1h`。每次越过触发一次。 | `nodeId`、`name`、`outbound`、`count`、`threshold`、`window` |
 
-主机字段为 `nodeId`、`name`、`resource`（`disk` 或 `memory`）、`usedPercent`、`threshold`、`used` 和 `total`（字节）。磁盘和内存每五分钟读取一次。CPU 字段为 `nodeId`、`name`、`resource`（`cpu`）、`usedPercent`、`threshold`，以及 `node.cpu_high` 中的 `minutes`。尚不上报 CPU 的节点版本不会产生 CPU 告警。
+主机字段为 `nodeId`、`name`、`resource`（`disk` 或 `memory`）、`usedPercent`、`threshold`、`used` 和 `total`（字节）。磁盘和内存每五分钟读取一次。CPU 字段为 `nodeId`、`name`、`resource`（`cpu`）、`usedPercent`、`threshold`，以及 `node.cpu_high` 中的 `minutes`。v0.4.0 之前的节点不上报 CPU，不会产生 CPU 告警。
 
 ## admin.* {#admin}
 
