@@ -341,8 +341,8 @@ app may look connected while nothing passes. NX Insight then counts its
 retries as refused rather than as failed handshakes, and an account that
 lapsed does not look like a path going bad. Inbounds where the user name is
 the login (SOCKS, HTTP, Mixed, Naive, SSH, Mieru, TrustTunnel) and the
-WireGuard, OpenVPN and OpenConnect endpoints take the account off at once, as
-before. A user name may not begin with `nx-refused:`, the name the nodes keep
+WireGuard, OpenVPN, OpenConnect, IKEv2, SSTP and MASQUE endpoints take the
+account off at once. A user name may not begin with `nx-refused:`, the name the nodes keep
 such an account under.
 
 ## Users beyond the licence

@@ -52,7 +52,7 @@ ingress 在同一个进程内交接连接；它不会把连接转发到另一个
 
 ### 端点自己识别用户 {#endpoints-identify-the-user-themselves}
 
-WireGuard、OpenVPN 和 OpenConnect [[~endpoint|端点]]会跳过第 2 和第 3 阶段。它们同时是入口和出口，各自用自己的方式识别用户：WireGuard 对等端靠面板为该用户生成的密钥，OpenVPN 和 OpenConnect 靠用户的登录。流量随后直接进入路由。
+WireGuard、OpenVPN、OpenConnect、IKEv2、SSTP 和 MASQUE [[~endpoint|端点]]会跳过第 2 和第 3 阶段。它们各自完成自己的握手，并用自己的方式识别用户：WireGuard 对等端靠面板为该用户生成的密钥，其余的靠用户的登录。流量随后直接进入路由。
 
 ### 来自隧道的流量 {#traffic-from-a-tunnel}
 

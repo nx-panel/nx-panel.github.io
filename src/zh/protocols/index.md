@@ -33,7 +33,7 @@ tags: [protocols]
 | TrustTunnel | TCP 或 UDP | TLS，必需 | 不可以 | [[protocols/more#trusttunnel]] |
 | Sudoku | TCP | 无（自带加密） | 不可以 | [[protocols/more#sudoku]] |
 | SOCKS、mixed | TCP | 无 | 不可以 | [[protocols/more#socks-http-and-mixed]] |
-| HTTP | TCP | TLS、REALITY、无 | 不可以 | [[protocols/more#socks-http-and-mixed]] |
+| HTTP | TCP（HTTP/1.1、HTTP/2），可选 UDP（HTTP/3） | TLS、REALITY、无 | 不可以 | [[protocols/more#socks-http-and-mixed]] |
 | Ingress | TCP | TLS 或无 | 通过其子入站 | [[protocols/ingress]] |
 | WireGuard（端点） | UDP | WireGuard 自带 | 不可以 | [[protocols/wireguard]] |
 | OpenVPN（端点） | UDP 或 TCP | TLS（证书） | 不可以 | [[protocols/openvpn]] |
@@ -76,6 +76,9 @@ WireGuard、OpenVPN、OpenConnect、IKEv2、SSTP 和 MASQUE 是[[~endpoint|端�
 | WireGuard | `.conf` 文件 | 是 | 是 | 是 |
 | OpenVPN | `.ovpn` 文件 | 否 | 是 | 否 |
 | OpenConnect | 服务器和登录信息 | 否 | 是 | 否 |
+| IKEv2 | `.mobileconfig`、`.sswan` 或 `.ps1` 文件 | 否 | 是，1.15 及以上版本 | 否 |
+| SSTP | `.ps1` 文件 | 否 | 是，1.15 及以上版本 | 否 |
+| MASQUE | 否 | 否 | 是，1.15 及以上版本 | 否 |
 
 对 VLESS、VMess 和 Trojan 来说，传输也起决定作用：
 
@@ -106,6 +109,6 @@ WireGuard、OpenVPN、OpenConnect、IKEv2、SSTP 和 MASQUE 是[[~endpoint|端�
 ## 相关内容 {#related}
 
 - [[use/inbounds]] — 创建、编辑和放置入站
-- [[use/endpoints]] — WireGuard、OpenVPN 和 OpenConnect
+- [[use/endpoints]] — WireGuard、OpenVPN、OpenConnect、IKEv2、SSTP 和 MASQUE
 - [[use/certificates]] — TLS 入站使用的证书
 - [[how/subscriptions]] — 订阅是如何组装的

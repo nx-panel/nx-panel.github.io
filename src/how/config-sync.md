@@ -136,8 +136,8 @@ than failing the node.
 - **Items that would serve anyone, or no one.** An inbound with no users is
   left out where an empty user list would make an open proxy (SOCKS, HTTP,
   mixed) or a server on one shared key (Shadowsocks, Snell), and the same holds
-  for an OpenVPN or OpenConnect server with no users. It is sent once it has
-  a user.
+  for an OpenVPN, OpenConnect, IKEv2, SSTP or MASQUE server with no users. It
+  is sent once it has a user.
 - **A user without the credential its protocol needs.** That user is left out
   of that inbound with a warning on the node, and every other user is served.
 

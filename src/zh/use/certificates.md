@@ -87,7 +87,7 @@ ACME 证书机构在签发前会确认你控制该域名。在 **ACME 验证方�
 
 ### 用于入站和端点 {#on-inbounds-and-endpoints}
 
-在入站的 **TLS** 标签页，或 OpenVPN、OpenConnect 端点的 **Protocol** 标签页中，在 **TLS 证书** 下按名称选择证书。之后，提供该入站的每个节点都会使用这张证书。参见 [[inbounds#tls]]。
+在入站的 **TLS** 标签页，或 OpenVPN、OpenConnect、IKEv2、SSTP、MASQUE 服务端端点的 **Protocol** 标签页中，在 **TLS 证书** 下按名称选择证书。之后，提供该入站的每个节点都会使用这张证书。参见 [[inbounds#tls]]。
 
 证书库之外还有两种来源：
 

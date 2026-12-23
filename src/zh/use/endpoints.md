@@ -1,6 +1,6 @@
 ---
 title: "端点"
-description: "通过每用户密钥和应用配置文件为用户提供 WireGuard、OpenVPN 和 OpenConnect，或把节点连接到另一个网络。"
+description: "以每用户独立的账户和应用配置文件为用户提供 WireGuard、OpenVPN、OpenConnect、IKEv2、SSTP 和 MASQUE，或把节点连接到另一个网络。"
 order: 12
 group: core
 tags: [protocols]
@@ -8,7 +8,7 @@ tags: [protocols]
 
 # 端点
 
-[[~endpoint|端点]]是同时作为入口和出口的接口。WireGuard、OpenVPN 和 OpenConnect 都是端点：用户用该协议的专用应用连接，面板为每个用户提供一个可导入的配置文件。端点位于**核心配置 → 端点**，和入站一样通过[[templates|模板]]到达节点。
+[[~endpoint|端点]]是同时作为入口和出口的接口。WireGuard、OpenVPN、OpenConnect、IKEv2、SSTP 和 MASQUE 都是端点。用户用该协议的专用应用连接，IKEv2 和 SSTP 则用系统内置的 VPN 客户端；面板为每个用户提供一个可导入的配置文件。MASQUE 没有文件：sing-box 应用从[[~subscription|订阅]]中读取它。端点位于**核心配置 → 端点**，和入站一样通过[[templates|模板]]到达节点。
 
 <NxShot page="endpoints" alt="端点页面：端点标签和类型的列表，显示每个端点的监听地址和客户端地址池" />
 
@@ -160,5 +160,5 @@ MikroTik 路由器也从这些文件中取值（[[protocols/mikrotik]]）。
 
 - [[protocols/wireguard]]、[[protocols/openvpn]]、[[protocols/ikev2-sstp]]：协议详情。
 - [[templates]]：端点如何到达节点和用户。
-- [[use/certificates]]：OpenVPN 和 OpenConnect 的证书。
+- [[use/certificates]]：OpenVPN、OpenConnect、IKEv2、SSTP 和 MASQUE 的证书。
 - [[use/subscriptions]]：提供这些文件的订阅页面。

@@ -209,7 +209,7 @@ NX Shop 等程序通过面板 API 为账户续期（见 [[reference/api]]）。
 
 对所选账户使用**启用**时，已过到期日或超出流量的账户会保持关闭，面板会告诉你有多少个；请先为它们续期。
 
-账户关闭后的七天内，其节点仍以“已拒绝”的状态保留它：应用仍能连到节点，但每个连接都会立即被关闭，因此应用可能显示已连接，却没有任何流量通过。NX Insight 会把它的重试计为“被拒绝”，而不是握手失败，这样过期的账户就不会看起来像一条变坏的路径。用户名即登录名的 inbound（SOCKS、HTTP、Mixed、Naive、SSH、Mieru、TrustTunnel）以及 WireGuard、OpenVPN 和 OpenConnect 端点仍会像以前一样立即移除该账户。用户名不能以 `nx-refused:` 开头，节点用这个名字保留此类账户。
+账户关闭后的七天内，其节点仍以“已拒绝”的状态保留它：应用仍能连到节点，但每个连接都会立即被关闭，因此应用可能显示已连接，却没有任何流量通过。NX Insight 会把它的重试计为“被拒绝”，而不是握手失败，这样过期的账户就不会看起来像一条变坏的路径。用户名即登录名的 inbound（SOCKS、HTTP、Mixed、Naive、SSH、Mieru、TrustTunnel）以及 WireGuard、OpenVPN、OpenConnect、IKEv2、SSTP 和 MASQUE 端点会立即移除该账户。用户名不能以 `nx-refused:` 开头，节点用这个名字保留此类账户。
 
 ## 超出许可证的用户 {#users-beyond-the-licence}
 
