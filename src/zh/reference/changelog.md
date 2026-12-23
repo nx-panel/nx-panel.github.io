@@ -11,10 +11,11 @@ tags: [reference]
 
 ## 面板 {#panel}
 
-### v0.4.0 — 尚未发布 {#panel-v0-4-0}
+### v0.4.0 — 2026 年 12 月 23 日 {#panel-v0-4-0}
 
-与节点 v0.4.0 一同发布。请先备份，先更新面板，再更新节点。仍在 v0.3 的节点在此版本中继续工作：面板会按它能读懂的形式发送配置。
+通过更新按钮安装（[[use/panel-update]]），与节点 v0.4.0 一同发布。请先备份，先更新面板，再更新节点。仍在 v0.3 的节点在此版本中继续工作：面板会按它能读懂的形式发送配置。如需退回 v0.3，请恢复该备份：旧面板读不懂已移动的 WARP 条目。
 
+- **代理商不再能获取模板的内容。** 此前 `GET /api/v1/templates` 会把代理商可用的每个模板的完整配置返回给代理商或绑定到它的令牌，其中包括入站的私钥和出站的密码。现在它只得到模板的名称和备注。拥有 `templates:read` 而没有 `pool:read` 的令牌只得到各条目的标签和类型。设置中，代理商只能读取其客户链接所需的两项。如果有代理商本不该看到这些密钥，请在更新后更换其模板的 REALITY 密钥和出站凭据；之后其用户需要刷新订阅。
 - **Cloudflare WARP 成为端点。** 面板首次启动时会把每个 WARP 出站（类型 `masque`）以 `masque-client` 类型移入端点池，标签、设置和模板保持不变，因此引用它的路由规则继续有效，每个节点也保留自己的 WARP 设备。从此出站 API 会拒绝 `masque` 类型（[[endpoints#warp]]、[[reference/api#own-warp]]）。
 - **TLS 分片改为单一选项。** 出站的 **Fragment ClientHello** 和路由规则的 **TLS fragment** 可选 `segment`、`disorder`（新增）或 `record`。已保存的开关会改写为该选项；对 v0.4.0 之前的节点仍发送开关，`disorder` 作为 `segment`（[[outbounds]]）。
 - **供用户连接的新服务器：** `ikev2-server` 用于 Windows、macOS、iOS 和 Android 内置的 VPN 客户端，每个用户有一个 Apple 描述文件、一个 strongSwan 配置和一个 Windows 脚本；`sstp-server` 用于无需应用的 Windows，附 Windows 脚本；`masque-server` 用于 sing-box 应用 1.15 及以上。它们的用户变化无需断开其他人即可到达节点（[[protocols/ikev2-sstp]]）。
@@ -30,9 +31,12 @@ tags: [reference]
 - 模板中另有三个仅客户端的条件会被拒绝：DNS 服务器地址、DNS 搜索域和网关 MAC 地址。
 - 如果 naive 入站的证书有效期超过 naive 客户端接受的上限（目前 200 天，2027 年 3 月起为 100 天），节点会在警告中列出该入站，并说明应改用什么证书（[[protocols/naive]]）。
 - **Xray 应用中的 Mux 可以使用了。** 订阅页面不再提醒用户关闭 **Mux**：从节点 v0.4.0 起，它在 Xray 应用能连接的所有代理协议上都可用；WireGuard 条目开启它会在应用内失败。仍在 v0.3 的节点只在 VLESS 和 VMess 上接受它（[[use/subscriptions#mux-in-xray-apps]]）。
-- **续费可以从今天开始。** `POST /api/v1/users/renew/{id}` 支持 `fresh`，并可用 `volume` 设定新的流量上限：周期从此刻算起，用量重新计算，`user.renewed` 只发送一次，携带最终的日期和流量。Shop v0.4.1 的“重新开始”续订使用它（[[addons/shop#renewal-behaviour]]）。
+- **续费可以从今天开始。** `POST /api/v1/users/renew/{id}` 支持 `fresh`，并可用 `volume` 设定新的流量上限：周期从此刻算起，用量重新计算，`user.renewed` 只发送一次，携带最终的日期和流量。NX Shop 的下一个版本中的“重新开始”续订使用它（[[addons/shop#renewal-behaviour]]）。
 - **CPU 告警，以及面板自身服务器的告警。** 节点 CPU 超过阈值达到您设置的分钟数时产生 `node.cpu_high`；面板所在服务器则有 `panel.disk_high`、`panel.memory_high` 和 `panel.cpu_high`，各有对应的 `*_recovered`。节点的 CPU 数据需要节点 v0.4.0（[[use/webhooks#host-alerts]]）。
 - **用户名称和凭据中不接受控制字符。** 创建或编辑用户时，如果名称或 `config` 的文本值含有换行或其他控制字符，API 返回 400：两者都会写入 VPN 应用导入的文件。已经保存了这类值的用户会保留，其他字段仍可编辑。
+- Hysteria 链接现在带有入站的 ALPN。此前 Hysteria 1 应用无法通过链接连接设置为 `h3` 的入站。
+- 路由或 DNS 规则若带有其他动作的选项（例如带出站的 `reject` 规则），保存时会被拒绝；已保存的规则发送给节点时会去掉该选项。模板必须有名称。
+- AI 客户端修改配置时，会被告知面板实际保存了什么，即使与它发送的不同（[[use/ai-clients]]）。
 
 ### v0.3.2 — 2026 年 12 月 16 日 {#panel-v0-3-2}
 
@@ -230,10 +234,11 @@ v0.1.2 节点配合使用，它们只是缺少下面的路径计数；v0.2.0 节
 
 ## 节点 {#node}
 
-### v0.4.0 — 尚未发布 {#node-v0-4-0}
+### v0.4.0 — 2026 年 12 月 23 日 {#node-v0-4-0}
 
 新的核心版本。请先把面板更新到 v0.4.0（[[start/update]]）。
 
+- **HTTP、Mixed 和 Naive 入站从连接本身获取客户端地址。** 此前它们相信任何客户端都能填写的 `X-Forwarded-For` 头，因此账户可以用虚假地址绕过地址数限制。如果您的此类入站位于自己的代理或 CDN 之后，其所有用户现在都会按该代理的地址计算：更新前请检查他们的**地址数限制**（[[how/accounting#the-address-limit]]）。
 - WireGuard、OpenVPN 和 OpenConnect 改用节点内更轻量的网络栈。
 - WARP 成为使用核心自带 MASQUE 客户端的 `masque-client` 端点，填写服务器时即为普通 MASQUE 客户端；仍在 v0.3 的面板在此版本中仍可发送旧的 `masque` 出站。节点在更新后保留自己的 WARP 设备。
 - 带混淆的 hysteria 和 hysteria2 入站（salamander、gecko、XPlus）在新的 QUIC 栈上保留混淆。
@@ -249,6 +254,8 @@ v0.1.2 节点配合使用，它们只是缺少下面的路径计数；v0.2.0 节
 - 当对方已发送完毕时，限速不再中断上传；目标无法到达时，也会告知受限速用户的 SOCKS 应用。
 - 开启 multiplex 的 Sudoku 出站可以传输 UDP。
 - 向面板上报服务器的 CPU 占用，用于 CPU 告警（[[use/webhooks#host-alerts]]）。
+- **`stream` 和 `poll` 模式的 Sudoku：** 较长的下载不再在 30 秒或 2 分钟后被切断，缓慢的目标不再使上传终止，代理的临时错误不再关闭隧道；mihomo 1.19.31 及以上可以连接，`multiplex` 可关闭或开启，但不能为 `auto`。其重放保护占用的内存有上限。
+- mKCP 上的上传不再卡住；XHTTP 上以关闭连接结束的上传会完整到达；ALPN 为 `http/1.1` 的 XHTTP 出站会使用 TLS。
 
 ### v0.3.1 — 2026 年 12 月 15 日 {#node-v0-3-1}
 
@@ -382,7 +389,7 @@ tailnet 报告。如果某个模板的路由规则设置了 `fallback_delay`，�
 |---|---|---|
 | NX Mesh v0.1.1 | 2026 年 12 月 15 日 | 软件包更新，其中包括 Tailscale 1.106.5；管理后台有了自己的图标，并自带波斯文字体；关闭 multipath TCP；Go 1.27.5（[[addons/mesh]]） |
 | NX Mesh v0.1.0 | 2026 年 12 月 3 日 | 首个版本，免费且开源；需要面板 v0.3.0，**Tailnet** 抽屉需要节点 v0.3.0（[[addons/mesh]]） |
-| NX Insight v0.0.7 | 尚未发布 | 订阅排序开关，以及不参与排序的节点和入站，位于 **设置 → 排序**（[[addons/insight#subscriptions-best-link-first]]） |
+| NX Insight v0.0.7 | 2026 年 12 月 23 日 | 订阅排序开关，以及不参与排序的节点和入站，位于 **设置 → 排序**（[[addons/insight#subscriptions-best-link-first]]） |
 | NX Insight v0.0.6 | 2026 年 12 月 15 日 | 来自节点自身内部网络的客户端在概览中有单独的表格，且从不被评判；矩阵显示节点拒绝的连接，这需要面板和节点 v0.3.1（[[addons/insight#overview]]）；读取 NX 报告的新形式；自带波斯文字体；关闭 multipath TCP；软件包更新，Go 1.27.5 |
 | NX Insight v0.0.5 | 2026 年 12 月 4 日 | 需要面板 v0.2.1。模式 B 只发送在 **NX 网络** 页面勾选的国家（伊朗、俄罗斯、中国中的若干个）；NX 的两个数据源——每小时各客户端网络和地区的状况，以及每天（仅限有许可证的面板）各协议形态的状况——显示在 AI 分析页面的 **NX** 选项卡中；对某网络自身流量不足的节点或 inbound，按每日数据源在订阅顺序中排位（[[addons/insight]]） |
 | NX Insight v0.0.2 | 2026 年 11 月 25 日 | 需要面板 v0.2.1。**Mode B**，开启前保持关闭：每小时向 NX 发送批次并取回 NX 的报告（[[addons/insight]]）；新增 **设置** 页面，用于告警、AI 模型、metrics 令牌和账户 |

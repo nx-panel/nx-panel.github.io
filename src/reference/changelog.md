@@ -14,12 +14,23 @@ and [the node](https://github.com/nx-panel/node/releases).
 
 ## Panel
 
-### v0.4.0 — not released yet {#panel-v0-4-0}
+### v0.4.0 — 23 December 2026 {#panel-v0-4-0}
 
-Node v0.4.0 comes with it. Take a backup, update the panel first, then the
-nodes. A node still on v0.3 keeps working for this
-release: the panel sends it the shape it reads.
+Installs from the update button ([[use/panel-update]]). Node v0.4.0 comes with
+it. Take a backup, update the panel first, then the nodes. A node still on
+v0.3 keeps working for this release: the panel sends it the shape it reads. To
+go back to v0.3, restore that backup, since the older panel does not read the
+moved WARP rows.
 
+- **A reseller no longer gets what is inside a template.** Until now
+  `GET /api/v1/templates` answered a reseller, or a token bound to one, with
+  the whole configuration of each template it may use, the inbounds' private
+  keys and the outbounds' passwords among it. It now gets the template's name
+  and remark. A token with `templates:read` and without `pool:read` gets the
+  items' tags and types. Of the settings a reseller reads only the two its
+  customers' links need. If you have a reseller who should not have seen those
+  keys, replace the REALITY keys and the outbound credentials of its templates
+  after the update; its users then refresh their subscriptions.
 - **Cloudflare WARP is an endpoint.** On its first start the panel moves
   every WARP outbound (type `masque`) to the endpoint pool as type
   `masque-client`,
@@ -75,7 +86,7 @@ release: the panel sends it the shape it reads.
 - **A renewal can start today.** `POST /api/v1/users/renew/{id}` takes
   `fresh`, with `volume` as the new cap: the period counts from now, the
   usage starts over, and `user.renewed` is sent once with the final date and
-  traffic. Shop v0.4.1 uses it for its Fresh renewals
+  traffic. NX Shop's next release uses it for its Fresh renewals
   ([[addons/shop#renewal-behaviour]]).
 - **CPU alerts, and alerts for the panel's own server.** `node.cpu_high`
   when a node's CPU stays over the line for the minutes you set, and
@@ -87,6 +98,13 @@ release: the panel sends it the shape it reads.
   a line break or another control character in it with a 400: both are written
   into the files VPN apps import. A user stored with one stays, and its other
   fields can still be edited.
+- A Hysteria link carries the inbound's ALPN. An app on Hysteria 1 could not
+  reach an inbound set to `h3` from its link.
+- A routing or DNS rule that carries another action's option, such as a
+  `reject` rule with an outbound, is refused on save, and one already stored is
+  sent to the nodes without it. A template needs a name.
+- An AI client that changes the configuration is told what the panel stored,
+  also where that differs from what it sent ([[use/ai-clients]]).
 
 ### v0.3.2 — 16 December 2026 {#panel-v0-3-2}
 
@@ -480,10 +498,16 @@ its **Update** page ([[use/panel-update]]).
 
 ## Node
 
-### v0.4.0 — not released yet {#node-v0-4-0}
+### v0.4.0 — 23 December 2026 {#node-v0-4-0}
 
 A new core release. Update the panel to v0.4.0 first ([[start/update]]).
 
+- **HTTP, Mixed and Naive inbounds take the client's address from the
+  connection.** Until now they believed an `X-Forwarded-For` header, which any
+  client can write, so an account could pass its address limit under a false
+  address. If such an inbound of yours is behind your own proxy or a CDN, all
+  its users now count as that proxy's address: check their **Address limit**
+  before you update ([[how/accounting#the-address-limit]]).
 - WireGuard, OpenVPN and OpenConnect run on a lighter network stack inside
   the node.
 - WARP is a `masque-client` endpoint, on the core's own MASQUE client, which
@@ -526,6 +550,13 @@ A new core release. Update the panel to v0.4.0 first ([[start/update]]).
 - UDP works over a Sudoku outbound with multiplex on.
 - Reports the server's CPU use to the panel, for its CPU alert
   ([[use/webhooks#host-alerts]]).
+- **Sudoku in `stream` and `poll` mode:** a long download is no longer cut after
+  30 seconds or 2 minutes, a slow destination no longer ends an upload, a
+  proxy's passing error no longer ends the tunnel, and mihomo 1.19.31 and later
+  connect, with `multiplex` off or on but not `auto`. Its replay protection
+  uses a bounded amount of memory.
+- Uploads over mKCP no longer stall, an upload over XHTTP that ends in a close
+  arrives whole, and an XHTTP outbound with ALPN `http/1.1` uses TLS.
 
 ### v0.3.1 — 15 December 2026 {#node-v0-3-1}
 
@@ -724,7 +755,7 @@ updated from the panel ([[start/add-node]]).
 |---|---|---|
 | NX Mesh v0.1.1 | 15 December 2026 | Package updates, among them Tailscale 1.106.5; the admin has its own icon and serves its Persian font; multipath TCP is off; Go 1.27.5 ([[addons/mesh]]) |
 | NX Mesh v0.1.0 | 3 December 2026 | First release, free and open source; needs panel v0.3.0, and nodes v0.3.0 for the **Tailnet** drawer ([[addons/mesh]]) |
-| NX Insight v0.0.7 | not released yet | A switch for the subscription ordering, and nodes and inbounds left out of it, under **Settings → Ordering** ([[addons/insight#subscriptions-best-link-first]]) |
+| NX Insight v0.0.7 | 23 December 2026 | A switch for the subscription ordering, and nodes and inbounds left out of it, under **Settings → Ordering** ([[addons/insight#subscriptions-best-link-first]]) |
 | NX Insight v0.0.6 | 15 December 2026 | Clients on a node's own internal networks get a table of their own on the overview and are never judged; the matrix shows the connections a node refused, which needs panel and nodes v0.3.1 ([[addons/insight#overview]]); reads the newer form of NX's report; serves its Persian font; multipath TCP is off; package updates and Go 1.27.5 |
 | NX Insight v0.0.5 | 4 December 2026 | Needs panel v0.2.1. Mode B shares only the countries ticked on the **NX network** page, of Iran, Russia and China; NX's two feeds — hourly, how each client network and region fared, and daily, for licensed panels, how each protocol shape fared — in the **NX** tab of the AI analysis page; a node or inbound with too little traffic of its own for a network is placed in the subscription order by the daily feed ([[addons/insight]]) |
 | NX Insight v0.0.2 | 25 November 2026 | Needs panel v0.2.1. **Mode B**, off until turned on: hourly batches to NX and NX's report back ([[addons/insight]]); a **Settings** page for alerts, the AI model, the metrics token and the account |
