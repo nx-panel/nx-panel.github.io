@@ -333,8 +333,8 @@ tags: [users, subscriptions]
 دهد در حالی که چیزی رد نمی‌شود. NX Insight تلاش‌های دوباره‌اش را «ردشده» می‌شمارد
 نه هندشیک ناموفق، تا حسابی که منقضی شده شبیه مسیری که خراب شده دیده نشود.
 inboundهایی که نام کاربر در آن‌ها همان نام ورود است (SOCKS، HTTP، Mixed، Naive،
-SSH، Mieru، TrustTunnel) و اندپوینت‌های WireGuard، OpenVPN و OpenConnect مثل قبل
-حساب را فوراً برمی‌دارند. نام کاربر نمی‌تواند با `nx-refused:` شروع شود؛ نودها
+SSH، Mieru، TrustTunnel) و اندپوینت‌های WireGuard، OpenVPN، OpenConnect، IKEv2،
+SSTP و MASQUE حساب را فوراً برمی‌دارند. نام کاربر نمی‌تواند با `nx-refused:` شروع شود؛ نودها
 چنین حسابی را با این نام نگه می‌دارند.
 
 ## کاربران بیرون از لایسنس {#users-beyond-the-licence}

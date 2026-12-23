@@ -1,6 +1,6 @@
 ---
 title: "اندپوینت‌ها"
-description: "WireGuard، OpenVPN و OpenConnect را با کلید جدا برای هر کاربر و فایل کانفیگ اپ به کاربرانتان سرو کنید، یا یک نود را به شبکه‌ی دیگری وصل کنید."
+description: "WireGuard، OpenVPN، OpenConnect، IKEv2، SSTP و MASQUE را با حساب جدا برای هر کاربر و فایل کانفیگ اپ به کاربرانتان سرو کنید، یا یک نود را به شبکه‌ی دیگری وصل کنید."
 order: 12
 group: core
 tags: [protocols]
@@ -9,8 +9,10 @@ tags: [protocols]
 # اندپوینت‌ها
 
 یک [[~endpoint|اندپوینت]] رابطی است که هم‌زمان راه ورود و راه خروج است.
-WireGuard، OpenVPN و OpenConnect اندپوینت‌اند: کاربران با اپ اختصاصی همان پروتکل
-به آن‌ها وصل می‌شوند و پنل به هر کاربر یک فایل کانفیگ برای وارد کردن می‌دهد.
+WireGuard، OpenVPN، OpenConnect، IKEv2، SSTP و MASQUE اندپوینت‌اند. کاربران با اپ
+اختصاصی همان پروتکل، یا در IKEv2 و SSTP با کلاینت VPN داخلی سیستم‌عامل، به آن‌ها وصل
+می‌شوند و پنل به هر کاربر یک فایل کانفیگ برای وارد کردن می‌دهد. MASQUE فایلی ندارد:
+اپ‌های sing-box آن را از [[~subscription|اشتراک]] می‌خوانند.
 اندپوینت‌ها زیر **پیکربندی‌های هسته ← اندپوینت‌ها** قرار دارند و مثل اینباندها از
 راه [[templates]] به نودها می‌رسند.
 
@@ -293,5 +295,5 @@ WireGuard به یک شبکه‌ی بالادستی که فقط یک سرور ب�
 
 - [[protocols/wireguard]]، [[protocols/openvpn]]، [[protocols/ikev2-sstp]]: جزئیات پروتکل‌ها.
 - [[templates]]: اندپوینت‌ها چطور به نودها و کاربران می‌رسند.
-- [[use/certificates]]: گواهی‌ها برای OpenVPN و OpenConnect.
+- [[use/certificates]]: گواهی‌ها برای OpenVPN، OpenConnect، IKEv2، SSTP و MASQUE.
 - [[use/subscriptions]]: صفحه‌ی اشتراکی که فایل‌ها را ارائه می‌کند.

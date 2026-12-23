@@ -123,8 +123,8 @@ it and paste the new pair.
 
 ### On inbounds and endpoints
 
-On an inbound's **TLS** tab, or an OpenVPN or OpenConnect endpoint's
-**Protocol** tab, pick the certificate by name under **TLS certificate**.
+On an inbound's **TLS** tab, or the **Protocol** tab of an OpenVPN,
+OpenConnect, IKEv2, SSTP or MASQUE server endpoint, pick the certificate by name under **TLS certificate**.
 Every node serving that inbound then serves this certificate. See
 [[inbounds#tls]].
 

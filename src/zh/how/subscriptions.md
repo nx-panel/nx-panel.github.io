@@ -23,7 +23,7 @@ tags: [subscriptions, protocols]
 - 入站开启 **仅经由前置** 后，对于每个有前置成功生成条目的用户，会去掉它的直连条目。
 - **应用无法使用的条目** 会被丢弃，而不是写成损坏的条目，因为一个坏条目会让某些应用拒绝整个文件。
 
-[[~endpoint|端点]]（WireGuard、OpenVPN、OpenConnect）以应用拨号的隧道形式出现。WireGuard 密钥和用户在隧道内的地址由面板根据用户的 id 生成，所以文件与节点总是一致。
+[[~endpoint|端点]]（WireGuard、OpenVPN、OpenConnect、IKEv2、SSTP、MASQUE）以应用拨号的隧道形式出现。WireGuard 密钥和用户在隧道内的地址由面板根据用户的 id 生成，所以文件与节点总是一致。
 
 ## 2. 地址与前置：相加，绝不相乘 {#_2-addresses-and-fronts-add-never-multiply}
 

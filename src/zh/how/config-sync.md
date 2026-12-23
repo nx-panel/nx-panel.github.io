@@ -90,7 +90,7 @@ tags: [node, panel]
 
 ## 永远不会发送的内容 {#what-is-never-sent}
 
-- **会为任何人服务、或不为任何人服务的项目。** 空用户列表会造成开放代理（SOCKS、HTTP、mixed）或单一共享密钥服务器（Shadowsocks、Snell）时，没有用户的入站会被省略；没有用户的 OpenVPN 或 OpenConnect 服务器也一样。有了用户后才会发送。
+- **会为任何人服务、或不为任何人服务的项目。** 空用户列表会造成开放代理（SOCKS、HTTP、mixed）或单一共享密钥服务器（Shadowsocks、Snell）时，没有用户的入站会被省略；没有用户的 OpenVPN、OpenConnect、IKEv2、SSTP 或 MASQUE 服务器也一样。有了用户后才会发送。
 - **缺少其协议所需凭据的用户。** 该用户会从该入站中省略，并在节点上显示一条警告，其他所有用户照常获得服务。
 
 ## 相关页面 {#related-pages}

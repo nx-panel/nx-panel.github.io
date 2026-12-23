@@ -85,10 +85,10 @@ name.
 
 ### Endpoints identify the user themselves
 
-WireGuard, OpenVPN and OpenConnect [[~endpoint|endpoints]] skip stages 2 and 3.
-They are a way in and a way out at once, and each identifies the user by its
-own means: a WireGuard peer by the keys the panel made for that user, OpenVPN
-and OpenConnect by the user's login. The traffic then goes straight to
+WireGuard, OpenVPN, OpenConnect, IKEv2, SSTP and MASQUE
+[[~endpoint|endpoints]] skip stages 2 and 3. Each completes its own handshake
+and identifies the user by its own means: a WireGuard peer by the keys the
+panel made for that user, the others by the user's login. The traffic then goes straight to
 routing.
 
 ### Traffic from a tunnel

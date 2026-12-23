@@ -42,7 +42,7 @@ tags: [protocols]
 | TrustTunnel | TCP یا UDP | TLS، اجباری | خیر | [[protocols/more#trusttunnel]] |
 | Sudoku | TCP | هیچ (رمزنگاری خودش) | خیر | [[protocols/more#sudoku]] |
 | SOCKS، mixed | TCP | هیچ | خیر | [[protocols/more#socks-http-and-mixed]] |
-| HTTP | TCP | TLS، REALITY، هیچ | خیر | [[protocols/more#socks-http-and-mixed]] |
+| HTTP | TCP (HTTP/1.1 و HTTP/2)، به‌اختیار UDP (HTTP/3) | TLS، REALITY، هیچ | خیر | [[protocols/more#socks-http-and-mixed]] |
 | Ingress | TCP | TLS یا هیچ | از راه فرزندانش | [[protocols/ingress]] |
 | WireGuard (اندپوینت) | UDP | رمزنگاری خود WireGuard | خیر | [[protocols/wireguard]] |
 | OpenVPN (اندپوینت) | UDP یا TCP | TLS (گواهی) | خیر | [[protocols/openvpn]] |
@@ -94,6 +94,9 @@ WireGuard، OpenVPN، OpenConnect، IKEv2، SSTP و MASQUE [[~endpoint|اندپ�
 | WireGuard | فایل `.conf` | بله | بله | بله |
 | OpenVPN | فایل `.ovpn` | خیر | بله | خیر |
 | OpenConnect | سرور و اطلاعات ورود | خیر | بله | خیر |
+| IKEv2 | فایل `.mobileconfig`، `.sswan` یا `.ps1` | خیر | بله، نسخه‌ی 1.15 به بعد | خیر |
+| SSTP | فایل `.ps1` | خیر | بله، نسخه‌ی 1.15 به بعد | خیر |
+| MASQUE | خیر | خیر | بله، نسخه‌ی 1.15 به بعد | خیر |
 
 برای VLESS، VMess و Trojan ترنسپورت هم تعیین‌کننده است:
 
@@ -139,6 +142,6 @@ WireGuard، OpenVPN، OpenConnect، IKEv2، SSTP و MASQUE [[~endpoint|اندپ�
 ## مرتبط {#related}
 
 - [[use/inbounds]]: ساختن، ویرایش و جای‌دادن اینباندها
-- [[use/endpoints]]: WireGuard، OpenVPN و OpenConnect
+- [[use/endpoints]]: WireGuard، OpenVPN، OpenConnect، IKEv2، SSTP و MASQUE
 - [[use/certificates]]: گواهی‌هایی که اینباندهای TLS از آن‌ها استفاده می‌کنند
 - [[how/subscriptions]]: یک اشتراک چطور ساخته می‌شود
