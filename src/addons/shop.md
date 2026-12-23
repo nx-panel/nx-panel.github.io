@@ -226,32 +226,6 @@ is told as before. With Classic or Add nothing left is lost; with Fresh the
 days left are dropped. A wallet that is short is told, and the customer
 renews by hand once it is topped up.
 
-### When an automatic renewal runs {#auto-renew-timing}
-
-At the expiry, Classic and Add renew on the account's last day, so the
-service never stops. Fresh renews at the expiry itself, so no day is
-dropped: the account may be off for a few minutes, and for at most an hour
-if the panel's notice of the expiry is lost. A customer whose Fresh renewal
-is coming is not reminded to renew on the last day; one whose wallet is short
-of it is told so that day, while the service still runs.
-
-A customer's page under **Customers** shows each service's automatic
-renewal, off or with its product, and **Turn auto-renew off** stops it (a
-seller: for its own customers); the customer is told by the bot. Only the
-customer turns it on, since it spends their wallet. For the operator, the
-wallet's lines on the same page show the note given with each credit or
-payout.
-
-A renewal the panel refused, or never answered until Shop stopped trying, is
-not paid a second time while its money is still with its order: the customer is
-told the service expired. Refund the order, or use **Send again** on one the
-panel never answered. A renewal bought by hand more than seven days before the
-expiry does not count: the automatic renewal is made and charged at its time.
-After a refund, a renewal the customer had bought by hand
-is made by the automatic renewal within the hour, if the service expired less
-than a day ago. An automatic renewal that failed at its date is not tried again
-for that date: renew the service by hand.
-
 ## Account names {#account-names}
 
 Shop names the panel accounts it makes `shop-<order>-<3 characters>` until
@@ -273,12 +247,6 @@ holds your text and these values:
 suffix, asked of the panel before the account is made. Only letters, digits,
 `.`, `_` and `-` are kept. The form shows the name a sample customer would
 get. Accounts made before keep their names.
-
-On a customer's page, the pencil beside a service gives it the name the
-customer sees in the bot and the web app, in place of the panel's (a
-seller: for its own customers); empty shows the panel's name again. The
-panel is not changed, and a rename on the panel does not reach Shop. An
-agent's name for its own customer is this same name.
 
 ## Accounts from before Shop {#accounts-from-before-shop}
 
