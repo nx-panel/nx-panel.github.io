@@ -11,6 +11,10 @@ tags: [reference]
 
 ## 面板 {#panel}
 
+### 下一版本 — 尚未发布 {#panel-next}
+
+- **MASQUE 服务器现在也能用于基于 Xray 的应用。** 此前只有 sing-box 应用会得到 `masque-server` 的条目。现在，提供 HTTP/3 的服务器也出现在 Xray JSON 配置中，`masque://` 链接会随其他分享链接一起下发，并显示在订阅页面上。应用需要 Xray 26.9.30 或以上，例如 v2rayNG 2.4；Throne 也能读取该链接。这种链接没有标准，因此请先用您的应用试一下（[[protocols/ikev2-sstp#masque]]）。
+
 ### v0.4.0 — 2026 年 12 月 23 日 {#panel-v0-4-0}
 
 通过更新按钮安装（[[use/panel-update]]），与节点 v0.4.0 一同发布。请先备份，先更新面板，再更新节点。仍在 v0.3 的节点在此版本中继续工作：面板会按它能读懂的形式发送配置。如需退回 v0.3，请恢复该备份：旧面板读不懂已移动的 WARP 条目。
@@ -418,6 +422,7 @@ tailnet 报告。如果某个模板的路由规则设置了 `fallback_delay`，�
 | Notifier v0.3.0 | 2026 年 10 月 9 日 | |
 | Notifier v0.2.0 | 2026 年 10 月 4 日 | |
 | Notifier v0.1.0 | 2026 年 10 月 4 日 | 首个版本 |
+| nx-migrate 下一版本 | 尚未发布 | 3x-ui、x-ui 或 PasarGuard 的 MASQUE 服务器会变成 NX 端点并保留其用户；此前它被列为 NX 没有的内容（[[start/migrate]]） |
 | nx-migrate v0.1.5 | 2026 年 12 月 15 日 | 软件包更新和小修复（[[start/migrate]]） |
 | nx-migrate v0.1.4 | 2026 年 12 月 11 日 | 用户按其在旧面板中的 id 顺序创建（Marzban：按其 API 列出的顺序），并保留在旧面板中的创建日期（除 Hiddify 以及不记录该日期的较旧版本 3x-ui 和 x-ui 外的所有面板）；Marzban 或 PasarGuard 中不带时区的日期不再导致用户列表读取中断；向导自带波斯语字体；Go 1.27.5 及安全修复（[[start/migrate]]） |
 | nx-migrate v0.1.3 | 2026 年 11 月 25 日 | 软件包更新和 linter 发现的小修复（[[start/migrate]]） |

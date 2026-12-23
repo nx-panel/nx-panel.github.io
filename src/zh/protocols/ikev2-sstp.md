@@ -1,6 +1,6 @@
 ---
 title: "IKEv2、SSTP 和 MASQUE"
-description: "为 Windows、macOS、iOS 和 Android 内置的 VPN 客户端提供 IKEv2，为无需安装应用的 Windows 提供 SSTP，为 sing-box 应用提供 MASQUE。"
+description: "为 Windows、macOS、iOS 和 Android 内置的 VPN 客户端提供 IKEv2，为无需安装应用的 Windows 提供 SSTP，为 sing-box 应用和基于 Xray 的应用提供 MASQUE。"
 order: 12.5
 tags: [protocols, certificates]
 ---
@@ -13,7 +13,7 @@ tags: [protocols, certificates]
 | --- | --- | --- | --- |
 | `ikev2-server` | Windows、macOS 和 iOS 内置的 VPN 客户端；Android 上的 strongSwan；sing-box 应用 1.15 及以上 | UDP 500 和 4500，可选 TCP | `.mobileconfig`、`.sswan`、`.ps1` |
 | `sstp-server` | 无需应用的 Windows；sing-box 应用 1.15 及以上 | TCP，443 上的 TLS | `.ps1` |
-| `masque-server` | sing-box 应用 1.15 及以上 | UDP（HTTP/3）或 TCP（HTTP/1.1），带 TLS | 无：订阅条目 |
+| `masque-server` | sing-box 应用 1.15 及以上；通过 HTTP/3 时还有基于 Xray 的应用（如 v2rayNG 2.4 及以上）和 Throne | UDP（HTTP/3）或 TCP（HTTP/1.1），带 TLS | 无：订阅条目或分享链接 |
 
 ::: warning 容易被识别
 IKEv2 就是 IPsec，过滤器一眼就能认出，许多网络会封锁它。SSTP 藏在 443 端口的 TLS 里，但它的握手广为人知。请把它们用于只允许办公 VPN 的网络和无法安装应用的设备，并与 [[protocols]] 中的协议一起提供，而不是替代它们。
@@ -76,11 +76,13 @@ macOS、iOS 和 Android 没有自带的 SSTP 客户端。sing-box 应用 1.15 �
 
 ## MASQUE {#masque}
 
-`masque-server` 把隧道放在 HTTP/3 或基于 TCP 的 HTTP/1.1 中传输，因此在网络上看起来像通过 TLS 访问网站。字段有 **Listen port** 和 **Client IP pool (CIDR)**，高级字段有 **HTTP versions**（1 和 2 基于 TCP，3 基于 QUIC；留空为三者全部）、**URI template path**、**Advertised routes**、**MTU** 和 **UDP timeout**。没有客户端能通过 HTTP/2 连接，因此面板会拒绝仅含版本 2 的服务器：请加上 1 或 3。只有 sing-box 应用 1.15 及以上能读取它。
+`masque-server` 把隧道放在 HTTP/3 或基于 TCP 的 HTTP/1.1 中传输，因此在网络上看起来像通过 TLS 访问网站。字段有 **Listen port** 和 **Client IP pool (CIDR)**，高级字段有 **HTTP versions**（1 和 2 基于 TCP，3 基于 QUIC；留空为三者全部）、**URI template path**、**Advertised routes**、**MTU** 和 **UDP timeout**。没有客户端能通过 HTTP/2 连接，因此面板会拒绝仅含版本 2 的服务器：请加上 1 或 3。
+
+sing-box 应用 1.15 及以上通过这两种版本都能读取它。基于 Xray 的应用需要其 26.9.30 或以上版本，以及提供 HTTP/3 的服务器：它们从 Xray JSON 配置和 `masque://` 链接中得到它。这种链接没有标准；面板按 v2rayNG（2.4 及以上）和 Throne 能读取的形式生成。不认识它的应用会跳过这一行或对它报错，因此请先用您的应用试一下。只提供版本 1 的服务器、名称中含冒号的账户，以及路径中含有 `{target}` 和 `{ipproto}` 以外变量的服务器，对这些应用没有条目。
 
 ## 应用 {#apps}
 
-这三者的订阅条目只发给声明版本为 1.15 或以上的 sing-box 应用（[[use/subscriptions#app-versions]]）；较旧应用的配置会略过它们并保留其余内容。Clash 应用、Xray 客户端和分享链接不会得到它们的条目。
+在 sing-box 应用中，这三者的订阅条目只发给声明版本为 1.15 或以上的应用（[[use/subscriptions#app-versions]]）；较旧应用的配置会略过它们并保留其余内容。基于 Xray 的应用和分享链接包含 [MASQUE](#masque)，但不包含 IKEv2 和 SSTP。Clash 应用不会得到其中任何一个的条目。
 
 ## 相关页面 {#related}
 

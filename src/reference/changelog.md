@@ -14,6 +14,15 @@ and [the node](https://github.com/nx-panel/node/releases).
 
 ## Panel
 
+### Next version — not released yet {#panel-next}
+
+- **A MASQUE server reaches Xray-based apps.** Until now only sing-box apps got
+  an entry for a `masque-server`. One that serves HTTP/3 is now in the Xray JSON
+  profile too, and a `masque://` link goes with the share links and onto the
+  subscription page. The app needs Xray 26.9.30 or later, such as v2rayNG 2.4;
+  Throne reads the link as well. No standard defines the link, so try your app
+  first ([[protocols/ikev2-sstp#masque]]).
+
 ### v0.4.0 — 23 December 2026 {#panel-v0-4-0}
 
 Installs from the update button ([[use/panel-update]]). Node v0.4.0 comes with
@@ -784,6 +793,7 @@ updated from the panel ([[start/add-node]]).
 | Notifier v0.3.0 | 9 October 2026 | |
 | Notifier v0.2.0 | 4 October 2026 | |
 | Notifier v0.1.0 | 4 October 2026 | First release |
+| nx-migrate, next version | not released yet | A MASQUE server of 3x-ui, x-ui or PasarGuard becomes an NX endpoint and keeps its users; before, it was listed as something NX does not have ([[start/migrate]]) |
 | nx-migrate v0.1.5 | 15 December 2026 | Package updates and small fixes ([[start/migrate]]) |
 | nx-migrate v0.1.4 | 11 December 2026 | Users are created in the order of their ids in the old panel (Marzban: the order its API lists them) and keep the date they were created there (every panel except Hiddify, and older 3x-ui and x-ui versions that record none); a Marzban or PasarGuard date written without a time zone no longer stops the user list from being read; the wizard ships its own Persian font; Go 1.27.5 with security fixes ([[start/migrate]]) |
 | nx-migrate v0.1.3 | 25 November 2026 | Package updates and small fixes found by a linter ([[start/migrate]]) |

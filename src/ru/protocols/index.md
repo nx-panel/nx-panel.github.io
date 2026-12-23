@@ -98,7 +98,7 @@ WireGuard, OpenVPN, OpenConnect, IKEv2, SSTP и MASQUE — это [[~endpoint|э
 | OpenConnect | сервер и данные для входа | нет | да | нет |
 | IKEv2 | файл `.mobileconfig`, `.sswan` или `.ps1` | нет | да, 1.15 и новее | нет |
 | SSTP | файл `.ps1` | нет | да, 1.15 и новее | нет |
-| MASQUE | нет | нет | да, 1.15 и новее | нет |
+| MASQUE | да (`masque://`), если сервер отдаёт HTTP/3 | нет | да, 1.15 и новее | да, если сервер отдаёт HTTP/3 |
 
 Для VLESS, VMess и Trojan значение имеет и транспорт:
 

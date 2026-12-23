@@ -8,7 +8,7 @@ tags: [protocols]
 
 # 端点
 
-[[~endpoint|端点]]是同时作为入口和出口的接口。WireGuard、OpenVPN、OpenConnect、IKEv2、SSTP 和 MASQUE 都是端点。用户用该协议的专用应用连接，IKEv2 和 SSTP 则用系统内置的 VPN 客户端；面板为每个用户提供一个可导入的配置文件。MASQUE 没有文件：sing-box 应用从[[~subscription|订阅]]中读取它。端点位于**核心配置 → 端点**，和入站一样通过[[templates|模板]]到达节点。
+[[~endpoint|端点]]是同时作为入口和出口的接口。WireGuard、OpenVPN、OpenConnect、IKEv2、SSTP 和 MASQUE 都是端点。用户用该协议的专用应用连接，IKEv2 和 SSTP 则用系统内置的 VPN 客户端；面板为每个用户提供一个可导入的配置文件。MASQUE 没有文件：sing-box 应用和基于 Xray 的应用从[[~subscription|订阅]]中读取它。端点位于**核心配置 → 端点**，和入站一样通过[[templates|模板]]到达节点。
 
 <NxShot page="endpoints" alt="端点页面：端点标签和类型的列表，显示每个端点的监听地址和客户端地址池" />
 
@@ -80,7 +80,7 @@ v2rayN、v2rayNG 等 Xray 应用可以在 WireGuard 隧道的第一个数据包�
 
 ## IKEv2、SSTP 和 MASQUE {#ikev2-sstp-masque}
 
-`ikev2-server` 服务于 Windows、macOS、iOS 和 Android 内置的 VPN 客户端，`sstp-server` 服务于无需应用的 Windows，`masque-server` 服务于 sing-box 应用 1.15 及以上。它们像 OpenVPN 服务器一样让用户登录，以同样方式获取证书，用户的变化无需断开其他人即可到达它们。需要面板和节点 v0.4.0。字段、面板生成的文件以及用户如何设置，见 [[protocols/ikev2-sstp]]。
+`ikev2-server` 服务于 Windows、macOS、iOS 和 Android 内置的 VPN 客户端，`sstp-server` 服务于无需应用的 Windows，`masque-server` 服务于 sing-box 应用 1.15 及以上和基于 Xray 的应用。它们像 OpenVPN 服务器一样让用户登录，以同样方式获取证书，用户的变化无需断开其他人即可到达它们。需要面板和节点 v0.4.0。字段、面板生成的文件以及用户如何设置，见 [[protocols/ikev2-sstp]]。
 
 ## 向外连接 {#connecting-out}
 
