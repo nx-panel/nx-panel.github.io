@@ -32,7 +32,7 @@ NaiveProxy 以 HTTP/2 上的 HTTPS 请求承载流量，就像浏览器与 Web �
 ## 谨慎选择证书 {#choose-the-certificate-with-care}
 
 ::: warning 长期有效的自签名证书会被拒绝
-sing-box 应用中的 naive 客户端遵循浏览器关于证书有效期的规则，即使是被告知要信任的证书也一样。有效期超过约 200 天的自签名证书会因 "cert validity too long" 而失败，2027 年 3 月起这一上限降为 100 天。面板自己的自签名证书（包括自签名的节点证书）有效期为一年。
+sing-box 应用中的 naive 客户端遵循浏览器关于证书有效期的规则，即使是被告知要信任的证书也一样。有效期超过约 200 天的自签名证书会因 "cert validity too long" 而失败，2027 年 3 月起这一上限降为 100 天。面板自己的自签名证书（包括自签名的节点证书）有效期为一年。为 naive 入站提供这种证书的节点会在其警告中列出它（[[use/nodes#errors-and-warnings]]）。
 :::
 
 请改为给 naive 入站使用以下证书之一：

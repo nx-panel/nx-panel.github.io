@@ -60,9 +60,9 @@ them, and three ways to connect:
   official WireGuard apps.
 - **An entry in their subscription** for Clash apps, sing-box apps and
   Xray-based apps.
-- The node's [[~link-address|link address]] as the server. A `.conf` is saved
-  once and cannot list alternatives, so it always uses the node's first
-  address.
+- The node's [[~link-address|link address]] as the server. A `.conf` names one
+  address, so a node with several link addresses gives a file and an entry for
+  each.
 
 Accounting, quotas, speed and address limits apply per user, exactly as on any
 inbound.

@@ -255,6 +255,8 @@ change, once per crossing and once more on recovery:
 | `node.disconnected`, `node.connected` | a node stops or starts answering |
 | `node.disk_high`, `node.disk_recovered` | disk use crosses the threshold, 90% by default; recovered five points below it |
 | `node.memory_high`, `node.memory_recovered` | the same for memory |
+| `node.cpu_high`, `node.cpu_recovered` | the CPU's five-minute average stays over the threshold, 90% by default, for 5 minutes by default; recovered five points below it |
+| `panel.disk_high`, `panel.memory_high`, `panel.cpu_high` | the same three for the panel's own server, with the same thresholds, each with its `*_recovered` |
 | `node.rejections_high` | refusals through one block outbound pass a rate per hour, 100 by default |
 | `node.limit_reached` | a node's periodic traffic limit switched it off |
 

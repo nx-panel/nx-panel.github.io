@@ -24,9 +24,17 @@ tags: [protocols]
 | `wireguard` | 是，有监听端口时 | 是，没有监听端口时 |
 | `openvpn-server` | 是 | |
 | `openconnect-server` | 是 | |
+| `ikev2-server` | 是（[IKEv2、SSTP 和 MASQUE](#ikev2-sstp-masque)） | |
+| `sstp-server` | 是 | |
+| `masque-server` | 是 | |
 | `openvpn-client` | | 是 |
 | `openconnect` | | 是 |
+| `ikev2-client` | | 是，连接到 IKEv2/IPsec 服务器（[[protocols/ikev2-sstp#connecting-out]]） |
+| `sstp-client` | | 是，连接到 SSTP 服务器 |
 | `tailscale` | | 加入 Tailscale 网络 |
+| `masque-client` | | 不填服务器时为 Cloudflare WARP（[WARP](#warp)）；填了服务器时为连接到其他节点的 `masque-server` 或任意 MASQUE 服务器的 MASQUE 客户端 |
+
+在路由要求填写标签的地方，客户端端点出现在出站之中（最终出站、规则的出站、detour），服务器端点出现在入站之中（规则的入站匹配）；WireGuard 和 Tailscale 两处都有。
 
 **客户端地址**列显示用户隧道地址所取自的地址池。
 
@@ -70,6 +78,10 @@ v2rayN、v2rayNG 等 Xray 应用可以在 WireGuard 隧道的第一个数据包�
 
 选项和客户端应用见 [[protocols/openvpn]]。
 
+## IKEv2、SSTP 和 MASQUE {#ikev2-sstp-masque}
+
+`ikev2-server` 服务于 Windows、macOS、iOS 和 Android 内置的 VPN 客户端，`sstp-server` 服务于无需应用的 Windows，`masque-server` 服务于 sing-box 应用 1.15 及以上。它们像 OpenVPN 服务器一样让用户登录，以同样方式获取证书，用户的变化无需断开其他人即可到达它们。需要面板和节点 v0.4.0。字段、面板生成的文件以及用户如何设置，见 [[protocols/ikev2-sstp]]。
+
 ## 向外连接 {#connecting-out}
 
 `openvpn-client` 端点列出它的**服务器**，按顺序（或随机）尝试，直到有一个响应；每个都有自己的端口和网络。拖动服务器的手柄即可调整顺序。在 `tls` 模式下，它需要用户名和密码、服务器的 CA 证书，以及在**控制通道保护**中填写服务器运营者提供的密钥。在 `static_key` 模式下，它需要静态密钥、加密算法和隧道地址。压缩只为不开启就无法连接的旧服务器提供，并带有警告：在加密隧道上它会泄露所传输的内容。
@@ -78,11 +90,30 @@ v2rayN、v2rayNG 等 Xray 应用可以在 WireGuard 隧道的第一个数据包�
 
 节点也不会为端点运行任何程序。在 JSON 中指定 Cisco Secure Desktop、GlobalProtect HIP 或 Pulse TNCC 包装程序（带 `wrapper_path` 的 `csd`、`hip` 或 `tncc`）的端点在保存时会被拒绝；此前已保存的端点在发往节点时会去掉该路径。坚持要求此类检查的服务器无法从节点连接。
 
+## Cloudflare WARP {#warp}
+
+WARP 端点让流量经 Cloudflare 的网络出去，目标看到的是 Cloudflare 的地址而不是节点的地址。适用于拒绝你服务器地址的网站。在面板和节点 v0.4.0 之前，WARP 是一个出站（类型 `masque`）；更新面板会把每个 WARP 出站连同其标签、设置和模板一起移到这里（[[reference/changelog]]）。WARP 端点的类型是 `masque-client`，不填服务器；同一类型填写了 **Server** 时，就是连接该服务器的普通 MASQUE 客户端。
+
+1. 打开**核心配置 → 端点**，点击**从预设添加**。
+2. 选择 **Cloudflare WARP**。普通表单会打开，类型 `masque-client`、标签 `warp` 已填好。**Server** 和配置文件字段留空；唯一的例外是 WARP+ 密钥（[WARP+](#warp-plus)）。
+3. 点击**保存**，在某个模板的**端点**中选中它，并自己编写把流量发往 `warp` 的路由规则。预设不会添加任何规则。
+
+无需创建账号。每个节点首次启动时会自行向 Cloudflare 注册自己的 WARP 设备并保存下来，所以任何两个节点都不会共用一个账号。首次注册时节点需要能访问 Cloudflare 的 API；如果不能，把 **Profile detour** 设为一个能访问它的出站。**HTTP/2 mode** 通过 TCP 连接 Cloudflare，适用于封锁 QUIC 的网络。
+
+手动填写的配置文件（其 ID 和令牌）指定的是同一台 WARP 设备，节点会注册到这台设备上。在由两个或更多已启用节点运行的模板中，这些节点会共用这台设备，而设备只保留最后一个节点的密钥：只有一个节点能保持隧道，其余节点无法再连接。面板会保存这样的模板，但会给出警告：它在模板页面的行会显示 **请检查**，编辑器中会指出是哪个端点（[[templates#checked-on-save]]）。请改为将配置文件留空并填写 WARP+ 密钥，或为每个节点使用单独的模板。WARP 密钥字段没有生成按钮：在这里随意生成的值永远不对。
+
+### WARP+ {#warp-plus}
+
+WARP+ 密钥让节点改用 Cloudflare 的付费 WARP。把它粘贴到端点表单的 **WARP+ licence key** 中并保存。每个节点会把密钥绑定到它已有的 WARP 设备上，不会注册新设备。
+
+- 每个节点都是一台独立的设备，而一个密钥只覆盖少数几台设备（撰写本文时为五台）。超出后 Cloudflare 会拒绝该密钥，节点继续使用免费 WARP，原因写在节点日志中。
+- 清空该字段不会让节点回到免费 WARP；**Recreate profile** 才会，并在每个节点上注册一台新设备。
+
 ## 导入端点 {#import}
 
 **添加** 旁边的 **⋯** 按钮（**操作**）会打开导入菜单：
 
-- **从配置文件导入**：WireGuard 的 `.conf` 或 OpenVPN 的 `.ovpn` 会变成一个向外连接的端点。密钥和证书必须写在文件内。需要登录的配置文件，在同一个对话框中填写用户名和密码。
+- **从配置文件导入**：WireGuard 的 `.conf`、OpenVPN 的 `.ovpn`、IKEv2 描述文件（strongSwan 的 `.sswan` 或 Apple 的 `.mobileconfig`），或创建 SSTP / IKEv2 连接的 Windows `.ps1` 脚本，会变成一个向外连接的端点。密钥和证书必须写在文件内。文件中没有用户名和密码时（需要登录的配置文件、没有密码的 `.sswan`），在同一个对话框中填写。使用证书登录的 IKEv2 描述文件不被接受。
 - **从 NordVPN 导入**：Nord Account 中的访问令牌（NordVPN，然后 Manual setup），或 NordLynx 私钥本身。选择 **国家**，再从 NordVPN 的实时列表中选择服务器，列表显示城市和负载；一次转换最多 200 台。
 - **从 PIA 导入**：PIA 用户名和密码，再从 PIA 的实时地区列表中选择服务器。每转换一台服务器，都会在 PIA 注册一个新密钥。
 
@@ -98,20 +129,24 @@ NordVPN 和 PIA 的服务器会变成 WireGuard 端点。点击 **转换** 后�
 
 ## 应用配置文件 {#app-config-files}
 
-WireGuard、OpenVPN 和 OpenConnect 用户导入的是文件，而不是链接。面板为每个用户在每个端点和节点上生成一个文件：
+WireGuard、OpenVPN、OpenConnect、IKEv2 和 SSTP 用户导入的是文件，而不是链接。面板为每个用户在每个端点、节点和节点地址上生成一个文件：
 
 | 端点 | 文件 | 包含内容 |
 | --- | --- | --- |
 | WireGuard | `.conf` | 用户自己的私钥和地址，以及服务器的公钥和地址 |
 | OpenVPN | `.ovpn` | 内嵌的服务器证书、用户名和密码，以及启用控制通道保护时的密钥（服务器共用的那一个密钥；使用 `tls_crypt_v2` 时为用户自己的密钥） |
 | OpenConnect | `.txt` | 服务器地址以及用户名和密码 |
+| IKEv2 | `.mobileconfig`（Apple）、`.sswan`（Android 上的 strongSwan）、`.ps1`（Windows） | 服务器地址、用户名和密码，以及需要信任的自签名证书；端口不是 500 和 4500 时不生成文件（[[protocols/ikev2-sstp#ikev2]]） |
+| SSTP | `.ps1`（Windows） | 同上，用于 Windows 内置的 SSTP 客户端（[[protocols/ikev2-sstp#sstp]]） |
 
 用户可以在两个地方找到这些文件：
 
-- 在他们的[[~subscription-page|订阅页面]]上，每个文件都附有二维码、文本和下载按钮。
-- 你可以从用户所在行分发：**二维码 / 链接**会打开**客户端应用**，每个文件都有**保存文件**和二维码。文件太大无法生成二维码时，只提供文本和下载。
+- 在他们的[[~subscription-page|订阅页面]]上按协议分组，每个文件都有文本、复制按钮和下载按钮。WireGuard 文件还附有二维码，供 WireGuard 应用扫描；其他协议的应用不扫描二维码，所以它们的文件以表格列出。IKEv2 文件按系统选择，默认打开用户自己的系统。
+- 你可以从用户所在行分发：**二维码 / 链接**会打开**客户端应用**，每个文件都有**保存文件**，WireGuard 文件还有二维码。
 
-配置文件只写入一个地址。它使用节点的第一个链接地址，即主地址，因此调整节点链接地址的顺序会改变用户之后下载的文件。用户已经保存的文件仍是旧地址；请给他们发送新文件。见 [[nodes]]。
+MikroTik 路由器也从这些文件中取值（[[protocols/mikrotik]]）。
+
+配置文件只写入一个地址，因此节点的每个链接地址各有一个文件（[[nodes#link-addresses]]）。第一个地址上的文件保留原名；其他地址上的文件在名称后加上该地址的标签，或地址本身。用户已经保存的文件仍是其中写的地址；更改地址后，请给他们发送新文件。
 
 ## 只给一个节点的端点 {#per-node-endpoints}
 
@@ -123,7 +158,7 @@ WireGuard、OpenVPN 和 OpenConnect 用户导入的是文件，而不是链接�
 
 ## 相关页面 {#related}
 
-- [[protocols/wireguard]]、[[protocols/openvpn]]：协议详情。
+- [[protocols/wireguard]]、[[protocols/openvpn]]、[[protocols/ikev2-sstp]]：协议详情。
 - [[templates]]：端点如何到达节点和用户。
 - [[use/certificates]]：OpenVPN 和 OpenConnect 的证书。
 - [[use/subscriptions]]：提供这些文件的订阅页面。

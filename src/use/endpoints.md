@@ -31,9 +31,20 @@ An endpoint does one of two jobs, and the listen port decides which:
 | `wireguard` | yes, with a listen port | yes, without one |
 | `openvpn-server` | yes | |
 | `openconnect-server` | yes | |
+| `ikev2-server` | yes ([IKEv2, SSTP and MASQUE](#ikev2-sstp-masque)) | |
+| `sstp-server` | yes | |
+| `masque-server` | yes | |
 | `openvpn-client` | | yes |
 | `openconnect` | | yes |
+| `ikev2-client` | | yes, to an IKEv2/IPsec server ([[protocols/ikev2-sstp#connecting-out]]) |
+| `sstp-client` | | yes, to an SSTP server |
 | `tailscale` | | joins a Tailscale network |
+| `masque-client` | | Cloudflare WARP with no server ([WARP](#warp)); with one, a MASQUE client to another node's `masque-server` or any MASQUE server |
+
+Where routing asks for a tag, a client endpoint is offered among the
+outbounds (the final, a rule's outbound, a detour) and a server endpoint among
+the inbounds (a rule's inbound match); WireGuard and Tailscale are offered in
+both.
 
 The **Client addresses** column shows the address pool users draw their
 tunnel address from.
@@ -113,6 +124,16 @@ is.
 
 See [[protocols/openvpn]] for the options and for client apps.
 
+## IKEv2, SSTP and MASQUE {#ikev2-sstp-masque}
+
+An `ikev2-server` serves the VPN client built into Windows, macOS, iOS and
+Android, an `sstp-server` serves Windows with no app, and a `masque-server`
+serves sing-box apps 1.15 and later. They sign users in like the OpenVPN
+server, take a certificate the same way, and a change to the users reaches
+them without disconnecting anyone else. They need panel and node v0.4.0. See
+[[protocols/ikev2-sstp]] for their fields, the files the panel makes and how
+users set them up.
+
 ## Connecting out
 
 An `openvpn-client` endpoint lists its **Servers**, tried in order until one
@@ -135,14 +156,64 @@ Desktop, GlobalProtect HIP or Pulse TNCC wrapper in its JSON (`csd`, `hip` or
 stored with one before has the path left out on its way to the node. A server
 that insists on such a check cannot be reached from a node.
 
+## Cloudflare WARP {#warp}
+
+A WARP endpoint sends traffic out through Cloudflare's network, so the
+destination sees a Cloudflare address instead of the node's. It is useful for
+sites that refuse your server's address. WARP was an outbound (type `masque`)
+before panel and node v0.4.0; updating the panel moves every WARP outbound
+here with its tag, its settings and its templates ([[reference/changelog]]).
+A WARP endpoint is of type `masque-client` and names no server; the same type
+with a **Server** filled in is a plain MASQUE client to that server.
+
+1. Open **Core configs → Endpoints** and click **From a preset**.
+2. Pick **Cloudflare WARP**. The ordinary form opens with the type
+   `masque-client` and the tag `warp` filled in. Leave **Server** and the
+   profile fields empty; a WARP+ key is the one exception
+   ([WARP+](#warp-plus)).
+3. Click **Save**, select it in a template's **Endpoints**, and write the
+   routing rules that send traffic to `warp` yourself. The preset adds no
+   rules.
+
+There is no account to create. On its first start each node registers its own
+WARP device with Cloudflare and keeps it, so no two nodes share one. That first
+registration needs the node to reach Cloudflare's API. Where it cannot, set
+**Profile detour** to an outbound that can reach it. **HTTP/2 mode** connects
+to Cloudflare over TCP, for a network that blocks QUIC.
+
+A profile filled in by hand (its id and token) names one WARP device, which a
+node enrols on. On a template that two or more enabled nodes run, they would
+all share that device, and the device keeps only the last node's key: one
+node holds the tunnel and the others stop connecting. The panel saves such a
+template but warns of it: its row on the Templates page shows **Check**, and
+its editor names the endpoint ([[templates#checked-on-save]]). Leave the
+profile empty and use a WARP+ key instead, or put each node on a template of
+its own. The WARP key fields have no generate button: a made-up value is never
+right there.
+
+### WARP+ {#warp-plus}
+
+A WARP+ key moves the nodes onto Cloudflare's paid WARP. Paste it in **WARP+
+licence key** in the endpoint's form and save. Each node puts the key on the
+WARP device it already has; no new device is registered.
+
+- Every node is a device of its own, and a key covers only a few devices
+  (five at the time of writing). Past that, Cloudflare refuses the key and the
+  node stays on free WARP; the node's log says why.
+- Clearing the field does not take the nodes back to free WARP. **Recreate
+  profile** does, with a new device on each node.
+
 ## Importing endpoints {#import}
 
 The **⋯** button (**Operations**) beside **Add** opens the import menu:
 
-- **From a configuration file**: a WireGuard `.conf` or an OpenVPN `.ovpn`
-  becomes an endpoint that connects out. Keys and certificates must be inside
-  the file. A profile that asks for a sign-in takes its username and password
-  in the dialog.
+- **From a configuration file**: a WireGuard `.conf`, an OpenVPN `.ovpn`, an
+  IKEv2 profile (strongSwan `.sswan` or Apple `.mobileconfig`) or a Windows
+  `.ps1` that adds an SSTP or IKEv2 connection becomes an endpoint that
+  connects out. Keys and certificates must be inside the file. A file without
+  the username and password (a profile that asks for a sign-in, a `.sswan`
+  without its password) takes them in the dialog. An IKEv2 profile that signs
+  in with a certificate is not taken.
 - **From NordVPN**: an access token from your Nord Account (NordVPN, then
   Manual setup), or the NordLynx private key itself. Pick a **Country**, then
   servers from NordVPN's live list, with their city and load; one conversion
@@ -183,27 +254,37 @@ tailnet addresses and how it reaches each peer.
 
 ## App config files
 
-WireGuard, OpenVPN and OpenConnect users import a file rather than a link. The
-panel builds one per user, per endpoint and node:
+WireGuard, OpenVPN, OpenConnect, IKEv2 and SSTP users import a file rather
+than a link. The
+panel builds one per user, per endpoint, node and node address:
 
 | Endpoint | File | What it carries |
 | --- | --- | --- |
 | WireGuard | `.conf` | The user's own private key and address, and the server's public key and address |
 | OpenVPN | `.ovpn` | The server's certificate, the user's name and password and, with control channel protection, its key — the server's one shared key, or with `tls_crypt_v2` the user's own — inline |
 | OpenConnect | `.txt` | The server address and the user's name and password |
+| IKEv2 | `.mobileconfig` (Apple), `.sswan` (strongSwan on Android), `.ps1` (Windows) | The server address, the user's name and password, and a self-signed certificate to trust; none when the ports are not 500 and 4500 ([[protocols/ikev2-sstp#ikev2]]) |
+| SSTP | `.ps1` (Windows) | The same, for the SSTP client built into Windows ([[protocols/ikev2-sstp#sstp]]) |
 
 Users find these files in two places:
 
-- On their [[~subscription-page|subscription page]], each with a QR code, the
-  text, and a download button.
+- On their [[~subscription-page|subscription page]], grouped by protocol,
+  each with the text, a copy button and a download button. WireGuard files
+  also carry a QR code, which the WireGuard apps scan; the other protocols'
+  apps scan none, so their files are a table. The IKEv2 files sit behind a
+  choice of system, opened on the user's own.
 - You can give them out from the user's row: **QR / Links** opens
-  **Client apps**, with **Save file** and a QR code for each. A file too large
-  for a QR code is offered as text and download only.
+  **Client apps**, with **Save file** for each, and a QR code for the WireGuard
+  ones.
 
-A config file names one address. It uses the node's first link address, the
-primary, so reordering a node's link addresses changes the files users
-download afterwards. Files users already saved keep the old address; send them
-a new one. See [[nodes]].
+A MikroTik router takes its values from these files too
+([[protocols/mikrotik]]).
+
+A config file names one address, so there is one file for each of the node's
+link addresses ([[nodes#link-addresses]]). The file on the first address keeps
+its name; a file on another address has that address's label, or the address
+itself, after it. Files users already saved keep the address they name; when
+you change an address, send them a new one.
 
 ## An endpoint for one node only {#per-node-endpoints}
 
@@ -221,7 +302,8 @@ and lists those references.
 
 ## Related
 
-- [[protocols/wireguard]], [[protocols/openvpn]]: protocol details.
+- [[protocols/wireguard]], [[protocols/openvpn]], [[protocols/ikev2-sstp]]:
+  protocol details.
 - [[templates]]: how endpoints reach nodes and users.
 - [[use/certificates]]: certificates for OpenVPN and OpenConnect.
 - [[use/subscriptions]]: the subscription page that offers the files.

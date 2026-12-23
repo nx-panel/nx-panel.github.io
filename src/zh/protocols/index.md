@@ -38,10 +38,13 @@ tags: [protocols]
 | WireGuard（端点） | UDP | WireGuard 自带 | 不可以 | [[protocols/wireguard]] |
 | OpenVPN（端点） | UDP 或 TCP | TLS（证书） | 不可以 | [[protocols/openvpn]] |
 | OpenConnect（端点） | TCP 和 UDP | TLS（证书） | 不可以 | [[protocols/openvpn]] |
+| IKEv2（端点） | UDP 500 和 4500 | IPsec，带证书 | 不可以 | [[protocols/ikev2-sstp]] |
+| SSTP（端点） | TCP | TLS（证书） | 不可以 | [[protocols/ikev2-sstp]] |
+| MASQUE（端点） | UDP（HTTP/3）或 TCP（HTTP/1.1） | TLS（证书） | 不可以 | [[protocols/ikev2-sstp]] |
 
 VLESS、VMess 和 Trojan 需要选择传输：`tcp (none)`、`ws`、`grpc`、`http`（HTTP/2）、`httpupgrade`、`quic`、`xhttp` 或 `mkcp`。其他协议都没有传输。CDN 能承载其中 HTTP 形态的几种：`ws`、`grpc`、`http`、`httpupgrade` 和 `xhttp`。
 
-WireGuard、OpenVPN 和 OpenConnect 是[[~endpoint|端点]]，在 [[use/endpoints]] 中创建。它们与入站一样送达用户。表单中还列出的本地类型（`tun`、`redirect`、`tproxy`、`direct`）不是给客户用的；参见 [[protocols/more]]。
+WireGuard、OpenVPN、OpenConnect、IKEv2、SSTP 和 MASQUE 是[[~endpoint|端点]]，在 [[use/endpoints]] 中创建。它们与入站一样送达用户。表单中还列出的本地类型（`tun`、`redirect`、`tproxy`、`direct`）不是给客户用的；参见 [[protocols/more]]。
 
 ## 哪些应用读取什么 {#which-apps-read-what}
 
@@ -88,10 +91,6 @@ WireGuard、OpenVPN 和 OpenConnect 是[[~endpoint|端点]]，在 [[use/endpoint
 | `mkcp` | 否 | 否 | 是 | 否 |
 
 分享链接可以携带所有传输；某个应用能否拨通，取决于应用本身。
-
-::: tip 告诉用户关闭 Mux
-Xray 客户端有一个 **Mux** 开关。打开后连接会失败，而应用里没有任何提示说明原因。[[~subscription-page|订阅页面]]会提醒这一点；请在你自己的设置说明中再强调一次。参见 [[use/subscriptions]]。
-:::
 
 ## 如何选择 {#how-to-choose}
 

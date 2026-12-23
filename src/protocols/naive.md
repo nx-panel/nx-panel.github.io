@@ -43,7 +43,8 @@ lifetime, even for a certificate it was told to trust. A self-signed
 certificate valid for longer than about 200 days fails with "cert validity too
 long", and that limit drops to 100 days in March 2027. The panel's own
 self-signed certificates, including the node certificate when it is
-self-signed, last a year.
+self-signed, last a year. A node serving a naive inbound such a certificate
+names it among its warnings ([[use/nodes#errors-and-warnings]]).
 :::
 
 Serve a naive inbound one of these instead:

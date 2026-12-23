@@ -148,9 +148,11 @@ def verify(secret: bytes, header: str, body: bytes, max_skew: int = 300) -> bool
 | `node.disk_recovered` | `nodes:read` | 回落到阈值以下至少五个百分点。 | 主机字段 |
 | `node.memory_high` | `nodes:read` | 节点内存越过了 **内存占用** 阈值（默认 90 %）。每次越过触发一次。 | 主机字段 |
 | `node.memory_recovered` | `nodes:read` | 回落到阈值以下至少五个百分点。 | 主机字段 |
+| `node.cpu_high` | `nodes:read` | 节点 CPU 在 **CPU 超过阈值持续** 时间内（默认 5 分钟）一直不低于 **CPU 占用**（默认 90 %）。每次读数是一个五分钟间隔的平均值，因此短暂峰值不会触发。`minutes` 是已超过阈值的时长。每次越过触发一次。 | CPU 字段 |
+| `node.cpu_recovered` | `nodes:read` | CPU 在一个间隔内的平均值回落到阈值以下至少五个百分点。 | CPU 字段 |
 | `node.rejections_high` | `nodes:read` | 一小时内节点通过某个拦截出站拒绝的连接数超过了 **每小时被拒绝的连接数**（默认 100）。`outbound` 是该出站的标签；`window` 为 `1h`。每次越过触发一次。 | `nodeId`、`name`、`outbound`、`count`、`threshold`、`window` |
 
-主机字段为 `nodeId`、`name`、`resource`（`disk` 或 `memory`）、`usedPercent`、`threshold`、`used` 和 `total`（字节）。磁盘和内存每五分钟读取一次。
+主机字段为 `nodeId`、`name`、`resource`（`disk` 或 `memory`）、`usedPercent`、`threshold`、`used` 和 `total`（字节）。磁盘和内存每五分钟读取一次。CPU 字段为 `nodeId`、`name`、`resource`（`cpu`）、`usedPercent`、`threshold`，以及 `node.cpu_high` 中的 `minutes`。v0.4.0 之前的节点不上报 CPU，不会产生 CPU 告警。
 
 ## admin.* {#admin}
 
@@ -170,6 +172,12 @@ def verify(secret: bytes, header: str, body: bytes, max_skew: int = 300) -> bool
 | `panel.started` | `stats:read` | 面板启动。`restored` 表示启动过程中应用了还原。 | `version`、`listen`、`restored` |
 | `panel.stopping` | `stats:read` | 面板正在正常关闭，包括重启。一个 `panel.started` 之前没有 `panel.stopping`，说明面板意外停止。 | `version` |
 | `panel.crashed` | `stats:read` | 处理请求时捕获到内部错误；面板仍在运行。每个路由和消息每五分钟最多一次。 | `method`、`path`、`error`、`version` |
+| `panel.disk_high` | `stats:read` | 面板自身服务器的根文件系统越过了 **磁盘占用** 阈值。每次越过触发一次。 | 面板主机字段 |
+| `panel.disk_recovered` | `stats:read` | 回落到阈值以下至少五个百分点。 | 面板主机字段 |
+| `panel.memory_high` | `stats:read` | 面板自身服务器的内存越过了 **内存占用** 阈值。每次越过触发一次。 | 面板主机字段 |
+| `panel.memory_recovered` | `stats:read` | 回落到阈值以下至少五个百分点。 | 面板主机字段 |
+| `panel.cpu_high` | `stats:read` | 面板自身服务器的 CPU 在 **CPU 超过阈值持续** 时间内一直高于 **CPU 占用**，测量方式与 `node.cpu_high` 相同。 | 面板主机字段 |
+| `panel.cpu_recovered` | `stats:read` | 回落到阈值以下至少五个百分点。 | 面板主机字段 |
 | `panel.setup_completed` | `settings:read` | 设置向导完成，主管理员已存在。 | `username`、`restart` |
 | `panel.settings_changed` | `settings:read` | 修改了一项面板全局设置（地址、TLS、基础路径等）。从不携带设置的值。 | `setting`、`actor` |
 | `panel.restore_applied` | `users:read` | 在此面板上还原了一个备份。 | `superseded`、`tables`、`rows` |
@@ -191,6 +199,8 @@ def verify(secret: bytes, header: str, body: bytes, max_skew: int = 300) -> bool
 | `panel.addon_recovered` | `tokens:write` | 不健康的插件再次响应了健康检查路径。 | 插件字段 |
 | `panel.addon_update_waiting` | `tokens:write` | 某个已签名插件的新版本请求的权限超过其现有权限，正在等待批准。 | 插件字段、`version` |
 | `panel.ping` | 任意 | **发送测试事件** 发给某个订阅者的测试事件。 | `subscriberId`、`name`、`by` |
+
+面板主机字段为 `resource`（`disk`、`memory` 或 `cpu`）、`usedPercent` 和 `threshold`，磁盘和内存另有 `used` 与 `total`（字节），`panel.cpu_high` 另有 `minutes`。它们每五分钟读取一次，使用与节点相同的阈值。
 
 证书字段为 `kind`（`node` 或 `panel`）、`certificateId`、`nodeId`、`name` 和 `notAfter`。插件字段为 `addonId`、`slug`、`name` 和 `signed`。
 

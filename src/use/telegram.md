@@ -84,7 +84,8 @@ operators usually keep:
 | `user.quota_warning`, `user.expiring` | an account is close to its traffic or its date |
 | `user.disabled` | an account was switched off for traffic or date |
 | `node.disconnected`, `node.connected` | a node stopped or started answering |
-| `node.disk_high`, `node.memory_high` | a node's disk or memory crossed its threshold |
+| `node.disk_high`, `node.memory_high`, `node.cpu_high` | a node's disk, memory or CPU crossed its threshold |
+| `panel.disk_high`, `panel.memory_high`, `panel.cpu_high` | the same on the panel's own server |
 | `panel.backup_failed`, `panel.backup_upload_failed` | a backup or its upload failed |
 | `admin.login_new_ip` | an account logged in from a new address |
 

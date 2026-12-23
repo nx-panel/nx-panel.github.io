@@ -112,9 +112,11 @@ nc -vz 198.51.100.20 62050            # from the panel server
 
 ## Users cannot connect
 
-- **Mux is on.** In v2rayNG, v2rayN, Streisand and other Xray-based apps, the
-  **Mux** switch must be off. With it on, the connection fails with no useful
-  error. The subscription page warns about it under **Advanced**.
+- **Mux is on and the node is older than v0.4.0.** Such a node takes the
+  **Mux** switch of Xray-based apps (v2rayNG, v2rayN, Streisand) over VLESS
+  and VMess only; over Trojan, Shadowsocks, SOCKS or HTTP the connection fails
+  with no useful error. Update the node ([[start/update]]), or have the user
+  turn Mux off until then.
 - **The link names the wrong address.** Links use the node's address, or its
   **Link addresses** when you set some. A node added as `127.0.0.1` or by a
   private address needs its public address there. See [[use/nodes]].

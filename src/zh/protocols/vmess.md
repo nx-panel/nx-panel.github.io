@@ -33,7 +33,7 @@ VMess 是 VLESS 的前辈：每个用户一个 id，可选的传输和 TLS 模�
 
 ## Multiplex {#multiplex}
 
-**Multiplex** 选项卡允许在一个连接上承载多个连接的应用把它用于这个入站。sing-box 应用和 Clash 应用有这样的设置。它与 Xray 客户端中的 **Mux** 开关无关，后者必须保持关闭：打开后连接会失败，而应用里没有任何提示说明原因。
+**Multiplex** 选项卡允许在一个连接上承载多个连接的应用把它用于这个入站。sing-box 应用和 Clash 应用有这样的设置。Xray 客户端中的 **Mux** 开关是另一种协议，这里无需任何设置：节点在每个入站上都接受它（[[use/subscriptions#mux-in-xray-apps]]）。
 
 ## 客户端应用 {#client-apps}
 

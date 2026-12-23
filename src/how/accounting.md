@@ -129,6 +129,10 @@ addresses live only in memory; only the limits are stored. When the panel
 shows an account's current addresses, it reads the same merged view, and
 reading it never changes what the fleet enforces.
 
+On an `ikev2-server`, `sstp-server` or `masque-server` endpoint the address
+counted is the one the app connects from. On WireGuard, OpenVPN and
+OpenConnect it is the address the account holds inside the tunnel.
+
 ## The speed limit
 
 The **Speed limit** caps each direction of an account's traffic in Mbps, and

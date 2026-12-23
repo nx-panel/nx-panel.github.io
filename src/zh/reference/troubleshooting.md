@@ -71,7 +71,7 @@ nc -vz 198.51.100.20 62050            # from the panel server
 
 ## 用户无法连接 {#users-cannot-connect}
 
-- **Mux 处于开启状态。** 在 v2rayNG、v2rayN、Streisand 和其他基于 Xray 的应用中，**Mux** 开关必须关闭。开启时连接会失败，且没有有用的错误信息。订阅页面在 **高级** 下会对此给出提示。
+- **Mux 已开启而节点早于 v0.4.0。** 这样的节点只在 VLESS 和 VMess 上接受 Xray 应用（v2rayNG、v2rayN、Streisand）的 **Mux** 开关；在 Trojan、Shadowsocks、SOCKS 或 HTTP 上连接会失败，且没有有用的错误信息。请更新节点（[[start/update]]），或在此之前请用户关闭 Mux。
 - **链接中的地址不对。** 链接使用节点的地址，或者你设置了的 **链接地址**。以 `127.0.0.1` 或私有地址添加的节点，需要在那里填写公网地址。见 [[use/nodes]]。
 - **节点上的端口未开放。** 在节点服务器的防火墙中开放入站的端口。
 - **证书错误。** 启用了 TLS 但没有服务器名称的入站，会让应用用地址来校验证书，因此节点证书中必须包含该地址（包括 IPv6）。域名也必须在证书中。见 [[use/certificates]]。

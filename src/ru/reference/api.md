@@ -157,37 +157,6 @@ curl -s https://panel.example.com:28431/api/v1/users?limit=5 \
   подключения, а также `ca`, `issue_ca`, `host_key`, `host_key_path`,
   `host_key_algorithms` и `client_version`.
 
-### Аутбаунд MASQUE (`masque`) {#own-masque}
-
-| Ключ | В форме |
-|---|---|
-| `profile.id` | Profile ID |
-| `profile.auth_token` | Auth token |
-| `profile.license` | WARP+ licence key |
-| `profile.recreate` | Recreate profile |
-| `profile.detour` | Profile detour (outbound) |
-| `name` | Interface name |
-| `use_http2` | HTTP/2 mode |
-| `use_ipv6` | Use IPv6 |
-| `allowed_ips` | Allowed IPs |
-| `congestion_controller` | Congestion controller |
-| `cwnd` | CWND |
-| `tls.insecure` | Allow insecure TLS |
-| `system` | *только JSON* |
-| `udp_timeout` | *только JSON* |
-| `udp_keepalive_period` | *только JSON* |
-| `udp_initial_packet_size` | *только JSON* |
-| `reconnect_delay` | *только JSON* |
-| `tls.cipher_suites` | *только JSON* |
-| `tls.curve_preferences` | *только JSON* |
-| `tls.fragment` | *только JSON* |
-| `tls.fragment_fallback_delay` | *только JSON* |
-| `tls.record_fragment` | *только JSON* |
-| `tls.kernel_tx` | *только JSON* |
-| `tls.kernel_rx` | *только JSON* |
-
-- `profile.private_key` принимается и игнорируется: аутбаунд регистрирует собственный ключ.
-
 ### Эндпоинт сервера OpenConnect (`openconnect-server`) {#own-openconnect-server}
 
 | Ключ | В форме |
@@ -210,6 +179,45 @@ curl -s https://panel.example.com:28431/api/v1/users?limit=5 \
 | `name` | *только JSON* |
 
 - `tls` — тот же TLS-блок, что у любого инбаунда с TLS; форма предлагает ключи выше.
+
+### Эндпоинт WARP (`masque-client`) {#own-warp}
+
+`masque-client`, который не называет `server`, — это Cloudflare WARP с ключами
+ниже. Если сервер назван, это клиент MASQUE ядра к этому серверу со своими
+ключами: `server`, `server_port`, `username`, `password`, `tls`, `path`,
+`version`, `headers`, `protocol`, `http2_connect_mode`,
+`capsule_include_context_id`, `address` и параметры подключения.
+
+| Ключ | В форме |
+|---|---|
+| `profile.id` | Profile ID |
+| `profile.auth_token` | Auth token |
+| `profile.license` | WARP+ licence key |
+| `profile.recreate` | Recreate profile |
+| `profile.detour` | Profile detour (outbound) |
+| `name` | Interface name |
+| `use_http2` | HTTP/2 mode |
+| `use_ipv6` | Use IPv6 |
+| `tls.insecure` | Allow insecure TLS |
+| `system` | *только JSON* |
+| `udp_timeout` | *только JSON* |
+| `udp_keepalive_period` | *только JSON* |
+| `udp_initial_packet_size` | *только JSON* |
+| `tls.cipher_suites` | *только JSON* |
+| `tls.curve_preferences` | *только JSON* |
+| `tls.fragment` | *только JSON* |
+| `tls.fragment_fallback_delay` | *только JSON* |
+| `tls.kernel_tx` | *только JSON* |
+| `tls.kernel_rx` | *только JSON* |
+
+- `tls.fragment` — один метод: `segment`, `disorder` или `record`. Старые
+  `fragment: true` и `record_fragment: true` принимаются и сохраняются как
+  этот метод.
+- `allowed_ips`, `congestion_controller`, `cwnd` и `reconnect_delay`, которые
+  принимал аутбаунд до v0.4.0, принимаются и ничего не делают.
+- До v0.3 WARP был аутбаундом `masque` с теми же ключами. Теперь панель
+  отклоняет тип `masque` на `/api/outbounds`, а сохранённые записи перенесла в
+  `/api/endpoints` с типом `masque-client`.
 
 ### Ключи, которые NX добавляет к другим протоколам {#own-keys-on-other-protocols}
 

@@ -102,6 +102,16 @@ protocol pages say which.
 sing-box and Xray formats is built from, one tab each. The generated entries
 are merged into it. Leave a tab empty to use the built-in base.
 
+### sing-box apps by version {#app-versions}
+
+sing-box apps (SFA, SFI, SFM) write their version in each request, and the
+panel answers each one in the shapes that version reads: an app on 1.15 or
+later gets the TLS fragment as one choice, and the entries for IKEv2, SSTP
+and MASQUE servers ([[protocols/ikev2-sstp]]). Any other app that reads the
+sing-box format, an older version or one that names none (Hiddify, Karing),
+gets the shapes every version reads, without those entries, because an app
+refuses a whole profile over one entry it does not know.
+
 ## Naming the entries
 
 **Link names** sets what every entry in a subscription is called. Empty, the
@@ -188,8 +198,11 @@ user opening anything:
 Opened in a browser, the subscription address shows a page with the user's
 usage, expiry, the history of their traffic, and each way to connect with a QR
 code, a copy button and buttons that import the subscription into common
-apps. WireGuard, OpenVPN and OpenConnect users also get their app config files
-there. The page follows the user's browser language.
+apps. WireGuard, OpenVPN, OpenConnect, IKEv2 and SSTP users also get their app
+config files there, one block per protocol
+([[use/endpoints#app-config-files]]). The list of apps, and the IKEv2 files,
+open on the system the user's browser runs on. The page follows the user's
+browser language.
 
 A link sent in a messenger (Telegram, WhatsApp, Signal, Viber, Discord and the
 like) is fetched by the messenger to draw its preview. That fetch gets the page
@@ -292,20 +305,25 @@ them:
 Turn it on only when all your users run apps that send a device id. See
 [[users]].
 
-## Tell users to turn Mux off
+## Mux in Xray apps
 
-Xray-based apps (v2rayNG, v2rayN, Streisand) have a **Mux** switch. Your nodes
-do not speak the multiplexing protocol it turns on, so with Mux on the
-connection simply fails, with no message the user can act on. The panel cannot
-switch it off from its side.
+Xray-based apps (v2rayNG, v2rayN, Streisand) have a **Mux** switch, which
+sends the app's connections inside one. Users can leave it as they like: from
+node v0.4.0 it works over every proxy protocol these apps reach, TCP and UDP.
+Each connection inside is routed, counted and limited like any other of the
+user's. WireGuard is the exception, in the app itself and whatever the server:
+the Xray app looks up the Mux connection's internal name inside the tunnel,
+finds none, and the connection fails.
+A node still on v0.3 takes it over VLESS and VMess only, and over Trojan,
+Shadowsocks, SOCKS or HTTP the connection fails: update the node. The
+multiplexing settings in sing-box and Clash apps are a different feature, set
+on the inbound's **Multiplex** tab.
 
-The subscription page warns users about it in their language, under
-**Advanced**. Repeat it in your own setup instructions. The multiplexing
-settings in sing-box and Clash apps are a different feature and are fine.
+## v2rayNG updates the group on screen
 
-One more for v2rayNG: **Update subscription** refreshes only the group shown on
-screen. A user who imports your link and updates while another group is open
-sees an empty list and no error. Tell them to open the new group's tab first.
+**Update subscription** in v2rayNG refreshes only the group shown on screen. A
+user who imports your link and updates while another group is open sees an
+empty list and no error. Tell them to open the new group's tab first.
 
 ## Related
 

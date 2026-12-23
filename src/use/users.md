@@ -242,7 +242,8 @@ from it and keeps it up to date. Opened in a browser, it shows the
   profile, an Xray JSON profile, plain text), each with a QR code to scan.
 - **Links**: every single configuration as its own share link and QR code.
 - **Client apps**: files for dedicated apps, such as a WireGuard `.conf` or an
-  OpenVPN `.ovpn`. A file too large for a QR code can be copied or saved.
+  OpenVPN `.ovpn`. Each can be copied or saved; a WireGuard
+  file also has a QR code.
 
 [[use/subscriptions]] covers the page's look and the subscription domains, and
 [[how/subscriptions]] how the link is built.

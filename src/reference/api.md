@@ -154,37 +154,6 @@ What each field does is on [[protocols/more]].
   options, and `ca`, `issue_ca`, `host_key`, `host_key_path`,
   `host_key_algorithms` and `client_version`.
 
-### MASQUE outbound (`masque`) {#own-masque}
-
-| Key | On the form |
-|---|---|
-| `profile.id` | Profile ID |
-| `profile.auth_token` | Auth token |
-| `profile.license` | WARP+ licence key |
-| `profile.recreate` | Recreate profile |
-| `profile.detour` | Profile detour (outbound) |
-| `name` | Interface name |
-| `use_http2` | HTTP/2 mode |
-| `use_ipv6` | Use IPv6 |
-| `allowed_ips` | Allowed IPs |
-| `congestion_controller` | Congestion controller |
-| `cwnd` | CWND |
-| `tls.insecure` | Allow insecure TLS |
-| `system` | *JSON only* |
-| `udp_timeout` | *JSON only* |
-| `udp_keepalive_period` | *JSON only* |
-| `udp_initial_packet_size` | *JSON only* |
-| `reconnect_delay` | *JSON only* |
-| `tls.cipher_suites` | *JSON only* |
-| `tls.curve_preferences` | *JSON only* |
-| `tls.fragment` | *JSON only* |
-| `tls.fragment_fallback_delay` | *JSON only* |
-| `tls.record_fragment` | *JSON only* |
-| `tls.kernel_tx` | *JSON only* |
-| `tls.kernel_rx` | *JSON only* |
-
-- `profile.private_key` is accepted and ignored: the outbound enrols a key of its own.
-
 ### OpenConnect server endpoint (`openconnect-server`) {#own-openconnect-server}
 
 | Key | On the form |
@@ -207,6 +176,45 @@ What each field does is on [[protocols/more]].
 | `name` | *JSON only* |
 
 - `tls` is the TLS block every TLS inbound has; the form offers the keys above.
+
+### WARP endpoint (`masque-client`) {#own-warp}
+
+A `masque-client` that names no `server` is Cloudflare WARP and takes the keys
+below. One that names a server is the core's MASQUE client to that server and
+takes its keys instead: `server`, `server_port`, `username`, `password`,
+`tls`, `path`, `version`, `headers`, `protocol`, `http2_connect_mode`,
+`capsule_include_context_id`, `address` and the dial options.
+
+| Key | On the form |
+|---|---|
+| `profile.id` | Profile ID |
+| `profile.auth_token` | Auth token |
+| `profile.license` | WARP+ licence key |
+| `profile.recreate` | Recreate profile |
+| `profile.detour` | Profile detour (outbound) |
+| `name` | Interface name |
+| `use_http2` | HTTP/2 mode |
+| `use_ipv6` | Use IPv6 |
+| `tls.insecure` | Allow insecure TLS |
+| `system` | *JSON only* |
+| `udp_timeout` | *JSON only* |
+| `udp_keepalive_period` | *JSON only* |
+| `udp_initial_packet_size` | *JSON only* |
+| `tls.cipher_suites` | *JSON only* |
+| `tls.curve_preferences` | *JSON only* |
+| `tls.fragment` | *JSON only* |
+| `tls.fragment_fallback_delay` | *JSON only* |
+| `tls.kernel_tx` | *JSON only* |
+| `tls.kernel_rx` | *JSON only* |
+
+- `tls.fragment` is one method, `segment`, `disorder` or `record`; the older
+  `fragment: true` and `record_fragment: true` are accepted and stored as
+  the method.
+- `allowed_ips`, `congestion_controller`, `cwnd` and `reconnect_delay`, which
+  the outbound took before v0.4.0, are accepted and do nothing.
+- Up to v0.3, WARP was the `masque` outbound with the same keys. The panel
+  refuses type `masque` on `/api/outbounds` now and moved the stored ones to
+  `/api/endpoints` as type `masque-client`.
 
 ### Keys NX adds to other protocols {#own-keys-on-other-protocols}
 

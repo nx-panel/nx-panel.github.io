@@ -47,13 +47,16 @@ tags: [protocols]
 | WireGuard (اندپوینت) | UDP | رمزنگاری خود WireGuard | خیر | [[protocols/wireguard]] |
 | OpenVPN (اندپوینت) | UDP یا TCP | TLS (گواهی) | خیر | [[protocols/openvpn]] |
 | OpenConnect (اندپوینت) | TCP و UDP | TLS (گواهی) | خیر | [[protocols/openvpn]] |
+| IKEv2 (اندپوینت) | UDP 500 و 4500 | IPsec، با گواهی | خیر | [[protocols/ikev2-sstp]] |
+| SSTP (اندپوینت) | TCP | TLS (گواهی) | خیر | [[protocols/ikev2-sstp]] |
+| MASQUE (اندپوینت) | UDP (HTTP/3) یا TCP (HTTP/1.1) | TLS (گواهی) | خیر | [[protocols/ikev2-sstp]] |
 
 VLESS، VMess و Trojan یک ترنسپورت می‌گیرند: `tcp (none)`، `ws`، `grpc`، `http`
 (HTTP/2)، `httpupgrade`، `quic`، `xhttp` یا `mkcp`. هیچ پروتکل دیگری ترنسپورت
 ندارد. CDN می‌تواند آن‌هایی را که شکل HTTP دارند حمل کند: `ws`، `grpc`، `http`،
 `httpupgrade` و `xhttp`.
 
-WireGuard، OpenVPN و OpenConnect [[~endpoint|اندپوینت]] هستند و در
+WireGuard، OpenVPN، OpenConnect، IKEv2، SSTP و MASQUE [[~endpoint|اندپوینت]] هستند و در
 [[use/endpoints]] ساخته می‌شوند. از همان راهی به کاربرها می‌رسند که اینباندها
 می‌رسند. نوع‌های محلی‌ای که فرم هم فهرست می‌کند (`tun`، `redirect`، `tproxy`،
 `direct`) برای مشتری‌ها نیستند. ببینید [[protocols/more]].
@@ -107,13 +110,6 @@ WireGuard، OpenVPN و OpenConnect [[~endpoint|اندپوینت]] هستند و 
 
 لینک‌های اشتراک‌گذاری همه‌ی ترنسپورت‌ها را حمل می‌کنند. اینکه یک اپ خاص بتواند با
 آن وصل شود به خود اپ مربوط است.
-
-::: tip به کاربرها بگویید Mux را خاموش کنند
-اپ‌های مبتنی بر Xray یک کلید **Mux** دارند. اگر روشن باشد، اتصال شکست می‌خورد و
-هیچ چیزی در اپ دلیلش را توضیح نمی‌دهد. [[~subscription-page|صفحه‌ی اشتراک]] درباره‌اش
-هشدار می‌دهد. در راهنمای راه‌اندازی خودتان هم تکرارش کنید. ببینید
-[[use/subscriptions]].
-:::
 
 ## چطور انتخاب کنیم {#how-to-choose}
 

@@ -90,11 +90,9 @@ Opened in a browser, the subscription address shows the user's
 [[~subscription-page|subscription page]] with their usage and import buttons.
 The details are in [[use/subscriptions]].
 
-::: warning Two things that look like a broken link
-- In v2rayNG and other Xray-based apps, **Mux** must stay off. With it on, the
-  connection silently fails.
-- v2rayNG updates only the subscription group on screen. Select the new
-  group's tab first, then update.
+::: warning What looks like a broken link
+v2rayNG updates only the subscription group on screen. Select the new group's
+tab first, then update.
 :::
 
 ## 6. Check it connects

@@ -249,6 +249,8 @@ groups:
 | `node.disconnected`، `node.connected` | نودی دیگر جواب نمی‌دهد یا دوباره جواب می‌دهد |
 | `node.disk_high`، `node.disk_recovered` | مصرف دیسک از آستانه می‌گذرد، به‌طور پیش‌فرض ۹۰٪؛ پنج واحد پایین‌تر از آن برگشته حساب می‌شود |
 | `node.memory_high`، `node.memory_recovered` | همین، برای حافظه |
+| `node.cpu_high`، `node.cpu_recovered` | میانگین پنج‌دقیقه‌ای پردازنده بالای آستانه (پیش‌فرض ۹۰٪) می‌ماند، به‌طور پیش‌فرض ۵ دقیقه؛ پنج واحد پایین‌تر برگشته حساب می‌شود |
+| `panel.disk_high`، `panel.memory_high`، `panel.cpu_high` | همین سه، برای سرور خود پنل و با همان آستانه‌ها، هر کدام با `*_recovered` خودش |
 | `node.rejections_high` | ردشده‌ها از راه یک اوتباند block از نرخی در ساعت می‌گذرند، به‌طور پیش‌فرض ۱۰۰ |
 | `node.limit_reached` | محدودیت ترافیک دوره‌ای یک نود آن را خاموش کرده است |
 

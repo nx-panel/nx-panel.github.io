@@ -45,13 +45,17 @@ none. **Behind a CDN** says whether a [[~front|domain front]] can carry it.
 | WireGuard (endpoint) | UDP | WireGuard's own | no | [[protocols/wireguard]] |
 | OpenVPN (endpoint) | UDP or TCP | TLS (certificate) | no | [[protocols/openvpn]] |
 | OpenConnect (endpoint) | TCP and UDP | TLS (certificate) | no | [[protocols/openvpn]] |
+| IKEv2 (endpoint) | UDP 500 and 4500 | IPsec, with a certificate | no | [[protocols/ikev2-sstp]] |
+| SSTP (endpoint) | TCP | TLS (certificate) | no | [[protocols/ikev2-sstp]] |
+| MASQUE (endpoint) | UDP (HTTP/3) or TCP (HTTP/1.1) | TLS (certificate) | no | [[protocols/ikev2-sstp]] |
 
 VLESS, VMess and Trojan take a transport: `tcp (none)`, `ws`, `grpc`, `http`
 (HTTP/2), `httpupgrade`, `quic`, `xhttp` or `mkcp`. No other protocol has a
 transport. A CDN can carry the HTTP-shaped ones: `ws`, `grpc`, `http`,
 `httpupgrade` and `xhttp`.
 
-WireGuard, OpenVPN and OpenConnect are [[~endpoint|endpoints]], made on
+WireGuard, OpenVPN, OpenConnect, IKEv2, SSTP and MASQUE are
+[[~endpoint|endpoints]], made on
 [[use/endpoints]]. They reach users the same way inbounds do. The local types the form also lists (`tun`, `redirect`, `tproxy`,
 `direct`) are not for customers; see [[protocols/more]].
 
@@ -103,13 +107,6 @@ For VLESS, VMess and Trojan the transport decides as well:
 
 Share links carry every transport; whether a given app can dial it is the
 app's business.
-
-::: tip Tell users to turn Mux off
-Xray-based apps have a **Mux** switch. Turned on, the connection fails with
-nothing in the app to explain it. The [[~subscription-page|subscription page]]
-warns about it; repeat it in your own setup instructions. See
-[[use/subscriptions]].
-:::
 
 ## How to choose
 

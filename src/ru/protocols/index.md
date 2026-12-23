@@ -47,13 +47,16 @@ PEM), [[~reality|REALITY]] или без TLS. **За CDN** показывает,
 | WireGuard (эндпоинт) | UDP | собственный у WireGuard | нет | [[protocols/wireguard]] |
 | OpenVPN (эндпоинт) | UDP или TCP | TLS (сертификат) | нет | [[protocols/openvpn]] |
 | OpenConnect (эндпоинт) | TCP и UDP | TLS (сертификат) | нет | [[protocols/openvpn]] |
+| IKEv2 (эндпоинт) | UDP 500 и 4500 | IPsec, с сертификатом | нет | [[protocols/ikev2-sstp]] |
+| SSTP (эндпоинт) | TCP | TLS (сертификат) | нет | [[protocols/ikev2-sstp]] |
+| MASQUE (эндпоинт) | UDP (HTTP/3) или TCP (HTTP/1.1) | TLS (сертификат) | нет | [[protocols/ikev2-sstp]] |
 
 VLESS, VMess и Trojan принимают транспорт: `tcp (none)`, `ws`, `grpc`, `http`
 (HTTP/2), `httpupgrade`, `quic`, `xhttp` или `mkcp`. У других протоколов
 транспорта нет. CDN может нести HTTP-подобные транспорты: `ws`, `grpc`,
 `http`, `httpupgrade` и `xhttp`.
 
-WireGuard, OpenVPN и OpenConnect — это [[~endpoint|эндпоинты]], их создают на
+WireGuard, OpenVPN, OpenConnect, IKEv2, SSTP и MASQUE — это [[~endpoint|эндпоинты]], их создают на
 странице [[use/endpoints]]. Пользователи получают их так же, как инбаунды.
 Локальные типы, которые тоже есть в форме (`tun`, `redirect`, `tproxy`,
 `direct`), не предназначены для клиентов; см. [[protocols/more]].
@@ -109,13 +112,6 @@ WireGuard, OpenVPN и OpenConnect — это [[~endpoint|эндпоинты]], �
 
 Ссылки передают любой транспорт; сможет ли конкретное приложение по нему
 подключиться, зависит от самого приложения.
-
-::: tip Попросите пользователей выключить Mux
-В приложениях на базе Xray есть переключатель **Mux**. Если он включён,
-соединение не устанавливается, а приложение никак это не объясняет.
-[[~subscription-page|Страница подписки]] об этом предупреждает; повторите это
-в своих инструкциях по настройке. См. [[use/subscriptions]].
-:::
 
 ## Как выбрать {#how-to-choose}
 

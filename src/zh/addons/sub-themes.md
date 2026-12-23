@@ -115,7 +115,7 @@ sub-themes/
 
 `.Links` 是同样的分享链接，以普通列表给出。
 
-`.Apps` 是 WireGuard、OpenVPN 和 OpenConnect 用户的配置文件：`.Name`、`.Type`、`.FileName` 和 `.Content`（整个文件）。请提供二维码、下载和复制按钮：
+`.Apps` 是 WireGuard、OpenVPN、OpenConnect、IKEv2 和 SSTP 用户的配置文件，每个端点和节点地址一个：`.Name`、`.Type`、`.FileName` 和 `.Content`（整个文件）。请提供二维码、下载和复制按钮：
 
 ```html
 {{ range .Apps }}
@@ -127,6 +127,10 @@ sub-themes/
 ```
 
 下载请使用 `application/octet-stream`，而不是 `text/plain`：Safari 和 Android 上的 Chrome 会给扩展名不认识的文本文件加上 `.txt`，而 `.conf.txt` 或 `.ovpn.txt` 没有应用能打开。
+
+`.AppGroups` 还是 `.Apps`，按用户拥有的每个协议分组，顺序为首次出现的顺序。每组有 `.Protocol`（`wireguard`、`openvpn`、`openconnect`、`ikev2`、`sstp`）、`.Title`（`WireGuard`、`OpenVPN`……）、`.Apps`，以及 `.QR`：当该协议的应用能从二维码导入文件时为真，目前只有 WireGuard。OpenVPN Connect 只扫描指向 OpenVPN Access Server 的链接，strongSwan、AnyConnect 和 OpenConnect 应用以及各系统自带的 IKEv2 和 SSTP 客户端都不扫描二维码，所以内置页面把这些文件显示为表格。IKEv2 为每个系统提供各自的文件，因此它的组还有 `.Platforms`，每个有文件的系统一项（iOS、Android、Windows、macOS；iOS 和 macOS 使用同一个描述文件），每项有 `.ID`、`.Label`、`.Apps` 和 `.Default`：观看者的系统为真，否则第一项为真。
+
+`.Platform` 是观看者的系统，按浏览器的说法：`ios`、`android`、`windows`、`macos`、`linux`，或为空。内置页面据此打开应用列表。请求桌面版网站的 iPad（Safari 的默认行为）会自称 Mac；内置页面会在浏览器中检查 `navigator.maxTouchPoints` 并切换到 iOS。
 
 ### 订阅：`.Sub` {#the-subscription-sub}
 
@@ -164,7 +168,7 @@ sub-themes/
 | --- | --- |
 | `.Panel.Title`、`.Panel.SupportURL`、`.Panel.Announce` | **配置文件标题**、**客服链接** 和 **公告** |
 | `.Panel.Version` | 面板的版本 |
-| `.Notices` | 给用户的简短警告，已翻译好，每条都有一个稳定的 `.Key` 和它的 `.Text`。请遍历它们，这样以后新增的通知无需修改主题即可显示 |
+| `.Notices` | 给用户的简短警告，已翻译好，每条都有一个稳定的 `.Key` 和它的 `.Text`。目前不会发送任何通知（`mux` 通知随面板 v0.4.0 移除）；仍请遍历它们，这样以后新增的通知无需修改主题即可显示 |
 | `.Lang`、`.Dir` | 页面的语言（`en`、`fa`、`ru`、`zh`）和方向（`ltr`、`rtl`） |
 | `.T` | 内置页面在该语言下的词句：`{{ index .T "copy" }}` |
 | `.AssetBase` | 主题自己的文件的提供位置 |

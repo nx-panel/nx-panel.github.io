@@ -11,6 +11,33 @@ tags: [reference]
 
 ## 面板 {#panel}
 
+### v0.4.0 — 2026 年 12 月 23 日 {#panel-v0-4-0}
+
+通过更新按钮安装（[[use/panel-update]]），与节点 v0.4.0 一同发布。请先备份，先更新面板，再更新节点。仍在 v0.3 的节点在此版本中继续工作：面板会按它能读懂的形式发送配置。如需退回 v0.3，请恢复该备份：旧面板读不懂已移动的 WARP 条目。
+
+- **代理商不再能获取模板的内容。** 此前 `GET /api/v1/templates` 会把代理商可用的每个模板的完整配置返回给代理商或绑定到它的令牌，其中包括入站的私钥和出站的密码。现在它只得到模板的名称和备注。拥有 `templates:read` 而没有 `pool:read` 的令牌只得到各条目的标签和类型。设置中，代理商只能读取其客户链接所需的两项。如果有代理商本不该看到这些密钥，请在更新后更换其模板的 REALITY 密钥和出站凭据；之后其用户需要刷新订阅。
+- **Cloudflare WARP 成为端点。** 面板首次启动时会把每个 WARP 出站（类型 `masque`）以 `masque-client` 类型移入端点池，标签、设置和模板保持不变，因此引用它的路由规则继续有效，每个节点也保留自己的 WARP 设备。从此出站 API 会拒绝 `masque` 类型（[[endpoints#warp]]、[[reference/api#own-warp]]）。
+- **TLS 分片改为单一选项。** 出站的 **Fragment ClientHello** 和路由规则的 **TLS fragment** 可选 `segment`、`disorder`（新增）或 `record`。已保存的开关会改写为该选项；对 v0.4.0 之前的节点仍发送开关，`disorder` 作为 `segment`（[[outbounds]]）。
+- **供用户连接的新服务器：** `ikev2-server` 用于 Windows、macOS、iOS 和 Android 内置的 VPN 客户端，每个用户有一个 Apple 描述文件、一个 strongSwan 配置和一个 Windows 脚本；`sstp-server` 用于无需应用的 Windows，附 Windows 脚本；`masque-server` 用于 sing-box 应用 1.15 及以上。它们的用户变化无需断开其他人即可到达节点（[[protocols/ikev2-sstp]]）。
+- **IKEv2 和 SSTP 对外连接：** `ikev2-client` 和 `sstp-client` 端点将节点连接到 IKEv2/IPsec 网关或 SSTP 服务器，可手动填写，也可从 `.sswan`、`.mobileconfig` 或 `.ps1` 导入；v0.4.0 之前的节点会收到同标签的 block（[[protocols/ikev2-sstp#connecting-out]]）。
+- **按角色提供端点标签：** 路由只在出站中提供客户端端点，只在入站中提供服务器端点；WireGuard 和 Tailscale 两者都有（[[endpoints#serving-users-or-connecting-out]]）。
+- **端点覆盖节点的每个地址：** 端点的订阅条目和应用配置文件会像链接一样为节点的每个链接地址各生成一份；第一个地址上的副本保留原名（[[endpoints#app-config-files]]）。
+- **订阅页面按协议和系统组织：** 配置文件按协议分块，只有 WireGuard 附带二维码（其应用会扫描）；应用列表和 IKEv2 文件默认打开用户自己的系统。主题新增 `.AppGroups` 和 `.Platform`（[[addons/sub-themes]]）。
+- **HTTP 代理上的 HTTP/2 和 HTTP/3：** `http` 入站可以提供它们，`http` 出站可以使用它们，并带有微调字段（[[protocols/more#socks-http-and-mixed]]、[[outbounds]]）。
+- **按版本区分的 sing-box 应用：** 1.15 及以上的应用得到更新的形式和新服务器的条目；较旧的应用保留它们能读取的内容（[[use/subscriptions#app-versions]]）。
+- tun 入站不再有节点已不再读取的 **Stack** 字段。
+  sing-box 应用的基础文档（**订阅默认配置**，[[use/subscriptions]]）中 tun 入站的 `stack` 也被去掉，
+  无论是面板自带的默认文档还是你保存的文档；应用会使用它们自己选择的栈。
+- 模板中另有三个仅客户端的条件会被拒绝：DNS 服务器地址、DNS 搜索域和网关 MAC 地址。
+- 如果 naive 入站的证书有效期超过 naive 客户端接受的上限（目前 200 天，2027 年 3 月起为 100 天），节点会在警告中列出该入站，并说明应改用什么证书（[[protocols/naive]]）。
+- **Xray 应用中的 Mux 可以使用了。** 订阅页面不再提醒用户关闭 **Mux**：从节点 v0.4.0 起，它在 Xray 应用能连接的所有代理协议上都可用；WireGuard 条目开启它会在应用内失败。仍在 v0.3 的节点只在 VLESS 和 VMess 上接受它（[[use/subscriptions#mux-in-xray-apps]]）。
+- **续费可以从今天开始。** `POST /api/v1/users/renew/{id}` 支持 `fresh`，并可用 `volume` 设定新的流量上限：周期从此刻算起，用量重新计算，`user.renewed` 只发送一次，携带最终的日期和流量。NX Shop 的下一个版本中的“重新开始”续订使用它（[[addons/shop#renewal-behaviour]]）。
+- **CPU 告警，以及面板自身服务器的告警。** 节点 CPU 超过阈值达到您设置的分钟数时产生 `node.cpu_high`；面板所在服务器则有 `panel.disk_high`、`panel.memory_high` 和 `panel.cpu_high`，各有对应的 `*_recovered`。节点的 CPU 数据需要节点 v0.4.0（[[use/webhooks#host-alerts]]）。
+- **用户名称和凭据中不接受控制字符。** 创建或编辑用户时，如果名称或 `config` 的文本值含有换行或其他控制字符，API 返回 400：两者都会写入 VPN 应用导入的文件。已经保存了这类值的用户会保留，其他字段仍可编辑。
+- Hysteria 链接现在带有入站的 ALPN。此前 Hysteria 1 应用无法通过链接连接设置为 `h3` 的入站。
+- 路由或 DNS 规则若带有其他动作的选项（例如带出站的 `reject` 规则），保存时会被拒绝；已保存的规则发送给节点时会去掉该选项。模板必须有名称。
+- AI 客户端修改配置时，会被告知面板实际保存了什么，即使与它发送的不同（[[use/ai-clients]]）。
+
 ### v0.3.2 — 2026 年 12 月 16 日 {#panel-v0-3-2}
 
 通过更新按钮安装（[[use/panel-update]]）。节点保持 v0.3.1。
@@ -117,7 +144,7 @@ v0.1.2 节点配合使用，它们只是缺少下面的路径计数；v0.2.0 节
 - **入站在订阅中的位置** 由其 Basic 标签页上的顺序号决定（[[use/inbounds#client-settings]]）。
 - **按月查看用量并导出 CSV**，适用于节点上各用户的用量和用户在各节点上的用量；超过 30 天的用户流量按天保存（[[use/nodes#stats-health-history-and-uptime]]）。
 - **配置文件保留扩展名**：Safari 和 Android 上的 Chrome 曾把 `.conf` 或 `.ovpn` 保存为 `.conf.txt` 或 `.ovpn.txt`（[[addons/sub-themes]]）。
-- **WARP：** WARP 出站上的 **WARP+ 许可证密钥**（需要节点 v0.1.2）；若模板的 WARP 出站在两个或更多节点上指定同一个配置文件，会显示警告；WARP 密钥字段不再有生成按钮（[[use/outbounds#warp]]）。
+- **WARP：** WARP 出站上的 **WARP+ 许可证密钥**（需要节点 v0.1.2）；若模板的 WARP 出站在两个或更多节点上指定同一个配置文件，会显示警告；WARP 密钥字段不再有生成按钮（[[use/endpoints#warp]]）。
 - **OpenVPN：** sing-box 订阅会像 `.ovpn` 一样固定服务器证书的名称；没有名称的证书按指纹固定，因此证书续期后用户需要重新下载文件（[[protocols/openvpn]]）。
 - **默认更安全：** 面板拒绝来自其他 origin 页面的写入请求；通过 HTTPS 时，登录 cookie 为 `Secure`，绑定到所在路由的路径，并且是 `SameSite=Strict`；修改路由的前缀会让该路由上的所有人都需要重新登录（[[how/security#sessions]]）。配置中的任何内容都不能在节点上启动程序：OpenConnect 的包装程序路径、Tor 的可执行文件路径、额外参数和插件，以及 Tailscale 的 SSH 服务器，在保存时都会被拒绝（[[use/endpoints#connecting-out]]）。把同一个标签选择两次的模板会被拒绝，去掉其路由仍在引用的条目的更新也会被拒绝（[[use/templates#checked-on-save]]）。
 - 以周日为起点的每周重置会保持在周日。此前以周日为起点创建的账户和套餐被保存成了周一；请检查它们（[[use/users#reset-cycles]]）。
@@ -207,6 +234,29 @@ v0.1.2 节点配合使用，它们只是缺少下面的路径计数；v0.2.0 节
 
 ## 节点 {#node}
 
+### v0.4.0 — 2026 年 12 月 23 日 {#node-v0-4-0}
+
+新的核心版本。请先把面板更新到 v0.4.0（[[start/update]]）。
+
+- **HTTP、Mixed 和 Naive 入站从连接本身获取客户端地址。** 此前它们相信任何客户端都能填写的 `X-Forwarded-For` 头，因此账户可以用虚假地址绕过地址数限制。如果您的此类入站位于自己的代理或 CDN 之后，其所有用户现在都会按该代理的地址计算：更新前请检查他们的**地址数限制**（[[how/accounting#the-address-limit]]）。
+- WireGuard、OpenVPN 和 OpenConnect 改用节点内更轻量的网络栈。
+- WARP 成为使用核心自带 MASQUE 客户端的 `masque-client` 端点，填写服务器时即为普通 MASQUE 客户端；仍在 v0.3 的面板在此版本中仍可发送旧的 `masque` 出站。节点在更新后保留自己的 WARP 设备。
+- 带混淆的 hysteria 和 hysteria2 入站（salamander、gecko、XPlus）在新的 QUIC 栈上保留混淆。
+- 从端点出去的半关闭连接仍会在静默 30 秒后关闭。
+- 提供 `ikev2-server`、`sstp-server` 和 `masque-server` 端点，其用户变化无需重启：其他人保持连接，被删除的用户立即断开。
+- 通过 `ikev2-client` 和 `sstp-client` 端点对外连接。
+- `http` 入站和出站支持 HTTP/2 和 HTTP/3。
+- 开启 **Mux** 的 Xray 应用在 Trojan、Shadowsocks、SOCKS 和 HTTP 上也能连接，TCP 和 UDP 都可以，而不只是 VLESS 和 VMess。其中的每条连接都作为该用户自己的连接被路由、计量和限制；被移出入站的用户无法再通过仍在线的 Mux 连接打开任何新连接。
+- **按嗅探到的域名或协议匹配的路由规则，现在对 WebSocket 和 gRPC 上的 Trojan 与 VMess 也生效。** 此前 `sniff` 规则在这些连接上读不到任何内容，因此屏蔽或改道某个域名、某种协议的规则会漏掉只带地址到达的连接。更新前请检查您的规则：使用这些传输的用户可能会第一次发现某个网站被屏蔽，或改走另一条线路（[[use/routing]]）。
+- 使用 `sniff` 规则时，由服务器先发言的服务（如 SSH 和 SMTP）现在可以通过 TrustTunnel、多路复用的 Sudoku，以及 XHTTP 上的 Trojan 和 VMess 访问。
+- **下载结束会立即传达给应用。** 此前当网站或服务器先关闭连接时，使用 Shadowsocks、VMess、WebSocket 或 XHTTP 上的 Trojan，以及 gRPC 上任何协议的应用，要等 30 秒或更久才能看到结束。`stream` 和 `poll` 模式的 Sudoku 也是如此，其客户端还会不停地向节点发出请求。
+- **在 gRPC 上被切断的用户会真正断开。** 此前被删除、被停用或流量用尽的账户会保留已建立的 gRPC 连接并继续使用。
+- 当对方已发送完毕时，限速不再中断上传；目标无法到达时，也会告知受限速用户的 SOCKS 应用。
+- 开启 multiplex 的 Sudoku 出站可以传输 UDP。
+- 向面板上报服务器的 CPU 占用，用于 CPU 告警（[[use/webhooks#host-alerts]]）。
+- **`stream` 和 `poll` 模式的 Sudoku：** 较长的下载不再在 30 秒或 2 分钟后被切断，缓慢的目标不再使上传终止，代理的临时错误不再关闭隧道；mihomo 1.19.31 及以上可以连接，`multiplex` 可关闭或开启，但不能为 `auto`。其重放保护占用的内存有上限。
+- mKCP 上的上传不再卡住；XHTTP 上以关闭连接结束的上传会完整到达；ALPN 为 `http/1.1` 的 XHTTP 出站会使用 TLS。
+
 ### v0.3.1 — 2026 年 12 月 15 日 {#node-v0-3-1}
 
 **请先将面板更新到 v0.3.1**，然后紧接着更新所有节点：Reality Check 的应答在两者之间发生了变化，在本版本之前
@@ -265,7 +315,7 @@ tailnet 报告。如果某个模板的路由规则设置了 `fallback_delay`，�
 **请先把面板更新到 v0.1.2**，然后在 **节点** 页面逐个更新节点。v0.1.1 的节点仍可与它一起工作，但没有 OpenConnect 的 DTLS 和 WARP+ 许可证密钥。
 
 - **OpenConnect 的 DTLS 重新可以连接。** DTLS 会话可以恢复，不打招呼就离开的客户端会在 30 秒后被发现，空闲的客户端会在 70 秒后被断开，握手失败会作为一条带用户名的警告记入日志（[[protocols/openvpn#openconnect]]）。
-- **WARP+ 许可证密钥** 会绑定到节点自己的 WARP 设备上，不注册新设备；被拒绝的密钥会连同 Cloudflare 给出的原因记入日志，节点继续使用免费 WARP。通过 ID 和令牌指定现有配置文件的 WARP 出站现在可以注册（[[use/outbounds#warp-plus]]）。
+- **WARP+ 许可证密钥** 会绑定到节点自己的 WARP 设备上，不注册新设备；被拒绝的密钥会连同 Cloudflare 给出的原因记入日志，节点继续使用免费 WARP。通过 ID 和令牌指定现有配置文件的 WARP 出站现在可以注册（[[use/endpoints#warp-plus]]）。
 - **配置中的任何内容都不能启动程序：** 带有 OpenConnect 包装程序路径、Tor 可执行文件路径、额外参数和插件，或 Tailscale SSH 服务器的配置会被节点拒绝，并指出是哪个选项。
 - Tor 出站的数据目录和在核心设置中指定的日志文件保存在节点的 `cache/` 目录中（[[reference/files-and-ports#node-files]]）。
 - 出站检查在节点上有完整的时间，因此从不响应的服务器会显示 *timed out*。
@@ -339,11 +389,12 @@ tailnet 报告。如果某个模板的路由规则设置了 `fallback_delay`，�
 |---|---|---|
 | NX Mesh v0.1.1 | 2026 年 12 月 15 日 | 软件包更新，其中包括 Tailscale 1.106.5；管理后台有了自己的图标，并自带波斯文字体；关闭 multipath TCP；Go 1.27.5（[[addons/mesh]]） |
 | NX Mesh v0.1.0 | 2026 年 12 月 3 日 | 首个版本，免费且开源；需要面板 v0.3.0，**Tailnet** 抽屉需要节点 v0.3.0（[[addons/mesh]]） |
+| NX Insight v0.0.7 | 2026 年 12 月 23 日 | 订阅排序开关，以及不参与排序的节点和入站，位于 **设置 → 排序**（[[addons/insight#subscriptions-best-link-first]]） |
 | NX Insight v0.0.6 | 2026 年 12 月 15 日 | 来自节点自身内部网络的客户端在概览中有单独的表格，且从不被评判；矩阵显示节点拒绝的连接，这需要面板和节点 v0.3.1（[[addons/insight#overview]]）；读取 NX 报告的新形式；自带波斯文字体；关闭 multipath TCP；软件包更新，Go 1.27.5 |
 | NX Insight v0.0.5 | 2026 年 12 月 4 日 | 需要面板 v0.2.1。模式 B 只发送在 **NX 网络** 页面勾选的国家（伊朗、俄罗斯、中国中的若干个）；NX 的两个数据源——每小时各客户端网络和地区的状况，以及每天（仅限有许可证的面板）各协议形态的状况——显示在 AI 分析页面的 **NX** 选项卡中；对某网络自身流量不足的节点或 inbound，按每日数据源在订阅顺序中排位（[[addons/insight]]） |
 | NX Insight v0.0.2 | 2026 年 11 月 25 日 | 需要面板 v0.2.1。**Mode B**，开启前保持关闭：每小时向 NX 发送批次并取回 NX 的报告（[[addons/insight]]）；新增 **设置** 页面，用于告警、AI 模型、metrics 令牌和账户 |
 | NX Insight v0.0.1 | 2026 年 11 月 23 日 | 首个版本；需要面板和节点 v0.2.0（[[addons/insight]]） |
-| NX Shop v0.4.0 | 2026 年 12 月 18 日 | “新配置”旁边的新订阅链接（[[addons/shop-support#new-link]]）；续订方式——经典、叠加或重新开始——可为商店和每个商品设定（[[addons/shop#renewal-behaviour]]）；面板新账户的名称模板，并保存、显示和搜索客户的 Telegram 用户名（[[addons/shop#account-names]]）；客户按钮：仅在有流量产品时显示额外流量，可对客户关闭新配置和新链接，使用后保留试用按钮（[[addons/shop-support#customer-buttons]]）；信任客户的卡付款凭证（[[addons/shop-payments#approved-by-themselves]]）；按原价进行卡付款（[[addons/shop-payments#plain-amounts]]）；流量用完时自动续订（[[addons/shop#auto-renew-on-traffic]]） |
+| NX Shop v0.4.0 | 2026 年 12 月 18 日 | “新配置”旁边的新订阅链接（[[addons/shop-support#new-link]]）；续订方式——经典、叠加或重新开始——可为商店和每个商品设定（[[addons/shop#renewal-behaviour]]）；面板新账户的名称模板，并保存、显示和搜索客户的 Telegram 用户名（[[addons/shop#account-names]]）；客户按钮：仅在有流量产品时显示增加流量，可对客户关闭新配置和新链接，使用后保留试用按钮（[[addons/shop-support#customer-buttons]]）；信任客户的卡付款凭证（[[addons/shop-payments#approved-by-themselves]]）；按原价进行卡付款（[[addons/shop-payments#plain-amounts]]）；流量用完时自动续订（[[addons/shop#auto-renew-on-traffic]]） |
 | NX Shop v0.3.1 | 2026 年 12 月 15 日 | 一个开关，让客户不用 Telegram 小程序、留在聊天中（[[addons/shop-portal#one-app-two-places]]）；你自己店铺的新账户交给面板的运营者或分销商（[[addons/shop-storefronts#making-a-storefront]]）；在 Shop 之前于面板上创建的账户：从面板联系信息导入（[[addons/shop-import#from-this-panel]]）、在客户页面手动关联，或由客户凭订阅链接自行添加（[[addons/shop#accounts-from-before-shop]]）；店铺的自有域名可放在受信任的代理之后，例如面板的地址（[[addons/shop-storefronts#own-domain-behind-the-panel]]）；修正接管面板账户时的手机号匹配：波斯文和阿拉伯文数字、国家代码之后的长途前缀 0 或 8，以及带多个代码的手机号验证（[[addons/shop-import#from-this-panel]]）；价格字段接受波斯文数字和负号；字段的长说明移到 ⓘ 后面；Go 1.27.5 |
 | NX Shop v0.3.0 | 2026 年 12 月 14 日 | 店铺：代理以自己的 Telegram 机器人、名称、颜色、标志和价格销售你的商品，拥有自己的后台和网页应用（`/s/<slug>/app/` 或自有域名）；其客户要么付款到代理自己的银行卡和网关、从其预付钱包扣除批发价，要么付款到你的、利润进入其钱包（[[addons/shop-storefronts]]）。一个机器人只服务一个店铺：其他店铺已在用的令牌会被拒绝。在 Shop 注册到其他面板时创建的商品不再出售（[[addons/shop#a-product]]）。机器人、网页应用和群组中的客服工单；新配置与最后在线；群组的每日报告及销售和错误消息；手机号验证；防刷屏（[[addons/shop-support]]）。银行卡每日上限、凭证自动通过、付到您自己地址的波场 USDT、网关的 epay 协议（[[addons/shop-payments]]）。代理申请、结束日期和每月最低额（[[addons/shop-agents]]）。从 MirzaBot 导入（[[addons/shop-import]]）。后台的语言与主题菜单与面板一致：浅色、深色或高对比度，五种主色，紧凑布局，保存在浏览器中（[[addons/shop#the-admin]]） |
 | NX Shop v0.2.1 | 2026 年 12 月 3 日 | 即使 Shop 的公开地址已以管理后台路径结尾，管理后台也能在 Telegram 内打开（[[addons/shop-telegram#admin]]）；在机器人聊天中发送 `/receipts` 会列出待审收据；已绑定的管理员在机器人菜单中有 **🛠 管理**；只审核收据的 Telegram 账户会收到如何绑定的说明；绑定消息会介绍 `/admin` 和 `/find` |

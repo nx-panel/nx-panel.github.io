@@ -14,6 +14,98 @@ and [the node](https://github.com/nx-panel/node/releases).
 
 ## Panel
 
+### v0.4.0 — 23 December 2026 {#panel-v0-4-0}
+
+Installs from the update button ([[use/panel-update]]). Node v0.4.0 comes with
+it. Take a backup, update the panel first, then the nodes. A node still on
+v0.3 keeps working for this release: the panel sends it the shape it reads. To
+go back to v0.3, restore that backup, since the older panel does not read the
+moved WARP rows.
+
+- **A reseller no longer gets what is inside a template.** Until now
+  `GET /api/v1/templates` answered a reseller, or a token bound to one, with
+  the whole configuration of each template it may use, the inbounds' private
+  keys and the outbounds' passwords among it. It now gets the template's name
+  and remark. A token with `templates:read` and without `pool:read` gets the
+  items' tags and types. Of the settings a reseller reads only the two its
+  customers' links need. If you have a reseller who should not have seen those
+  keys, replace the REALITY keys and the outbound credentials of its templates
+  after the update; its users then refresh their subscriptions.
+- **Cloudflare WARP is an endpoint.** On its first start the panel moves
+  every WARP outbound (type `masque`) to the endpoint pool as type
+  `masque-client`,
+  with the same tag, settings and templates, so routing rules that name it
+  keep working and each node keeps its WARP device. The outbound API refuses
+  type `masque` from now on ([[endpoints#warp]], [[reference/api#own-warp]]).
+- **TLS fragment is one choice.** An outbound's **Fragment ClientHello** and
+  a routing rule's **TLS fragment** take `segment`, `disorder` (new) or
+  `record`. Stored switches are rewritten to that choice; a node before
+  v0.4.0 is sent the switches back, `disorder` as `segment`
+  ([[outbounds]]).
+- **New servers users connect to:** `ikev2-server` for the VPN client built
+  into Windows, macOS, iOS and Android, with an Apple profile, a strongSwan
+  profile and a Windows script per user; `sstp-server` for Windows with no
+  app, with a Windows script; `masque-server` for sing-box apps 1.15 and
+  later. A change to their users reaches the node without disconnecting
+  anyone else ([[protocols/ikev2-sstp]]).
+- **IKEv2 and SSTP out:** `ikev2-client` and `sstp-client` endpoints connect
+  a node to an IKEv2/IPsec gateway or an SSTP server, typed in or imported
+  from a `.sswan`, `.mobileconfig` or `.ps1`; a node before v0.4.0 is sent a
+  block of the same tag ([[protocols/ikev2-sstp#connecting-out]]).
+- **Endpoint tags by role:** routing offers a client endpoint only among the
+  outbounds and a server endpoint only among the inbounds; WireGuard and
+  Tailscale in both ([[endpoints#serving-users-or-connecting-out]]).
+- **Endpoints on every node address:** an endpoint's subscription entries and
+  app config files are made for each of the node's link addresses, as links
+  are; the copy on the first address keeps its name
+  ([[endpoints#app-config-files]]).
+- **Subscription page by protocol and system:** config files come one block
+  per protocol, with a QR code only for WireGuard, whose apps scan one; the
+  list of apps and the IKEv2 files open on the user's own system. Themes get
+  `.AppGroups` and `.Platform` ([[addons/sub-themes]]).
+- **HTTP/2 and HTTP/3 on HTTP proxies:** an `http` inbound can serve them and
+  an `http` outbound can use them, with their tuning fields
+  ([[protocols/more#socks-http-and-mixed]], [[outbounds]]).
+- **sing-box apps by version:** an app on 1.15 or later gets the newer shapes
+  and the new servers' entries; older apps keep what they read
+  ([[use/subscriptions#app-versions]]).
+- A tun inbound loses its **Stack** field, which the node no longer reads.
+  The base document for sing-box apps (**Subscription defaults**, [[use/subscriptions]]) drops a
+  tun inbound's `stack` too, in the shipped default and in one you saved;
+  the apps then use the stack they pick.
+- Three more client-only rule items are refused on a template: DNS server
+  address, DNS search domain and gateway MAC address.
+- A node names a naive inbound whose certificate lasts longer than naive
+  clients accept (200 days now, 100 from March 2027) among its warnings,
+  with what to serve instead ([[protocols/naive]]).
+- **Mux in Xray apps works.** The subscription page no longer tells users to
+  turn **Mux** off: from node v0.4.0 it works over every proxy protocol an
+  Xray app reaches; WireGuard entries fail with it in the app itself. A node
+  still on v0.3 takes it over VLESS and VMess only
+  ([[use/subscriptions#mux-in-xray-apps]]).
+- **A renewal can start today.** `POST /api/v1/users/renew/{id}` takes
+  `fresh`, with `volume` as the new cap: the period counts from now, the
+  usage starts over, and `user.renewed` is sent once with the final date and
+  traffic. NX Shop's next release uses it for its Fresh renewals
+  ([[addons/shop#renewal-behaviour]]).
+- **CPU alerts, and alerts for the panel's own server.** `node.cpu_high`
+  when a node's CPU stays over the line for the minutes you set, and
+  `panel.disk_high`, `panel.memory_high` and `panel.cpu_high` for the server
+  the panel runs on, each with its `*_recovered`; the CPU figures of a node
+  need node v0.4.0 ([[use/webhooks#host-alerts]]).
+- **No control characters in a user's name or credentials.** The API answers a
+  create or an edit that sets a user's name, or a text value of `config`, with
+  a line break or another control character in it with a 400: both are written
+  into the files VPN apps import. A user stored with one stays, and its other
+  fields can still be edited.
+- A Hysteria link carries the inbound's ALPN. An app on Hysteria 1 could not
+  reach an inbound set to `h3` from its link.
+- A routing or DNS rule that carries another action's option, such as a
+  `reject` rule with an outbound, is refused on save, and one already stored is
+  sent to the nodes without it. A template needs a name.
+- An AI client that changes the configuration is told what the panel stored,
+  also where that differs from what it sent ([[use/ai-clients]]).
+
 ### v0.3.2 — 16 December 2026 {#panel-v0-3-2}
 
 Installs from the update button ([[use/panel-update]]). Nodes stay on v0.3.1.
@@ -192,7 +284,7 @@ update, because the login cookie changed ([[how/security#sessions]]).
 - **WARP:** a **WARP+ licence key** on a WARP outbound (needs node v0.1.2); a
   template whose WARP outbound names one profile on two or more nodes is
   warned of; no generate button on the WARP key fields
-  ([[use/outbounds#warp]]).
+  ([[use/endpoints#warp]]).
 - **OpenVPN:** sing-box subscriptions pin the server certificate's name, as
   the `.ovpn` does, and a certificate with no name is pinned by its
   fingerprint, so users download their file again after a renewal
@@ -406,6 +498,66 @@ its **Update** page ([[use/panel-update]]).
 
 ## Node
 
+### v0.4.0 — 23 December 2026 {#node-v0-4-0}
+
+A new core release. Update the panel to v0.4.0 first ([[start/update]]).
+
+- **HTTP, Mixed and Naive inbounds take the client's address from the
+  connection.** Until now they believed an `X-Forwarded-For` header, which any
+  client can write, so an account could pass its address limit under a false
+  address. If such an inbound of yours is behind your own proxy or a CDN, all
+  its users now count as that proxy's address: check their **Address limit**
+  before you update ([[how/accounting#the-address-limit]]).
+- WireGuard, OpenVPN and OpenConnect run on a lighter network stack inside
+  the node.
+- WARP is a `masque-client` endpoint, on the core's own MASQUE client, which
+  with a server named is a plain MASQUE client; a panel
+  still on v0.3 can send the old `masque` outbound for this release. The node
+  keeps its WARP device across the update.
+- Obfuscated hysteria and hysteria2 inbounds (salamander, gecko, XPlus) keep
+  their obfuscation on the new QUIC stack.
+- Half-closed connections out of an endpoint are still closed after 30
+  seconds of silence.
+- Serves `ikev2-server`, `sstp-server` and `masque-server` endpoints, whose
+  users change without a restart: the others stay connected, and a removed
+  user is disconnected at once.
+- Connects out through `ikev2-client` and `sstp-client` endpoints.
+- HTTP/2 and HTTP/3 on `http` inbounds and outbounds.
+- Xray apps with **Mux** on connect over Trojan, Shadowsocks, SOCKS and HTTP
+  too, TCP and UDP, not only over VLESS and VMess. Each connection inside is
+  routed, counted and limited as the user's own, and a user removed from the
+  inbound opens nothing more over a Mux connection that is still up.
+- **Routing rules on a sniffed domain or protocol now hold for Trojan and VMess
+  over WebSocket and gRPC.** Until now a `sniff` rule read nothing on these
+  connections, so a rule that blocks or reroutes a domain or a protocol passed
+  over any connection that arrived with an address alone. Look through your
+  rules before you update: users on these transports may find a site blocked,
+  or going out another way, for the first time ([[use/routing]]).
+- With a `sniff` rule, services whose server speaks first, such as SSH and
+  SMTP, are reachable over TrustTunnel, multiplexed Sudoku, and Trojan and
+  VMess over XHTTP.
+- **The end of a download reaches the app at once.** When a website or server
+  closed the connection first, an app on Shadowsocks, on VMess, on Trojan over
+  WebSocket or XHTTP, or on any protocol over gRPC waited 30 seconds or longer
+  before it saw the end. The same held for Sudoku in `stream` and `poll` mode,
+  whose client also went on asking the node without a pause.
+- **A user cut off on gRPC is disconnected.** An account that was removed,
+  switched off or out of traffic kept a connection it already had over gRPC,
+  and went on using it.
+- A speed limit no longer cuts an upload when the other side has finished
+  sending, and a SOCKS app with one is told when its destination cannot be
+  reached.
+- UDP works over a Sudoku outbound with multiplex on.
+- Reports the server's CPU use to the panel, for its CPU alert
+  ([[use/webhooks#host-alerts]]).
+- **Sudoku in `stream` and `poll` mode:** a long download is no longer cut after
+  30 seconds or 2 minutes, a slow destination no longer ends an upload, a
+  proxy's passing error no longer ends the tunnel, and mihomo 1.19.31 and later
+  connect, with `multiplex` off or on but not `auto`. Its replay protection
+  uses a bounded amount of memory.
+- Uploads over mKCP no longer stall, an upload over XHTTP that ends in a close
+  arrives whole, and an XHTTP outbound with ALPN `http/1.1` uses TLS.
+
 ### v0.3.1 — 15 December 2026 {#node-v0-3-1}
 
 **Update the panel to v0.3.1 first**, then every node straight after:
@@ -492,7 +644,7 @@ licence key.
 - **WARP+ licence key**, put on the node's own WARP device without
   registering a new one; a refused key is logged with Cloudflare's reason and
   the node stays on free WARP. A WARP outbound that names an existing profile
-  by id and token now enrols ([[use/outbounds#warp-plus]]).
+  by id and token now enrols ([[use/endpoints#warp-plus]]).
 - **Nothing in a config can start a program:** the node refuses a
   configuration with OpenConnect's wrapper paths, Tor's executable path, extra
   arguments and plugins, or Tailscale's SSH server, naming the option.
@@ -603,11 +755,12 @@ updated from the panel ([[start/add-node]]).
 |---|---|---|
 | NX Mesh v0.1.1 | 15 December 2026 | Package updates, among them Tailscale 1.106.5; the admin has its own icon and serves its Persian font; multipath TCP is off; Go 1.27.5 ([[addons/mesh]]) |
 | NX Mesh v0.1.0 | 3 December 2026 | First release, free and open source; needs panel v0.3.0, and nodes v0.3.0 for the **Tailnet** drawer ([[addons/mesh]]) |
+| NX Insight v0.0.7 | 23 December 2026 | A switch for the subscription ordering, and nodes and inbounds left out of it, under **Settings → Ordering** ([[addons/insight#subscriptions-best-link-first]]) |
 | NX Insight v0.0.6 | 15 December 2026 | Clients on a node's own internal networks get a table of their own on the overview and are never judged; the matrix shows the connections a node refused, which needs panel and nodes v0.3.1 ([[addons/insight#overview]]); reads the newer form of NX's report; serves its Persian font; multipath TCP is off; package updates and Go 1.27.5 |
 | NX Insight v0.0.5 | 4 December 2026 | Needs panel v0.2.1. Mode B shares only the countries ticked on the **NX network** page, of Iran, Russia and China; NX's two feeds — hourly, how each client network and region fared, and daily, for licensed panels, how each protocol shape fared — in the **NX** tab of the AI analysis page; a node or inbound with too little traffic of its own for a network is placed in the subscription order by the daily feed ([[addons/insight]]) |
 | NX Insight v0.0.2 | 25 November 2026 | Needs panel v0.2.1. **Mode B**, off until turned on: hourly batches to NX and NX's report back ([[addons/insight]]); a **Settings** page for alerts, the AI model, the metrics token and the account |
 | NX Insight v0.0.1 | 23 November 2026 | First release; needs panel and nodes v0.2.0 ([[addons/insight]]) |
-| NX Shop v0.4.0 | 18 December 2026 | A new subscription link beside New configs ([[addons/shop-support#new-link]]); renewal behaviour, classic, add or fresh, for the shop and per product ([[addons/shop#renewal-behaviour]]); templates for the names of new panel accounts, and the customer's Telegram username kept, shown and searched ([[addons/shop#account-names]]); the customer buttons: Extra traffic only with a traffic product, New configs and New link switched off for customers, the trial button kept ([[addons/shop-support#customer-buttons]]); a customer trusted for card receipts ([[addons/shop-payments#approved-by-themselves]]); card payments at the plain price ([[addons/shop-payments#plain-amounts]]); automatic renewal when the traffic runs out ([[addons/shop#auto-renew-on-traffic]]) |
+| NX Shop v0.4.0 | 18 December 2026 | A new subscription link beside New configs ([[addons/shop-support#new-link]]); renewal behaviour, classic, add or fresh, for the shop and per product ([[addons/shop#renewal-behaviour]]); templates for the names of new panel accounts, and the customer's Telegram username kept, shown and searched ([[addons/shop#account-names]]); the customer buttons: More traffic only with a traffic product, New configs and New link switched off for customers, the trial button kept ([[addons/shop-support#customer-buttons]]); a customer trusted for card receipts ([[addons/shop-payments#approved-by-themselves]]); card payments at the plain price ([[addons/shop-payments#plain-amounts]]); automatic renewal when the traffic runs out ([[addons/shop#auto-renew-on-traffic]]) |
 | NX Shop v0.3.1 | 15 December 2026 | A switch that keeps customers in the chat, without the Telegram Mini App ([[addons/shop-portal#one-app-two-places]]); your own storefront's new accounts given to a panel operator or reseller ([[addons/shop-storefronts#making-a-storefront]]); accounts made on the panel before Shop: imported from the panel's contact field ([[addons/shop-import#from-this-panel]]), linked by hand on a customer's page, or added by the customer with the subscription link ([[addons/shop#accounts-from-before-shop]]); a storefront's own domain served behind a trusted proxy, such as the panel's addresses ([[addons/shop-storefronts#own-domain-behind-the-panel]]); fixes to matching phones when adopting accounts: Persian and Arabic digits, a trunk prefix after the country code, and a phone gate with several codes ([[addons/shop-import#from-this-panel]]); price fields take Persian digits and the minus sign; long field notes moved behind an ⓘ; Go 1.27.5 |
 | NX Shop v0.3.0 | 14 December 2026 | Storefronts: an agent sells your products under its own Telegram bot, name, colour, logo and prices, with its own admin and web app at `/s/<slug>/app/` or a domain of its own; its customers pay its own cards and gateways from its prepaid wallet, or yours with its margin to its wallet ([[addons/shop-storefronts]]). A bot serves one storefront: a token another storefront has is refused. A product made while Shop was registered with another panel is no longer sold ([[addons/shop#a-product]]). Support tickets in the bot, the web app and your group; new configs and last online for a service; the group's daily report and sale and error messages; a phone gate; a flood guard ([[addons/shop-support]]). Daily caps per card, receipts approved by themselves, USDT on TRON to your own address, the epay protocol for a gateway ([[addons/shop-payments]]). Agency applications, end dates and monthly minimums ([[addons/shop-agents]]). Import from MirzaBot ([[addons/shop-import]]). The admin's language and theme menus, as in the panel: light, dark or high contrast, five colours, a compact density, kept in the browser ([[addons/shop#the-admin]]) |
 | NX Shop v0.2.1 | 3 December 2026 | The admin opens inside Telegram when Shop's public address already ends with the admin's path ([[addons/shop-telegram#admin]]); `/receipts` in the bot's chat lists the receipts waiting; **🛠 Admin** in the bot's menu for a bound admin; a Telegram account that approves receipts only is told how to bind it; the pairing message names `/admin` and `/find` |
