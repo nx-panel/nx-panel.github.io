@@ -114,8 +114,7 @@ A seller sets its own on its **Bot** page, or follows yours.
 ## Transfer a service to someone else {#transfer}
 
 A customer can hand a service to another customer of the same storefront. Under
-**Settings**, **Customer buttons**, set **Customers transfer a service to
-someone else**: **Off** (the default), **With the shop's approval** or
+**Settings**, **Customer buttons**, set **Transfer by customers**: **Off** (the default), **With the shop's approval** or
 **Without approval**. A seller sets its own on its **Bot** page.
 
 1. On the service, the customer presses **🔁 Transfer to someone**, in the bot

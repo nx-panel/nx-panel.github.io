@@ -43,8 +43,8 @@ matched to its payment.
 
 ### Plain amounts {#plain-amounts}
 
-Under **Payment methods → Payment settings**, **Most added to make an amount
-unique** is how many amounts each price has: the price plus 1 up to that many
+Under **Payment methods → Payment settings**, **Most added** is how
+many amounts each price has: the price plus 1 up to that many
 units. At 1 a price has one amount, so while one customer's card payment is
 unpaid (up to a day, above) nobody else can pay that price by card; they are
 told every amount near it is held. Keep it well above the number of customers

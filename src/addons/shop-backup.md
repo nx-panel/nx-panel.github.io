@@ -22,7 +22,7 @@ the card-to-card receipts, encrypted with a key only you keep.
 | Setting | Default | What it does |
 | --- | --- | --- |
 | Every how many hours | `24` | `0` turns the schedule off. |
-| Archives kept on the host | `7` | Older ones are deleted. |
+| Archives kept | `7` | On this server; older ones are deleted. |
 | Send a copy off the host | on | To the panel's backup chat, or through Shop's bot. |
 
 Archives are written to `data/backups/` as `shop-<date>-<time>.nxsb`, and
