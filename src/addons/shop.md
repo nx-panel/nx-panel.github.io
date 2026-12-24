@@ -87,7 +87,8 @@ work, and nothing forces its order:
 2. **Your Telegram, as an admin**: open the link or scan the QR code and
    press Start. The Telegram account is bound to the admin you are signed in
    as: it approves receipts, opens the admin inside Telegram and uses the
-   bot's admin commands ([[shop-telegram]]).
+   bot's admin commands ([[shop-telegram]]). Other people get accounts of
+   their own on **Staff** ([[shop-staff]]).
 3. **Receipts group**: add the bot to your admins' group and send `/receipts`
    in the topic you want receipts in.
 4. **Cards for card-to-card**, if you take them ([[shop-payments]]).
@@ -112,16 +113,18 @@ choices are kept in this browser.
 | **Orders** | Every purchase. Refund a failed or fulfilled order to the wallet, all that is left of it or a part; cancel an unpaid one; or **Send again** a paid order whose panel call stopped. |
 | **Receipts** | Card-to-card receipts to approve or reject, the same queue as the Telegram topic; a receipt approved by itself can be turned down afterwards ([[shop-payments#approved-by-themselves]]). |
 | **Tickets** | Customers' support tickets: answer and close them ([[shop-support#tickets]]). |
-| **Customers** | Find a customer by name, Telegram id, email or phone; edit details, credit or pay out their wallet, read their statement, place an order for them; **Cancel**, **Resume** or **Delete** a service; delete the customer ([[shop#cancel-and-delete]]). |
+| **Customers** | Find a customer by name, Telegram id, email or phone; edit details, credit or pay out their wallet, read their statement, place an order for them; **Cancel**, **Resume** or **Delete** a service; delete the customer ([[shop#cancel-and-delete]]); **Move to another customer**, and the transfers waiting for approval ([[shop-support#transfer]]). |
 | **Agents** | Levels and agents ([[shop-agents]]). |
 | **Storefronts** | Your agents' own shops: their bot, prices, brand and admin, and whose money they take ([[shop-storefronts]]). |
 | **Reports** | Sales per period and currency, new against renewal, the renewal rate, top products and agents, what promotions and refunds cost, what the wallets hold. |
-| **Products** | Categories; new services from a panel plan, which may be sold as a renewal too; renewals (by days or calendar months, with optional traffic and cycle reset), extra traffic; prices per currency; take one off sale, or delete it ([[shop#categories]], [[shop#renewing-from-a-plan]]). |
+| **Products** | Categories; new services from a panel plan, which may be sold as a renewal too; renewals (by days or calendar months, with optional traffic and cycle reset), extra traffic; prices per currency; how many may be sold; take one off sale, or delete it ([[shop#categories]], [[shop#stock]], [[shop#renewing-from-a-plan]]). |
 | **Payment methods** | Cards and their daily caps, receipts approved by themselves, USDT on TRON, gateways (Shop's contract or epay) with their health, payment settings, the bank-SMS address and secret, exchange rates ([[shop-payments]]). |
 | **Codes** | Discount codes, gift codes, the referral reward ([[shop-promotions]]). |
 | **Bot texts** | Every message the bot sends, in your own words. |
+| **Help** | What customers read under **❓ Help** in the bot and the web app ([[shop-support#help]]). |
 | **Settings** | The bot (currency, trial, a channel to join first, top-up amounts, support, reminders, auto-renew, agency applications), customers' languages, reminders, broadcasts, the group's reports and the phone gate ([[shop-support]]), sign-in by email and SMS. |
 | **Set-up** | The checklist above. |
+| **Staff** | An account and a role for each person who works in the shop, and the log of what they did ([[shop-staff]]). |
 | **Security** | Your password, two-step sign-in, and the Telegram account bound to you ([[shop-telegram]]). |
 | **Backup** | The schedule, the archives, the key, and the check after a panel restore ([[shop-backup]]). |
 | **Import** | Customers, wallets, agents and services from MirzaBot ([[shop-import]]). |
@@ -168,6 +171,42 @@ category are under **Other**, last. With one group there is no category step.
 A hidden category takes its products off sale: customers neither see nor
 order them. Deleting a category moves its products to none; Shop says how many
 before it deletes.
+
+## How many may be sold {#stock}
+
+A new service's product can have a limit. In its form on **Products**, set
+**How many may be sold**:
+
+- **No limit**, the default.
+- **Total sold** counts the sales from the moment the limit is set. An order
+  refunded in full gives its place back; a service that ends does not.
+  **Count from now again** starts the count over, after a restock for
+  instance.
+- **Active at once** counts the services that run now, by the panel's dates,
+  which Shop reads once an hour. One that ended keeps its place for 3 days,
+  for a late renewal; then the place is free.
+
+**Places** is the number, and **When full** says what customers see: the
+product marked **sold out**, or no product at all. The list of products shows
+how many places are taken.
+
+Only new services take a place. A renewal and extra traffic are never refused,
+also on a full product. Free trials, accounts linked by hand and imported
+accounts are not counted.
+
+An unpaid order holds a place only while its payment is under way: until the
+payment's deadline, or while a receipt waits for a person. A customer holds
+one unpaid place of a limited product at a time; asked for another, Shop shows
+the first order, to pay or to cancel. Agents may hold several.
+
+A payment that comes after the deadline, when no place is left, stays in the
+customer's wallet: the order is cancelled and the customer is told. On a card
+receipt you see this before you approve it.
+
+Every storefront that sells the product shares its number. An order you place
+for a customer takes a place too: raise the number to sell one more. Customers
+never see how many places are left, and a seller sees only **Sold out** beside
+the product on **Prices**.
 
 ## Renewing from a plan {#renewing-from-a-plan}
 

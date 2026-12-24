@@ -88,7 +88,9 @@ photo or PDF of the receipt, or the bank's tracking number. The receipt
 waits in **Receipts** in Shop's admin and, once the bot is set up, in a
 forum topic of your admins' Telegram group with approve and reject buttons.
 
-- Only the Telegram users you list as approvers can decide a receipt.
+- In the group, only Managers and Sales with a paired Telegram can decide a
+  receipt, and the accounts that approve receipts only
+  ([[shop-staff#receipts-only]]).
 - A receipt decided anywhere (the admin, Telegram or the bank's SMS) is
   marked on its post. Approving it twice, or from two places at once, pays
   once.
@@ -132,7 +134,7 @@ their receipts wait for a person too, whatever the state; a turn-down does
 not start their count over. The page shows their card receipts approved by
 a person or the SMS against the number the rule asks, approved by
 themselves, turned down and turned down afterwards, and until when a
-turn-down holds them. Shop v0.4.1 sets **Trusted always** where the old
+turn-down holds them. Shop v0.5.0 sets **Trusted always** where the old
 switch was on, and **Always ask** for every customer with a receipt turned
 down afterwards.
 

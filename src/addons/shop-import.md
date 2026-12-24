@@ -72,7 +72,7 @@ panel**, press **Look first**, then **Import**.
 
 A customer the import makes is named after the panel account. Customers an
 earlier import made without a name are named after their oldest service
-when Shop is updated to v0.4.1.
+when Shop is updated to v0.5.0.
 
 - An account whose contact card has a **Telegram id** goes to that
   customer; Shop makes the customer when it has none.

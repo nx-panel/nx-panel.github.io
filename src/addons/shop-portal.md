@@ -37,7 +37,8 @@ unchanged. A seller chooses for its own bot on its **Bot** page
 
 - **My services**: the subscription link with a copy button and a QR code,
   usage, the expiry date, renew, add traffic, and the wallet-paid automatic
-  renewal.
+  renewal; a link that hands the service to someone else, when you allow it
+  ([[shop-support#transfer]]).
 - **Buy and pay**: by card with a photo, PDF or tracking number of the
   receipt, or through your gateway ([[shop-payments]]).
 - **The wallet**: its balance and top-up, gift codes, and their referral
@@ -45,6 +46,7 @@ unchanged. A seller chooses for its own bot on its **Bot** page
 - **An account they already have**, added by its subscription link, when
   you take such claims ([[shop#accounts-from-before-shop]]).
 - **The free trial**, when you offer one.
+- **Help**: how to connect, in your own words ([[shop-support#help]]).
 
 The app speaks the languages you turned on, each customer in their own, with
 a switch at the top. It says so when new services are paused, or when an

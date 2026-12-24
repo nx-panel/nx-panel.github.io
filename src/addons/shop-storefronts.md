@@ -142,10 +142,12 @@ username and password. It sees its own pages only.
 5. **Brand.** On **Bot**, its name, colour and logo for its web app, and the
    support contact and channel its bot names in place of yours. For a
    channel to join first, its bot must be an admin of that channel.
-   It also chooses whether its bot offers the **Mini App** and **accounts
-   customers already have**: as your shop does, or on or off for its own.
-6. **Texts.** On **Bot texts**, its own wording of any message; what it
-   leaves alone is your wording. A text, the seller's or yours, can use the
+   It also chooses whether its bot offers the **Mini App**, **accounts
+   customers already have** and transfers of a service
+   ([[shop-support#transfer]]): as your shop does, or its own choice.
+6. **Texts.** On **Help**, its own help for its customers
+   ([[shop-support#help]]). On **Bot texts**, its own wording of any message;
+   what it leaves alone is your wording. A text, the seller's or yours, can use the
    values listed under the editor and `if`, but no loops or formatting
    functions ([[shop#bot-texts]]).
 7. **Support and the group.** On **Tickets**, its own customers' support
@@ -215,9 +217,10 @@ When the panel is the proxy in front of Shop:
 ## What a seller cannot do {#what-a-seller-cannot-do}
 
 A seller's admin reaches its dashboard, orders, customers, receipts, tickets,
-prices, payment methods, bot, brand, texts, **My shop** with the group's
+prices, payment methods, bot, brand, texts, help, **My shop** with the group's
 reports, the phone gate and, when you allow them, broadcasts, and its own
 security. It cannot reach products, levels, agents, codes, the panel,
-settings, reports, backup, set-up or other storefronts, and it cannot refund,
-cancel, delete or resume a service, or credit or pay out a wallet. These stay
-yours.
+settings, reports, backup, set-up, staff or other storefronts, and it cannot
+refund, cancel, delete or resume a service, move one to another customer, or
+credit or pay out a wallet. These stay yours. It approves the transfers its own
+customers ask for ([[shop-support#transfer]]).
