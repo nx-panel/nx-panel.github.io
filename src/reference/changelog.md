@@ -25,12 +25,23 @@ and [the node](https://github.com/nx-panel/node/releases).
 - **A fresh renewal can start on first use.** `POST /api/v1/users/renew/{id}`
   with `fresh` takes `onFirstUse`: `true` starts the new period at the
   account's next connection, `false` starts it now and drops a plan length left
-  from before. An account never used is lengthened, as before.
+  from before. With `true` the length is given in `days`: `months` is refused,
+  since a calendar month is not a fixed length. An account never used is
+  lengthened, as before.
 - **A plan can limit configs.** **Limit configs** is in the plan form too, and
   every account created from the plan starts with it, in a batch and from a
   reseller that sells plans only as well ([[use/plans]]). Accounts already
   created do not change. In the API it is the plan's `configFilter`, which wins
   over the one in the body of a create that names the plan.
+- **Write to the vendor about your licence, and join the buyers' group.** The
+  **License** page has **Contact about the licence**: the main admin writes
+  there about activation, payment, a move or a clone verdict, and reads the
+  answer on the same page. The form is for licence problems only; a fault of
+  the panel or a feature request goes to GitHub issues. The licence key, the install's
+  id, the server's hardware ID and the panel's version are sent with a
+  message. **Buyers' Telegram group**, on the same page, gives an invitation
+  link to a private group: the Telegram account given when the licence was
+  bought gets in at once, and anybody else waits for the vendor's approval.
 
 ### v0.4.0 — 23 December 2026 {#panel-v0-4-0}
 
@@ -515,6 +526,12 @@ The first stable release. From this release on, the panel updates itself from
 its **Update** page ([[use/panel-update]]).
 
 ## Node
+
+### Next version — not released yet {#node-next}
+
+- **A newer core release.** In it a `masque-client`'s context ID option has a
+  new name, `disable_capsule_context_id`; the old one,
+  `capsule_include_context_id`, is still read.
 
 ### v0.4.0 — 23 December 2026 {#node-v0-4-0}
 
