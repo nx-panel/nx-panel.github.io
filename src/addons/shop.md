@@ -236,6 +236,31 @@ names was deleted, the account still gets its days and the order is done.
 **Backup** lists it as *renewed, but the plan's limits were refused*, for you
 to set them on the panel ([[shop-backup]]).
 
+### Renewing a trial {#renewing-a-trial}
+
+A trial renewed with a paid product becomes a normal account, and its
+subscription link stays the same:
+
+- **It is no longer a trial.** The customer can turn on its automatic renewal
+  and transfer it, and it is never deleted as an ended trial.
+- **It takes the name of a bought account**, by your template
+  ([[shop#account-names]]). An account you renamed on the panel keeps your name.
+- **It takes the plan's group**, and the trial's **Limit configs** rules are
+  lifted when the plan has none. A renewal product has no plan, so it leaves
+  the group and the limits.
+
+With the new name, protocols that sign in with the account's name need their
+configs fetched again: OpenVPN, OpenConnect, IKEv2, SSTP, MASQUE, Naive, HTTP,
+SOCKS and MTProxy. Extra traffic alone leaves a trial a trial.
+
+To sell only new services to a customer with a trial, turn off **Trials can be
+renewed** under **Settings**. The bot and the web app then offer **Buy** on a
+trial in place of renewal and extra traffic.
+
+A trial is deleted some days after it ends, as set on **Settings**, unless
+something was bought for that account. A second service the customer bought
+does not keep it.
+
 ## Renewal behaviour {#renewal-behaviour}
 
 What a renewal does with the days and traffic an account has left is set on

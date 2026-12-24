@@ -105,6 +105,9 @@ the web app:
 - **Keep the trial button after it is used**, off by default. On, a customer
   who took the trial still sees the button; pressed again, it answers with
   the text `trial.used`.
+- **Trials can be renewed**, on by default. Off, a trial offers a new service
+  instead of renewal and extra traffic ([[shop#renewing-a-trial]]). This one is
+  the same for every storefront.
 
 A seller sets its own on its **Bot** page, or follows yours.
 
