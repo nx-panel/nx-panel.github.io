@@ -244,14 +244,27 @@ on the product:
 | --- | --- | --- |
 | **Classic** (the default) | Added from the expiry, or from now when it has passed | A plan sets its volume and starts the cycle over; a renewal product adds its traffic and starts over when it says so |
 | **Add** | Added from the expiry, or from now | The renewal's traffic is added to what is left; nothing starts over |
-| **Fresh** | The period starts today: the days left are dropped | The renewal's volume, the cycle started over |
+| **Fresh** | The period starts over: the days left are dropped | The renewal's volume, the cycle started over |
 
 A customer with 10 days and 10 GB left who renews a 30-day 30 GB plan has
 40 days and 30 GB under Classic, 40 days and 40 GB under Add, and 30 days
-and 30 GB under Fresh. An account on hold (a plan counted from the first
-connection) keeps its own clock under Fresh. An order keeps the behaviour
-it was placed under. The bot and the web app tell the customer what Add and
-Fresh do before they pay.
+and 30 GB under Fresh. An order keeps the behaviour it was placed under.
+The bot and the web app tell the customer what Add and Fresh do before they
+pay.
+
+#### When a Fresh period starts {#fresh-start}
+
+It follows the plan, as a new account does. When the panel's plan has **Start
+on first connection**, the new period starts at the customer's next connection,
+at once if they are connected. With any other plan, and for a renewal product,
+it starts at the renewal, and an account that was counted from its first
+connection no longer is.
+
+An account that has never connected keeps the days it was sold: the renewal is
+added to them, and the clock still starts at the first connection.
+
+Starting at the next connection needs a panel newer than v0.4.0. On an older
+one every Fresh period starts at the renewal.
 
 ### When the traffic runs out {#auto-renew-on-traffic}
 
