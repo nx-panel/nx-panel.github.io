@@ -22,6 +22,10 @@ and [the node](https://github.com/nx-panel/node/releases).
   subscription page. The app needs Xray 26.9.30 or later, such as v2rayNG 2.4;
   Throne reads the link as well. No standard defines the link, so try your app
   first ([[protocols/ikev2-sstp#masque]]).
+- **A fresh renewal can start on first use.** `POST /api/v1/users/renew/{id}`
+  with `fresh` takes `onFirstUse`: `true` starts the new period at the
+  account's next connection, `false` starts it now and drops a plan length left
+  from before. An account never used is lengthened, as before.
 
 ### v0.4.0 — 23 December 2026 {#panel-v0-4-0}
 

@@ -14,6 +14,7 @@ tags: [reference]
 ### 下一版本 — 尚未发布 {#panel-next}
 
 - **MASQUE 服务器现在也能用于基于 Xray 的应用。** 此前只有 sing-box 应用会得到 `masque-server` 的条目。现在，提供 HTTP/3 的服务器也出现在 Xray JSON 配置中，`masque://` 链接会随其他分享链接一起下发，并显示在订阅页面上。应用需要 Xray 26.9.30 或以上，例如 v2rayNG 2.4；Throne 也能读取该链接。这种链接没有标准，因此请先用您的应用试一下（[[protocols/ikev2-sstp#masque]]）。
+- **重新开始的续费可以从首次使用起算。** `POST /api/v1/users/renew/{id}` 在 `fresh` 之外支持 `onFirstUse`：`true` 让新周期从账户的下次连接开始，`false` 则从现在开始，并清除以前套餐留下的时长。从未使用过的账户仍像以前一样延长。
 
 ### v0.4.0 — 2026 年 12 月 23 日 {#panel-v0-4-0}
 
