@@ -26,6 +26,11 @@ and [the node](https://github.com/nx-panel/node/releases).
   with `fresh` takes `onFirstUse`: `true` starts the new period at the
   account's next connection, `false` starts it now and drops a plan length left
   from before. An account never used is lengthened, as before.
+- **A plan can limit configs.** **Limit configs** is in the plan form too, and
+  every account created from the plan starts with it, in a batch and from a
+  reseller that sells plans only as well ([[use/plans]]). Accounts already
+  created do not change. In the API it is the plan's `configFilter`, which wins
+  over the one in the body of a create that names the plan.
 
 ### v0.4.0 — 23 December 2026 {#panel-v0-4-0}
 

@@ -204,7 +204,8 @@ node. The account's nodes, links and app configs then carry only the allowed
 ones, and a change applies without restarting a node. The list marks a limited
 account with a filter icon beside its name; hover it for the rules.
 
-Plans carry no limit. A batch of new users can have one (see
+A plan can carry a limit, and every account created from it starts with it (see
+[[use/plans]]). A batch of new users can have one too (see
 [[use/user-operations#creating-many-users-from-a-name-pattern]]), and
 **Allowed configs** sets or removes it on a selection (see
 [[use/user-operations#allowed-configs]]). A reseller that sells plans only

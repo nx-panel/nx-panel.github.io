@@ -142,7 +142,7 @@ tags: [users, subscriptions]
 
 开关旁的**显示结果**会在规则下方列出账户模板中的入站和端点，并按面板为节点判断的方式标出每项是否允许。账户的节点、链接和应用配置只包含允许的项，修改无需重启节点即可生效。列表中受限账户的名称旁有一个筛选图标，悬停即可查看规则。
 
-套餐不带限制。批量新建的用户可以带限制（见 [[use/user-operations#creating-many-users-from-a-name-pattern]]），**允许的配置**可在所选账户上设置或取消限制（见 [[use/user-operations#allowed-configs]]）。只销售套餐的代理不能更改它。
+套餐可以带限制，由它创建的每个账户都从该限制开始（见 [[use/plans]]）。批量新建的用户也可以带限制（见 [[use/user-operations#creating-many-users-from-a-name-pattern]]），**允许的配置**可在所选账户上设置或取消限制（见 [[use/user-operations#allowed-configs]]）。只销售套餐的代理不能更改它。
 
 ### 客户资料 {#customer-details}
 
