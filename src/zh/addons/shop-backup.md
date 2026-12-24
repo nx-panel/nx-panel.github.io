@@ -22,7 +22,7 @@ Shop 数据库的归档（在 Shop 运行期间获取的一致副本）加上卡
 
 归档以 `shop-<date>-<time>.nxsb` 的名称写入 `data/backups/`，每个都可以在同一页面上下载。**立即备份** 会马上生成一个。
 
-**服务器外的副本** 会通过面板自己的机器人，发送到你在面板上为备份选择的 Telegram 聊天（[[backup-destinations]]）；Shop 从不会看到该聊天。如果面板上关闭了这一项，副本会通过 Shop 的机器人发给每位已绑定 Telegram 的经理（[[shop-staff#staff-in-telegram]]）。Telegram 接受最大 50 MB 的文件：更大的归档会留在服务器上，页面会说明这一点。面板和 Telegram 都无法读取归档。
+**服务器外的副本** 会通过面板自己的机器人，发送到你在面板上为备份选择的 Telegram 聊天（[[backup-destinations]]）；Shop 从不会看到该聊天。如果面板上关闭了这一项，副本会通过 Shop 的机器人发给每位已绑定 Telegram 的经理（[[shop-staff#staff-in-telegram]]），以及在 Shop 中没有账户的 Telegram 账户（[[shop-staff#receipts-only]]）。Telegram 接受最大 50 MB 的文件：更大的归档会留在服务器上，页面会说明这一点。面板和 Telegram 都无法读取归档。
 
 使用 **PostgreSQL** 时，数据库由你负责，其备份也由你负责：像该服务器上的其他数据库一样使用 `pg_dump`。这时 Shop 的归档只包含凭证，并会注明这一点。
 

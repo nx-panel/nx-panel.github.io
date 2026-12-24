@@ -68,7 +68,7 @@ down, with the reason.
 
 ### Card groups {#card-groups}
 
-A card can be offered to some customers only. Name its **card groups** on
+A card can be offered to some customers only. Name its **Card groups** on
 the card form, separated by commas, and put customers in a group on their
 page under **Customers**, or tick rows on the list and choose **Put in this
 group** (the list also filters by group). A customer in a group is given the
@@ -89,7 +89,7 @@ waits in **Receipts** in Shop's admin and, once the bot is set up, in a
 forum topic of your admins' Telegram group with approve and reject buttons.
 
 - In the group, only Managers and Sales with a paired Telegram can decide a
-  receipt, and the accounts that approve receipts only
+  receipt, and the Telegram accounts with no account in Shop
   ([[shop-staff#receipts-only]]).
 - A receipt decided anywhere (the admin, Telegram or the bank's SMS) is
   marked on its post. Approving it twice, or from two places at once, pays

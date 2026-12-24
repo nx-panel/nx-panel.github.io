@@ -251,7 +251,9 @@ subscription link stays the same:
 
 With the new name, protocols that sign in with the account's name need their
 configs fetched again: OpenVPN, OpenConnect, IKEv2, SSTP, MASQUE, Naive, HTTP,
-SOCKS and MTProxy. Extra traffic alone leaves a trial a trial.
+SOCKS, Mixed, SSH and Mieru; a TrustTunnel client, which gets no config from
+the panel, is given the new name by hand. Extra traffic alone leaves a trial a
+trial.
 
 To sell only new services to a customer with a trial, turn off **Trials can be
 renewed** under **Settings**. The bot and the web app then offer **Buy** on a

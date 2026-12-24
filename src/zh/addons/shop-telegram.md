@@ -20,9 +20,10 @@ tags: [addons, security]
 现在这个 Telegram 账户已绑定到你的管理员账户。它以你的身份在 Telegram 内打开管理后台，
 可使用机器人的管理员命令；除非你的角色是客服，它还可以审核凭证。每个命令和按钮能做什么
 取决于你的角色（[[shop-staff#staff-in-telegram]]）。每个人从自己的账户绑定自己的
-Telegram；一个 Telegram 账户只属于一个人。
+Telegram；一个 Telegram 账户只属于一个人，绑定另一个账户会解除你之前那个账户的绑定。
 
-不属于任何人账户的 Telegram 账户只能审核凭证。**员工** 页会列出它们
+不属于任何人账户的 Telegram 账户（在 v0.5.0 之前绑定的）仍可通过和拒绝凭证、决定群组消息
+发到哪里，并收到机器人发送的备份，但不能打开管理后台。**员工** 页会列出它们
 （[[shop-staff#receipts-only]]）：在你自己的登录中重新连接，即可把它绑定到你。
 
 **安全** 页显示绑定到你的 Telegram 账户，**解除绑定** 会结束绑定，以及用该账户在 Telegram
@@ -45,7 +46,7 @@ Shop 账户一样保护它，并解除你已不再掌控的 Telegram 账户的�
 | `/sales` | 该群的某个话题 | 每笔销售的消息发到那里（[[shop-support#group-reports]]） |
 | `/errors` | 该群的某个话题 | 每个失败订单的消息发到那里 |
 
-在群的 General 话题中发送 `/sales`、`/errors` 或 `/tickets`，消息就发到 General 话题，而不是凭证话题。在另一个群中发送 `/receipts` 会把一切都转到那个群，其余三个命令需要在那里重新发送。只审核凭证的账户也可以发送这些命令（[[shop-staff#receipts-only]]）。
+在群的 General 话题中发送 `/sales`、`/errors` 或 `/tickets`，消息就发到 General 话题，而不是凭证话题。在另一个群中发送 `/receipts` 会把一切都转到那个群，其余三个命令需要在那里重新发送。在 Shop 中没有账户的 Telegram 账户也可以发送这些命令（[[shop-staff#receipts-only]]）。
 
 每日报告（[[shop-support#group-reports]]）在设定的整点发送；如果当时 Shop 没有运行或 Telegram 拒收，则在当天 Shop 运行着的下一个整点发送。迟发的报告覆盖的仍是按时发送时的那 24 小时。报告中的付款行用群的语言显示支付方式名称。
 
@@ -70,8 +71,8 @@ Shop 账户一样保护它，并解除你已不再掌控的 Telegram 账户的�
 
 客服和销售看到的是等待回复的工单，而不是销售额。销售还能看到凭证；客服没有 `/receipts`。
 
-只审核收据、未绑定任何管理员的 Telegram 账户，发送 `/admin`、`/find` 或 `/receipts` 时会收到
-如何绑定的说明。
+在 Shop 中没有账户的 Telegram 账户（[[shop-staff#receipts-only]]）在您自己的机器人中发送
+`/admin`、`/find` 或 `/receipts` 时，会收到如何绑定的说明。
 
 管理后台在 Shop 的公开地址后加上管理后台路径处打开。如果你设置的公开地址本身已以该路径结尾，
 Shop 不会再重复添加。

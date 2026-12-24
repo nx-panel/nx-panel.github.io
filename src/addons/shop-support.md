@@ -55,14 +55,17 @@ the web app. The button appears once a section is on and has a text.
    an **Emoji** if you like. The text is plain, up to 3,500 characters; web
    addresses in it become links.
 3. Add a **Video link**, an address that starts with `https://`, shown as a
-   button, and a **Picture**, PNG or JPEG up to 5 MB. Shop makes the picture
-   smaller and removes where it was taken. Videos are not uploaded to Shop.
+   button, and a **Picture**, PNG or JPEG up to 5 MB and 12.6 megapixels, so
+   an ordinary 12-megapixel phone photo passes, with neither side more than
+   ten times the other. Shop stores it smaller, 300 KB at most, and removes
+   where it was taken. Videos are not uploaded to Shop.
 4. Look at **As customers see it**, turn on **Shown to customers** and press
    **Save**.
 
 Up to 30 sections are shown in the order you give them; a shop with one section
 opens it at once. A customer whose language is left empty reads the
-storefront's main language, then any other the section is written in. A
+storefront's main language, then English, then any other the section is
+written in. A
 section with a title and no text is a draft: customers do not see it.
 
 A seller writes its own on its **Help** page. While it has none, **Start from
@@ -118,11 +121,12 @@ A customer can hand a service to another customer of the same storefront. Under
 **Without approval**. A seller sets its own on its **Bot** page.
 
 1. On the service, the customer presses **🔁 Transfer to someone**, in the bot
-   or the web app, and gets a link. It works once and for a day. Until it is
-   used the customer can cancel it.
+   or the web app, and gets a link. It works once and for a day. The
+   customer can cancel it until the service has moved, also while it waits
+   for approval.
 2. The receiver opens the link in the bot, sees the service's name and what is
-   left of its traffic and days, and presses **Accept, keep the link**,
-   **Accept, with a new link** or **Decline**.
+   left of its traffic and days, and presses **✅ Accept, keep the link**,
+   **🔗 Accept, with a new link** or **❌ Decline**.
 3. Without approval the service moves at once. With approval, one of your
    staff approves or refuses it first.
 
@@ -146,10 +150,22 @@ service that changed hands.
 A transfer is refused, with the reason, for:
 
 - a trial, a cancelled service, or one no longer on the panel;
-- a service with an order that waits for payment or is being made;
+- a service with an order of its owner that waits for payment, or with an
+  order that is being made;
+- a service whose delete is unfinished: the customer is told to contact the
+  shop, and the service has the tag **delete unfinished** on the customer's
+  page in the admin. It takes no cancel, resume or renewal meanwhile either.
+  When the panel turns out to still have the account, Shop drops the delete by
+  itself the next time something is asked of the service, two minutes or more
+  after it failed; otherwise deleting the service again finishes it;
+- a service on which another customer's receipt is being checked: decide that
+  receipt first;
 - a customer of another storefront;
 - an agent, as the giver or the receiver;
 - a service that was transferred less than a day ago.
+
+Another customer's unpaid order on the service is cancelled by the transfer,
+and that customer is told.
 
 A service that has expired can be transferred. Receiving works in the bot
 only, so a storefront with no bot offers no transfers.

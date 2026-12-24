@@ -53,7 +53,14 @@ sign-in is on and their Telegram account.
 
 - **A role** is changed in the list and holds at once, for a session already
   open too.
-- **New password** makes another one, shown once, and signs the person out.
+- **New password** makes another one, shown once, signs the person out and
+  turns their two-step sign-in off. They turn it on again on their
+  **Security** page. It does not unpair their Telegram account, which still
+  opens the admin from the bot with no password. After a lost phone that
+  account must come off too: the person presses **Unpair** on **Security**,
+  where they can then pair their new Telegram, or you press **Remove** beside the account
+  on **Set-up**, which lists the Telegram accounts of Managers and Sales. For
+  Support, not listed there, remove the person and add them again.
 - **Remove** ends their sessions and unpairs their Telegram. What they did
   stays in the activity log.
 
@@ -80,12 +87,16 @@ command or a button is used, on an old message too:
 
 ### Telegram accounts with no account in Shop {#receipts-only}
 
-A Telegram account paired in an early version, or one a Manager replaced with
-another, may belong to nobody's account. It still approves and turns down
-receipts in the group, may choose the group's topics and receives the backups
-sent through the bot. **Staff** lists these under **Approve receipts in
-Telegram, with no account**. Make an account for each person and have them
-pair from it, or press **Remove**.
+A Telegram account paired in a version before v0.5.0 may belong to nobody's
+account. Such an account still approves and turns down every receipt, chooses
+where the group's posts go ([[shop-telegram#group-commands]]) and receives the
+backups the bot sends. It does not open the admin. **Staff** lists these under
+**Paired in Telegram, with no account**, each with the tag **No account**.
+Make an account for each person and have them pair from it, or press
+**Remove**.
+
+From v0.5.0 a pairing link is always tied to the admin who is signed in, and
+pairing another Telegram account takes the earlier one off.
 
 ## The activity log {#activity}
 

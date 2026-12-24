@@ -22,9 +22,12 @@ The Telegram account is now bound to your admin account. It opens the admin
 inside Telegram as you and reaches the bot's admin commands and, unless your
 role is Support, approves receipts. What each command and button does follows
 your role ([[shop-staff#staff-in-telegram]]). Each person pairs their own
-Telegram from their own account; one Telegram account belongs to one person.
+Telegram from their own account; one Telegram account belongs to one person,
+and pairing another one takes your earlier one off.
 
-A Telegram account that belongs to nobody's account approves receipts only.
+A Telegram account that belongs to nobody's account, one paired before v0.5.0,
+still approves and turns down receipts, chooses where the group's posts go and
+receives the backups the bot sends, but does not open the admin.
 **Staff** lists these ([[shop-staff#receipts-only]]): pair again from your own
 sign-in to bind one to you.
 
@@ -52,7 +55,7 @@ A Manager sends these in your admins' group:
 `/sales`, `/errors` or `/tickets` sent in the group's General topic posts
 there, not in the receipts' topic. Sending `/receipts` in a different group
 moves everything to that group, and the other three commands must be sent
-again there. An account that approves receipts only may send them too
+again there. A Telegram account with no account in Shop may send them too
 ([[shop-staff#receipts-only]]).
 
 The daily report ([[shop-support#group-reports]]) is sent at its hour or,
@@ -89,9 +92,9 @@ the bot's main menu has **🛠 Admin**, which opens the same screen.
 Support and Sales see the tickets waiting instead of the sales. Sales also has
 the receipts; Support has no `/receipts`.
 
-A Telegram account that only approves receipts and is bound to no admin gets
-an answer saying how to bind it when it sends `/admin`, `/find` or
-`/receipts`.
+A Telegram account with no account in Shop ([[shop-staff#receipts-only]]) gets
+an answer saying how to bind it when it sends `/admin`, `/find` or `/receipts`
+to your own bot.
 
 The admin opens at Shop's public address with the admin's path after it. If
 the public address you set already ends with that path, Shop does not add it

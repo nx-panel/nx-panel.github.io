@@ -32,8 +32,9 @@ once.
 **The copy off the host** goes to the Telegram chat you chose for backups on
 the panel ([[backup-destinations]]), through the panel's own bot; Shop never
 sees that chat. When that is off on the panel, the copy goes through Shop's
-bot to each Manager paired with it ([[shop-staff#staff-in-telegram]]). Telegram
-takes files up to 50 MB: a larger
+bot to each Manager paired with it ([[shop-staff#staff-in-telegram]]), and to
+the Telegram accounts with no account in Shop ([[shop-staff#receipts-only]]).
+Telegram takes files up to 50 MB: a larger
 archive stays on the host, and the page says so. Neither the panel nor
 Telegram can read an archive.
 

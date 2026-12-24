@@ -130,7 +130,12 @@ username and password. It sees its own pages only.
    pressing **Start** there pairs it. From then on `/admin` in its bot opens
    this admin inside Telegram, and its account approves its receipts
    ([[shop-telegram]]). To have receipts in a group, it adds the bot to a
-   group of its own and sends `/receipts` there.
+   group of its own and sends `/receipts` there. Only the Telegram account
+   paired with the storefront's admin now approves its receipts and chooses
+   its group: an older account that v0.4.0 or an earlier version left on the
+   list does nothing, and is removed by itself at the first start after the
+   upgrade. Under **Receipts in a group** on **Bot**, each listed account has
+   **Remove**; removing the one paired now unpairs it too.
 3. **Prices.** On **Prices**, a price per product and currency, and **Sold**
    on for each product it sells. A product with no price, or switched off, is
    not sold in its storefront.
