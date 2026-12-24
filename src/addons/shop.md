@@ -222,7 +222,9 @@ Renewing from a plan:
    when it has expired;
 2. starts the traffic cycle over;
 3. sets the plan's volume, speed, IP and device limits, reset cycle and
-   templates on the account.
+   templates on the account, and its **Limit configs** rules when it has any.
+   A plan without them leaves the account's own limit as it is; to lift it,
+   edit the account on the panel.
 
 A customer moves to a bigger or a smaller plan in one purchase. The order
 keeps a copy of the plan as it was: editing the plan on the panel later does
