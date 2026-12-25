@@ -55,13 +55,21 @@ tags: [addons, backup]
 
 1. فروشگاه را طبق معمول روی سرور تازه نصب کنید ([[shop#install]])، بعد متوقفش
    کنید: `systemctl stop nx-addon-shop` یا `docker compose stop shop`.
-2. یک آرشیو را آن‌جا کپی کنید و با کلید بازیابی‌اش کنید:
+2. یک آرشیو را در `/opt/nx-addons/shop/data/backups/` کپی کنید و با کاربر root
+   با کلید بازیابی‌اش کنید:
 
    ```bash
-   nx-shop restore -i shop-20261004-120000.nxsb -key nxsb-…
+   systemd-run --quiet --pipe --collect --description=nx-shop \
+     --property=EnvironmentFile=/opt/nx-addons/shop/.env \
+     /opt/nx-addons/shop/bin/nx-shop restore \
+     -i /opt/nx-addons/shop/data/backups/shop-20261004-120000.nxsb -key nxsb-…
    ```
 
-   با Docker، اول آرشیو را در `data/backups/` کپی کنید، بعد:
+   `systemd-run` پاسخ‌های نصب را از `.env` به فرمان می‌دهد، همان‌طور که سرویس
+   آن‌ها را می‌گیرد؛ `bin/nx-shop` اگر مستقیم از شل اجرا شود آن‌ها را نمی‌خواند و
+   پایگاه‌دادهٔ شما را پیدا نمی‌کند.
+
+   با Docker، در `/opt/nx-addons/shop`:
 
    ```bash
    docker compose run --rm shop restore -i /data/backups/shop-….nxsb -key nxsb-…
@@ -78,7 +86,8 @@ tags: [addons, backup]
 `data/nx-credentials.json` را هم کپی کنید. وگرنه فروشگاه را در صفحهٔ
 **افزونه‌ها**ی پنل حذف کنید و دوباره ثبتش کنید ([[directory]]).
 
-`nx-shop backup` دستی یک آرشیو می‌گیرد، با همان کلید.
+همان فرمان با `backup` به‌جای `restore` و ادامه‌اش، دستی یک آرشیو می‌گیرد، با
+همان کلید. با Docker:‏ `docker compose run --rm shop backup`.
 
 ## بعد از بازیابی پنل {#after-a-panel-restore}
 

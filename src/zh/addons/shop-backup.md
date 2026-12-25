@@ -37,13 +37,18 @@ Shop 数据库的归档（在 Shop 运行期间获取的一致副本）加上卡
 ## 迁移到新服务器 {#moving-to-a-new-server}
 
 1. 照常在新服务器上安装 Shop（[[shop#install]]），然后停止它：`systemctl stop nx-addon-shop` 或 `docker compose stop shop`。
-2. 把一个归档复制过去，并用密钥还原：
+2. 把一个归档复制到 `/opt/nx-addons/shop/data/backups/` 中，并以 root 身份用密钥还原：
 
    ```bash
-   nx-shop restore -i shop-20261004-120000.nxsb -key nxsb-…
+   systemd-run --quiet --pipe --collect --description=nx-shop \
+     --property=EnvironmentFile=/opt/nx-addons/shop/.env \
+     /opt/nx-addons/shop/bin/nx-shop restore \
+     -i /opt/nx-addons/shop/data/backups/shop-20261004-120000.nxsb -key nxsb-…
    ```
 
-   使用 Docker 时，先把归档复制到 `data/backups/` 中，然后：
+   `systemd-run` 会把 `.env` 中的安装选项交给该命令，与服务得到它们的方式相同；直接在 shell 中启动的 `bin/nx-shop` 不会读取它们，也就找不到您的数据库。
+
+   使用 Docker 时，在 `/opt/nx-addons/shop` 中：
 
    ```bash
    docker compose run --rm shop restore -i /data/backups/shop-….nxsb -key nxsb-…
@@ -55,7 +60,7 @@ Shop 数据库的归档（在 Shop 运行期间获取的一致副本）加上卡
 
 面板的注册信息不在归档中。如果新服务器沿用旧地址，请一并复制 `data/nx-credentials.json`。否则，请在面板的 **扩展** 页面上移除 Shop，然后重新注册（[[directory]]）。
 
-`nx-shop backup` 可以用同一把密钥手动生成归档。
+把同一条命令中的 `restore` 及其后面的部分换成 `backup`，即可用同一把密钥手动生成归档。使用 Docker 时：`docker compose run --rm shop backup`。
 
 ## 面板还原之后 {#after-a-panel-restore}
 

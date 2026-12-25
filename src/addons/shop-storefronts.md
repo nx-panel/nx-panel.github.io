@@ -99,7 +99,9 @@ match, for you to settle with the customer and with whoever was paid.
 
 On the storefront's **Edit** you switch it off and on, change its mode, its
 panel account and its switches, give its admin a new password (which also
-turns off its two-step sign-in and ends its sessions), and set its domain.
+turns off its two-step sign-in, ends its sessions and unpairs its Telegram,
+as on **Staff**: [[shop-staff#add-a-person|Add a person]]), and set its
+domain.
 When the panel refuses a storefront's new account because that reseller's cap
 is full, the order's money goes back to the customer's wallet and the seller
 is told; your own sales are not paused.

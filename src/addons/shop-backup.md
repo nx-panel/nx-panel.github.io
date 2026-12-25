@@ -57,13 +57,21 @@ copy of the key with it, and without the key no archive can be restored.
 
 1. Install Shop on the new server as usual ([[shop#install]]), then stop it:
    `systemctl stop nx-addon-shop`, or `docker compose stop shop`.
-2. Copy an archive there and restore it with the key:
+2. Copy an archive into `/opt/nx-addons/shop/data/backups/` and restore it
+   with the key, as root:
 
    ```bash
-   nx-shop restore -i shop-20261004-120000.nxsb -key nxsb-…
+   systemd-run --quiet --pipe --collect --description=nx-shop \
+     --property=EnvironmentFile=/opt/nx-addons/shop/.env \
+     /opt/nx-addons/shop/bin/nx-shop restore \
+     -i /opt/nx-addons/shop/data/backups/shop-20261004-120000.nxsb -key nxsb-…
    ```
 
-   With Docker, copy the archive into `data/backups/` first, then:
+   `systemd-run` hands the command the install's answers in `.env`, as the
+   service gets them; started bare from a shell, `bin/nx-shop` does not read
+   them and would not find your database.
+
+   With Docker, in `/opt/nx-addons/shop`:
 
    ```bash
    docker compose run --rm shop restore -i /data/backups/shop-….nxsb -key nxsb-…
@@ -80,7 +88,9 @@ The panel's registration is not in the archive. If the new server keeps the
 old address, copy `data/nx-credentials.json` along. Otherwise remove Shop
 on the panel's **Addons** page and register it again ([[directory]]).
 
-`nx-shop backup` takes an archive by hand, with the same key.
+The same command with `backup` in place of `restore` and what follows it
+takes an archive by hand, with the same key. With Docker:
+`docker compose run --rm shop backup`.
 
 ## After a panel restore
 

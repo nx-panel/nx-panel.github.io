@@ -60,13 +60,21 @@ Telegram принимает файлы до 50 МБ: архив побольше
 1. Установите Shop на новый сервер как обычно ([[shop#install]]), затем
    остановите его: `systemctl stop nx-addon-shop` или `docker compose
    stop shop`.
-2. Скопируйте туда архив и восстановите его с ключом:
+2. Скопируйте архив в `/opt/nx-addons/shop/data/backups/` и восстановите его с
+   ключом от имени root:
 
    ```bash
-   nx-shop restore -i shop-20261004-120000.nxsb -key nxsb-…
+   systemd-run --quiet --pipe --collect --description=nx-shop \
+     --property=EnvironmentFile=/opt/nx-addons/shop/.env \
+     /opt/nx-addons/shop/bin/nx-shop restore \
+     -i /opt/nx-addons/shop/data/backups/shop-20261004-120000.nxsb -key nxsb-…
    ```
 
-   С Docker сначала скопируйте архив в `data/backups/`, затем:
+   `systemd-run` передаёт команде ответы установки из `.env`, как их получает
+   служба; запущенный просто из оболочки, `bin/nx-shop` их не читает и вашу
+   базу не найдёт.
+
+   С Docker, в `/opt/nx-addons/shop`:
 
    ```bash
    docker compose run --rm shop restore -i /data/backups/shop-….nxsb -key nxsb-…
@@ -84,7 +92,9 @@ Telegram принимает файлы до 50 МБ: архив побольше
 удалите Shop на странице **Дополнения** панели и зарегистрируйте его снова
 ([[directory]]).
 
-`nx-shop backup` снимает архив вручную, с тем же ключом.
+Та же команда с `backup` вместо `restore` и того, что за ним следует, снимает
+архив вручную, с тем же ключом. С Docker:
+`docker compose run --rm shop backup`.
 
 ## После восстановления панели {#after-a-panel-restore}
 

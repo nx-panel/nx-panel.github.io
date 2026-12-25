@@ -53,20 +53,51 @@ sign-in is on and their Telegram account.
 
 - **A role** is changed in the list and holds at once, for a session already
   open too.
-- **New password** makes another one, shown once, signs the person out and
-  turns their two-step sign-in off. They turn it on again on their
-  **Security** page. It does not unpair their Telegram account, which still
-  opens the admin from the bot with no password. After a lost phone that
-  account must come off too: the person presses **Unpair** on **Security**,
-  where they can then pair their new Telegram, or you press **Remove** beside the account
-  on **Set-up**, which lists the Telegram accounts of Managers and Sales. For
-  Support, not listed there, remove the person and add them again.
+- **New password** makes another one, shown once, signs the person out,
+  turns their two-step sign-in off and unpairs their Telegram account, which
+  no longer opens the admin from the bot or approves receipts. One press
+  covers a lost password, a lost authenticator app and a lost phone. Shop
+  says all this when you press the button, and asks you to press again. The
+  person signs in with the new password, turns two-step sign-in on again on
+  their **Security** page and pairs their Telegram there
+  ([[shop-telegram#pair-your-telegram]]). A password they change themselves
+  on **Security** keeps their Telegram paired. A Manager gives one to any
+  other member, another Manager too.
 - **Remove** ends their sessions and unpairs their Telegram. What they did
   stays in the activity log.
 
 The last Manager can be neither removed nor given a smaller role. Nobody
 changes their own role, removes themselves or resets their own password on
 this page.
+
+### A Manager's lost password {#manager-password}
+
+Another Manager gives the new password with **New password**, as for anyone
+else. When there is no other Manager to ask, set one on Shop's server, as
+root:
+
+```bash
+systemd-run --quiet --pipe --collect --description=nx-shop \
+  --property=EnvironmentFile=/opt/nx-addons/shop/.env \
+  /opt/nx-addons/shop/bin/nx-shop admin reset-password -user NAME -pass …
+```
+
+With Docker, in `/opt/nx-addons/shop`:
+
+```bash
+docker compose run --rm shop admin reset-password -user NAME -pass …
+```
+
+- Run it as written. `systemd-run` hands the command the install's answers
+  in `.env`, as the service gets them. Started bare from a shell,
+  `bin/nx-shop` does not read them: on PostgreSQL it would open a new, empty
+  database in `data/` and make the account there, not in your shop.
+- The password is at least 10 characters. The command also turns the
+  account's two-step sign-in off, ends its sessions and unpairs its Telegram,
+  as **New password** does. Sign in, then pair again on **Security**.
+- Type the username as **Staff** lists it. A name Shop does not know is made
+  a new Manager, and the command says so: `there was no admin "NAME"`. After
+  a typing mistake, sign in and remove that account on **Staff**.
 
 ## Staff in Telegram {#staff-in-telegram}
 

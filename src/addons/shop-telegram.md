@@ -33,7 +33,9 @@ sign-in to bind one to you.
 
 **Security** shows the Telegram account bound to you, and **Unpair** ends the
 binding, and every sign-in made inside Telegram with that account. Removing a
-person on **Staff**, or an approver on **Set-up**, ends both too.
+person on **Staff**, giving them a new password there (the list under
+[[shop-staff#add-a-person|Add a person]]), or removing an approver on
+**Set-up**, ends both too.
 
 ::: warning
 Inside Telegram, Shop does not ask for your password or your two-step code:
