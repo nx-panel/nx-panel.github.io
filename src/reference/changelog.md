@@ -14,7 +14,10 @@ and [the node](https://github.com/nx-panel/node/releases).
 
 ## Panel
 
-### Next version — not released yet {#panel-next}
+### v0.4.1 — 25 December 2026 {#panel-v0-4-1}
+
+Installs from the update button ([[use/panel-update]]). Take a backup, update
+the panel first, then the nodes. Nodes on v0.4.0 keep working with it.
 
 - **A MASQUE server reaches Xray-based apps.** Until now only sing-box apps got
   an entry for a `masque-server`. One that serves HTTP/3 is now in the Xray JSON
@@ -43,6 +46,11 @@ and [the node](https://github.com/nx-panel/node/releases).
   link to a private group: the Telegram account given when the licence was
   bought gets in at once, and anybody else waits for the vendor's approval
   ([[use/licence#contact]], [[use/licence#buyers-group]]).
+- **Tailnets.** The **Tailnet** drawer says what each state of a node on v0.4.1
+  means, and hides the last handshake, which such a node no longer reports
+  ([[addons/mesh]]).
+- Reading an account's links no longer gives it a WireGuard key on a fleet
+  without WireGuard.
 
 ### v0.4.0 — 23 December 2026 {#panel-v0-4-0}
 
