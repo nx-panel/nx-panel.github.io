@@ -1,6 +1,6 @@
 ---
 title: "Endpoints"
-description: "Serve WireGuard, OpenVPN and OpenConnect to your users with per-user keys and app config files, or connect a node to another network."
+description: "Serve WireGuard, OpenVPN, OpenConnect, IKEv2, SSTP and MASQUE to your users with an account each and app config files, or connect a node to another network."
 order: 12
 group: core
 tags: [protocols]
@@ -9,9 +9,11 @@ tags: [protocols]
 # Endpoints
 
 An [[~endpoint]] is an interface that is a way in and a way out at once.
-WireGuard, OpenVPN and OpenConnect are endpoints: users connect to them with
-the dedicated app for that protocol, and the panel gives each user a config
-file to import. Endpoints live under **Core configs → Endpoints** and reach
+WireGuard, OpenVPN, OpenConnect, IKEv2, SSTP and MASQUE are endpoints. Users
+connect with the dedicated app for that protocol or, for IKEv2 and SSTP, the
+VPN client built into their system, and the panel gives each user a config file
+to import. MASQUE has no file: sing-box and Xray-based apps read it from the
+[[~subscription]]. Endpoints live under **Core configs → Endpoints** and reach
 nodes through [[templates]], like inbounds.
 
 <NxShot page="endpoints" alt="The Endpoints page: a list of endpoint tags and types, with the listen address and the client address pool of each" />
@@ -128,11 +130,11 @@ See [[protocols/openvpn]] for the options and for client apps.
 
 An `ikev2-server` serves the VPN client built into Windows, macOS, iOS and
 Android, an `sstp-server` serves Windows with no app, and a `masque-server`
-serves sing-box apps 1.15 and later. They sign users in like the OpenVPN
-server, take a certificate the same way, and a change to the users reaches
-them without disconnecting anyone else. They need panel and node v0.4.0. See
-[[protocols/ikev2-sstp]] for their fields, the files the panel makes and how
-users set them up.
+serves sing-box apps 1.15 and later and Xray-based apps. They sign users in
+like the OpenVPN server, take a certificate the same way, and a change to the
+users reaches them without disconnecting anyone else. They need panel and node
+v0.4.0. See [[protocols/ikev2-sstp]] for their fields, the files the panel
+makes and how users set them up.
 
 ## Connecting out
 
@@ -305,5 +307,6 @@ and lists those references.
 - [[protocols/wireguard]], [[protocols/openvpn]], [[protocols/ikev2-sstp]]:
   protocol details.
 - [[templates]]: how endpoints reach nodes and users.
-- [[use/certificates]]: certificates for OpenVPN and OpenConnect.
+- [[use/certificates]]: certificates for OpenVPN, OpenConnect, IKEv2, SSTP and
+  MASQUE.
 - [[use/subscriptions]]: the subscription page that offers the files.

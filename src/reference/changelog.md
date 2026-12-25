@@ -14,6 +14,44 @@ and [the node](https://github.com/nx-panel/node/releases).
 
 ## Panel
 
+### v0.4.1 — 25 December 2026 {#panel-v0-4-1}
+
+Installs from the update button ([[use/panel-update]]). Take a backup, update
+the panel first, then the nodes. Nodes on v0.4.0 keep working with it.
+
+- **A MASQUE server reaches Xray-based apps.** Until now only sing-box apps got
+  an entry for a `masque-server`. One that serves HTTP/3 is now in the Xray JSON
+  profile too, and a `masque://` link goes with the share links and onto the
+  subscription page. The app needs Xray 26.9.30 or later, such as v2rayNG 2.4;
+  Throne reads the link as well. No standard defines the link, so try your app
+  first ([[protocols/ikev2-sstp#masque]]).
+- **A fresh renewal can start on first use.** `POST /api/v1/users/renew/{id}`
+  with `fresh` takes `onFirstUse`: `true` starts the new period at the
+  account's next connection, `false` starts it now and drops a plan length left
+  from before. With `true` the length is given in `days`: `months` is refused,
+  since a calendar month is not a fixed length. An account never used is
+  lengthened, as before.
+- **A plan can limit configs.** **Limit configs** is in the plan form too, and
+  every account created from the plan starts with it, in a batch and from a
+  reseller that sells plans only as well ([[use/plans]]). Accounts already
+  created do not change. In the API it is the plan's `configFilter`, which wins
+  over the one in the body of a create that names the plan.
+- **Write to the vendor about your licence, and join the buyers' group.** The
+  **License** page has **Contact about the licence**: the main admin writes
+  there about activation, payment, a move or a clone verdict, and reads the
+  answer on the same page. The form is for licence problems only; a fault of
+  the panel or a feature request goes to GitHub issues. The licence key, the install's
+  id, the server's hardware ID and the panel's version are sent with a
+  message. **Buyers' Telegram group**, on the same page, gives an invitation
+  link to a private group: the Telegram account given when the licence was
+  bought gets in at once, and anybody else waits for the vendor's approval
+  ([[use/licence#contact]], [[use/licence#buyers-group]]).
+- **Tailnets.** The **Tailnet** drawer says what each state of a node on v0.4.1
+  means, and hides the last handshake, which such a node no longer reports
+  ([[addons/mesh]]).
+- Reading an account's links no longer gives it a WireGuard key on a fleet
+  without WireGuard.
+
 ### v0.4.0 — 23 December 2026 {#panel-v0-4-0}
 
 Installs from the update button ([[use/panel-update]]). Node v0.4.0 comes with
@@ -498,6 +536,25 @@ its **Update** page ([[use/panel-update]]).
 
 ## Node
 
+### v0.4.1 — 25 December 2026 {#node-v0-4-1}
+
+A newer core release. Update the panel to v0.4.1 first ([[start/update]]).
+
+- **MASQUE client:** the context ID option has a new name,
+  `disable_capsule_context_id`; the old one, `capsule_include_context_id`, is
+  still read.
+- **The Docker image starts on ARM (arm64) servers.** The arm64 images
+  published so far ended at once with `/app/nx-node: not found`. The amd64
+  image and the script install were not affected.
+- **Naive outbounds work in the Docker image.** The image carried a library its
+  base system could not load, so the node skipped every naive outbound with a
+  warning. Naive inbounds and the script install were not affected.
+- **New engines for WireGuard and Tailscale.** A Tailscale login carries over:
+  the node keeps its device and its addresses in the tailnet. A tailnet without
+  a relay, such as one made with NX Mesh, reads as running once the node has
+  joined, where it stayed at starting. The node no longer reports when a peer
+  last shook hands ([[addons/mesh]]).
+
 ### v0.4.0 — 23 December 2026 {#node-v0-4-0}
 
 A new core release. Update the panel to v0.4.0 first ([[start/update]]).
@@ -785,6 +842,7 @@ updated from the panel ([[start/add-node]]).
 | Notifier v0.3.0 | 9 October 2026 | |
 | Notifier v0.2.0 | 4 October 2026 | |
 | Notifier v0.1.0 | 4 October 2026 | First release |
+| nx-migrate v0.1.6 | 25 December 2026 | A MASQUE server of 3x-ui, x-ui or PasarGuard becomes an NX endpoint and keeps its users; before, it was listed as something NX does not have ([[start/migrate]]). A transport named by `method`, the other name of `network`, comes across as what it is and not as plain TCP, and an HTTP header set in `rawSettings` is reported when it is dropped |
 | nx-migrate v0.1.5 | 15 December 2026 | Package updates and small fixes ([[start/migrate]]) |
 | nx-migrate v0.1.4 | 11 December 2026 | Users are created in the order of their ids in the old panel (Marzban: the order its API lists them) and keep the date they were created there (every panel except Hiddify, and older 3x-ui and x-ui versions that record none); a Marzban or PasarGuard date written without a time zone no longer stops the user list from being read; the wizard ships its own Persian font; Go 1.27.5 with security fixes ([[start/migrate]]) |
 | nx-migrate v0.1.3 | 25 November 2026 | Package updates and small fixes found by a linter ([[start/migrate]]) |

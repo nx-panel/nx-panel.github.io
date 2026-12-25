@@ -42,7 +42,7 @@ PEM), [[~reality|REALITY]] или без TLS. **За CDN** показывает,
 | TrustTunnel | TCP или UDP | TLS, обязательно | нет | [[protocols/more#trusttunnel]] |
 | Sudoku | TCP | нет (собственное шифрование) | нет | [[protocols/more#sudoku]] |
 | SOCKS, mixed | TCP | нет | нет | [[protocols/more#socks-http-and-mixed]] |
-| HTTP | TCP | TLS, REALITY, без TLS | нет | [[protocols/more#socks-http-and-mixed]] |
+| HTTP | TCP (HTTP/1.1, HTTP/2), по желанию UDP (HTTP/3) | TLS, REALITY, без TLS | нет | [[protocols/more#socks-http-and-mixed]] |
 | Ingress | TCP | TLS или без TLS | через своих потомков | [[protocols/ingress]] |
 | WireGuard (эндпоинт) | UDP | собственный у WireGuard | нет | [[protocols/wireguard]] |
 | OpenVPN (эндпоинт) | UDP или TCP | TLS (сертификат) | нет | [[protocols/openvpn]] |
@@ -96,6 +96,9 @@ WireGuard, OpenVPN, OpenConnect, IKEv2, SSTP и MASQUE — это [[~endpoint|э
 | WireGuard | файл `.conf` | да | да | да |
 | OpenVPN | файл `.ovpn` | нет | да | нет |
 | OpenConnect | сервер и данные для входа | нет | да | нет |
+| IKEv2 | файл `.mobileconfig`, `.sswan` или `.ps1` | нет | да, 1.15 и новее | нет |
+| SSTP | файл `.ps1` | нет | да, 1.15 и новее | нет |
+| MASQUE | да (`masque://`), если сервер отдаёт HTTP/3 | нет | да, 1.15 и новее | да, если сервер отдаёт HTTP/3 |
 
 Для VLESS, VMess и Trojan значение имеет и транспорт:
 
@@ -142,6 +145,6 @@ WireGuard, OpenVPN, OpenConnect, IKEv2, SSTP и MASQUE — это [[~endpoint|э
 ## Связанные страницы {#related}
 
 - [[use/inbounds]] — создание, редактирование и размещение инбаундов
-- [[use/endpoints]] — WireGuard, OpenVPN и OpenConnect
+- [[use/endpoints]] — WireGuard, OpenVPN, OpenConnect, IKEv2, SSTP и MASQUE
 - [[use/certificates]] — сертификаты, которые используют TLS-инбаунды
 - [[how/subscriptions]] — как собирается подписка

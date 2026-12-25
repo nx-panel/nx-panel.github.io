@@ -20,10 +20,10 @@ panel, and writes into your NX panel through its API.
 | Panel | Read from | What comes across |
 | --- | --- | --- |
 | **s-ui** | its database file, or the running panel | users, inbounds, outbounds, endpoints, routing, DNS, admins |
-| **3x-ui** | its database file, or the running panel | users, inbounds, WireGuard as endpoints, outbounds, routing, DNS, admins |
+| **3x-ui** | its database file, or the running panel | users, inbounds, WireGuard and MASQUE as endpoints, outbounds, routing, DNS, admins |
 | **x-ui** (the original and its forks) | its database file, or the running panel | the same as 3x-ui |
 | **Marzban** | the running panel | users, admins, inbounds, outbounds, routing, DNS |
-| **PasarGuard** | the running panel | the same as Marzban, plus WireGuard as endpoints; each core configuration becomes its own template |
+| **PasarGuard** | the running panel | the same as Marzban, plus WireGuard and MASQUE as endpoints; each core configuration becomes its own template |
 | **Hiddify** | the running panel | users and admins |
 | **Marzneshin** | the running panel | users and admins |
 | **Remnawave** | the running panel | users |
@@ -106,9 +106,9 @@ link.
   in NX, such as fallbacks, mux and TCP header obfuscation, are dropped with
   a note on the row. A REALITY inbound without a private key gets a new key, so
   its users need new links. Hysteria2 obfuscation (salamander and gecko) comes
-  across. An inbound whose transport NX does not have, such as XDRIVE or
-  MASQUE, is listed red: its clients could not reach it. Check each inbound
-  before you put it on a node.
+  across. An inbound whose transport NX does not have, such as XDRIVE, is listed
+  red: its clients could not reach it. Check each inbound before you put it on
+  a node.
 - **Each user keeps its inbounds.** Where the old panel (s-ui, 3x-ui, x-ui,
   Marzban, PasarGuard) put a user on only some of its inbounds, the NX user is
   limited to those with [[users#limiting-configs|Limit configs]], by their tags.
@@ -121,6 +121,13 @@ link.
   peer, becomes an NX WireGuard endpoint that does the same: each user keeps
   its key, but NX gives it a new tunnel address, so users need their new
   WireGuard config.
+- **MASQUE servers** of 3x-ui, x-ui and PasarGuard become an NX
+  [[protocols/ikev2-sstp#masque|MASQUE endpoint]], and their users stay users.
+  This needs panel and node v0.4.0. A 3x-ui or x-ui customer's profile keeps
+  working over HTTP/3 while the address, port, certificate, name and password
+  stay the same. NX serves no MASQUE over HTTP/2, so a profile held to it needs
+  the new link; so does every PasarGuard customer, because PasarGuard signs an
+  account in with its number and NX with its name.
 - **Switching the nodes off during the transfer** avoids thousands of updates:
   they are synced once at the end and switched back on even if the transfer
   fails. A node switched off in NX serves nobody, so the box is ticked by

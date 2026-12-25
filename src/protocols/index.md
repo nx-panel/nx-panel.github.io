@@ -40,7 +40,7 @@ none. **Behind a CDN** says whether a [[~front|domain front]] can carry it.
 | TrustTunnel | TCP or UDP | TLS, required | no | [[protocols/more#trusttunnel]] |
 | Sudoku | TCP | none (its own encryption) | no | [[protocols/more#sudoku]] |
 | SOCKS, mixed | TCP | none | no | [[protocols/more#socks-http-and-mixed]] |
-| HTTP | TCP | TLS, REALITY, none | no | [[protocols/more#socks-http-and-mixed]] |
+| HTTP | TCP (HTTP/1.1, HTTP/2), optionally UDP (HTTP/3) | TLS, REALITY, none | no | [[protocols/more#socks-http-and-mixed]] |
 | Ingress | TCP | TLS or none | through its children | [[protocols/ingress]] |
 | WireGuard (endpoint) | UDP | WireGuard's own | no | [[protocols/wireguard]] |
 | OpenVPN (endpoint) | UDP or TCP | TLS (certificate) | no | [[protocols/openvpn]] |
@@ -91,6 +91,9 @@ can see a different list in two apps.
 | WireGuard | `.conf` file | yes | yes | yes |
 | OpenVPN | `.ovpn` file | no | yes | no |
 | OpenConnect | server and sign-in details | no | yes | no |
+| IKEv2 | `.mobileconfig`, `.sswan` or `.ps1` file | no | yes, 1.15 and later | no |
+| SSTP | `.ps1` file | no | yes, 1.15 and later | no |
+| MASQUE | yes (`masque://`), when it serves HTTP/3 | no | yes, 1.15 and later | yes, when it serves HTTP/3 |
 
 For VLESS, VMess and Trojan the transport decides as well:
 
@@ -135,6 +138,6 @@ per user; nothing about the choice changes how you sell an account.
 ## Related
 
 - [[use/inbounds]] — creating, editing and placing inbounds
-- [[use/endpoints]] — WireGuard, OpenVPN and OpenConnect
+- [[use/endpoints]] — WireGuard, OpenVPN, OpenConnect, IKEv2, SSTP and MASQUE
 - [[use/certificates]] — the certificates TLS inbounds use
 - [[how/subscriptions]] — how a subscription is assembled

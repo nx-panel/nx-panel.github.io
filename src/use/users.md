@@ -204,7 +204,8 @@ node. The account's nodes, links and app configs then carry only the allowed
 ones, and a change applies without restarting a node. The list marks a limited
 account with a filter icon beside its name; hover it for the rules.
 
-Plans carry no limit. A batch of new users can have one (see
+A plan can carry a limit, and every account created from it starts with it (see
+[[use/plans]]). A batch of new users can have one too (see
 [[use/user-operations#creating-many-users-from-a-name-pattern]]), and
 **Allowed configs** sets or removes it on a selection (see
 [[use/user-operations#allowed-configs]]). A reseller that sells plans only
@@ -341,8 +342,8 @@ app may look connected while nothing passes. NX Insight then counts its
 retries as refused rather than as failed handshakes, and an account that
 lapsed does not look like a path going bad. Inbounds where the user name is
 the login (SOCKS, HTTP, Mixed, Naive, SSH, Mieru, TrustTunnel) and the
-WireGuard, OpenVPN and OpenConnect endpoints take the account off at once, as
-before. A user name may not begin with `nx-refused:`, the name the nodes keep
+WireGuard, OpenVPN, OpenConnect, IKEv2, SSTP and MASQUE endpoints take the
+account off at once. A user name may not begin with `nx-refused:`, the name the nodes keep
 such an account under.
 
 ## Users beyond the licence

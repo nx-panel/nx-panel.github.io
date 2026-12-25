@@ -142,7 +142,7 @@ tags: [users, subscriptions]
 
 开关旁的**显示结果**会在规则下方列出账户模板中的入站和端点，并按面板为节点判断的方式标出每项是否允许。账户的节点、链接和应用配置只包含允许的项，修改无需重启节点即可生效。列表中受限账户的名称旁有一个筛选图标，悬停即可查看规则。
 
-套餐不带限制。批量新建的用户可以带限制（见 [[use/user-operations#creating-many-users-from-a-name-pattern]]），**允许的配置**可在所选账户上设置或取消限制（见 [[use/user-operations#allowed-configs]]）。只销售套餐的代理不能更改它。
+套餐可以带限制，由它创建的每个账户都从该限制开始（见 [[use/plans]]）。批量新建的用户也可以带限制（见 [[use/user-operations#creating-many-users-from-a-name-pattern]]），**允许的配置**可在所选账户上设置或取消限制（见 [[use/user-operations#allowed-configs]]）。只销售套餐的代理不能更改它。
 
 ### 客户资料 {#customer-details}
 
@@ -209,7 +209,7 @@ NX Shop 等程序通过面板 API 为账户续期（见 [[reference/api]]）。
 
 对所选账户使用**启用**时，已过到期日或超出流量的账户会保持关闭，面板会告诉你有多少个；请先为它们续期。
 
-账户关闭后的七天内，其节点仍以“已拒绝”的状态保留它：应用仍能连到节点，但每个连接都会立即被关闭，因此应用可能显示已连接，却没有任何流量通过。NX Insight 会把它的重试计为“被拒绝”，而不是握手失败，这样过期的账户就不会看起来像一条变坏的路径。用户名即登录名的 inbound（SOCKS、HTTP、Mixed、Naive、SSH、Mieru、TrustTunnel）以及 WireGuard、OpenVPN 和 OpenConnect 端点仍会像以前一样立即移除该账户。用户名不能以 `nx-refused:` 开头，节点用这个名字保留此类账户。
+账户关闭后的七天内，其节点仍以“已拒绝”的状态保留它：应用仍能连到节点，但每个连接都会立即被关闭，因此应用可能显示已连接，却没有任何流量通过。NX Insight 会把它的重试计为“被拒绝”，而不是握手失败，这样过期的账户就不会看起来像一条变坏的路径。用户名即登录名的 inbound（SOCKS、HTTP、Mixed、Naive、SSH、Mieru、TrustTunnel）以及 WireGuard、OpenVPN、OpenConnect、IKEv2、SSTP 和 MASQUE 端点会立即移除该账户。用户名不能以 `nx-refused:` 开头，节点用这个名字保留此类账户。
 
 ## 超出许可证的用户 {#users-beyond-the-licence}
 

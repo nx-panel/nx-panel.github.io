@@ -1,6 +1,6 @@
 ---
 title: "IKEv2, SSTP and MASQUE"
-description: "Serve IKEv2 to the VPN client built into Windows, macOS, iOS and Android, SSTP to Windows with no app, and MASQUE to sing-box apps."
+description: "Serve IKEv2 to the VPN client built into Windows, macOS, iOS and Android, SSTP to Windows with no app, and MASQUE to sing-box and Xray-based apps."
 order: 12.5
 tags: [protocols, certificates]
 ---
@@ -15,7 +15,7 @@ v0.4.0; a node on an older version is not sent them.
 | --- | --- | --- | --- |
 | `ikev2-server` | The VPN client built into Windows, macOS and iOS; strongSwan on Android; sing-box apps 1.15 and later | UDP 500 and 4500, optionally TCP | `.mobileconfig`, `.sswan`, `.ps1` |
 | `sstp-server` | Windows with no app; sing-box apps 1.15 and later | TCP, TLS on 443 | `.ps1` |
-| `masque-server` | sing-box apps 1.15 and later | UDP (HTTP/3) or TCP (HTTP/1.1), with TLS | none: the subscription entry |
+| `masque-server` | sing-box apps 1.15 and later; over HTTP/3 also Xray-based apps such as v2rayNG 2.4 and later, and Throne | UDP (HTTP/3) or TCP (HTTP/1.1), with TLS | none: the subscription entry or the share link |
 
 ::: warning Easy to recognise
 IKEv2 is IPsec, which a filter recognises at once and many networks block.
@@ -132,14 +132,22 @@ run over TCP, 3 over QUIC; empty is all three), **URI template path**,
 **Advertised routes**, **MTU** and **UDP timeout** under the advanced ones.
 No client connects over HTTP/2, so the panel refuses a server with version 2
 alone: add 1 or 3.
-Only sing-box apps 1.15 and later read it.
+
+sing-box apps 1.15 and later read it over either version. Xray-based apps need
+Xray 26.9.30 or later and a server that serves HTTP/3: they get it in the
+Xray JSON profile and as a `masque://` link. No standard defines that link; the
+panel writes the form v2rayNG (2.4 and later) and Throne read. An app that does
+not know it skips the line or shows an error for it, so try yours first. A
+server on version 1 alone, an account with a colon in its name and a path with
+a variable other than `{target}` and `{ipproto}` have no entry for these apps.
 
 ## Apps {#apps}
 
-The subscription entries of all three go only to sing-box apps that name
-version 1.15 or later ([[use/subscriptions#app-versions]]); an older app's
-profile leaves them out and keeps the rest. Clash apps, Xray-based apps and
-share links get no entry for them.
+Among sing-box apps, the subscription entries of all three go only to those
+that name version 1.15 or later ([[use/subscriptions#app-versions]]); an older
+app's profile leaves them out and keeps the rest. Xray-based apps and share
+links carry [MASQUE](#masque) and not IKEv2 or SSTP. Clash apps get no entry for
+any of them.
 
 ## Related {#related}
 

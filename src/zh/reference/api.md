@@ -147,7 +147,7 @@ curl -s https://panel.example.com:28431/api/v1/users?limit=5 \
 
 ### WARP 端点（`masque-client`） {#own-warp}
 
-不填 `server` 的 `masque-client` 是 Cloudflare WARP，使用下列键。填了服务器的则是连接该服务器的核心 MASQUE 客户端，改用它自己的键：`server`、`server_port`、`username`、`password`、`tls`、`path`、`version`、`headers`、`protocol`、`http2_connect_mode`、`capsule_include_context_id`、`address` 以及拨号选项。
+不填 `server` 的 `masque-client` 是 Cloudflare WARP，使用下列键。填了服务器的则是连接该服务器的核心 MASQUE 客户端，改用它自己的键：`server`、`server_port`、`username`、`password`、`tls`、`path`、`version`、`headers`、`protocol`、`http2_connect_mode`、`disable_capsule_context_id`、`address` 以及拨号选项。节点 0.4.0 使用含义相反的旧名 `capsule_include_context_id`；面板两个名称都接受，并向每个节点发送它能识别的那一个。
 
 | 键 | 表单中 |
 |---|---|

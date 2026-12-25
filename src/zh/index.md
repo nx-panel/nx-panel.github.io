@@ -68,4 +68,7 @@ features:
   <span>Tailscale</span>
   <span>OpenVPN</span>
   <span>OpenConnect</span>
+  <span>IKEv2</span>
+  <span>SSTP</span>
+  <span>MASQUE</span>
 </div>

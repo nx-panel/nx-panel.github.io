@@ -35,8 +35,8 @@ Some inbounds are left out or changed on the way:
 - **An entry the app could not use** is dropped rather than written broken,
   because one bad entry makes some apps reject the whole file.
 
-[[~endpoint|Endpoints]] (WireGuard, OpenVPN, OpenConnect) appear as the tunnel
-the app dials. WireGuard keys and the user's address inside the tunnel are
+[[~endpoint|Endpoints]] (WireGuard, OpenVPN, OpenConnect, IKEv2, SSTP, MASQUE)
+appear as the tunnel the app dials. WireGuard keys and the user's address inside the tunnel are
 made by the panel from the user's id, so the file and the node always agree.
 
 ## 2. Addresses and fronts: add, never multiply
