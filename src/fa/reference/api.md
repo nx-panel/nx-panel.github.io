@@ -185,7 +185,9 @@ curl -s https://panel.example.com:28431/api/v1/users?limit=5 \
 را می‌گیرد. اگر سروری نام ببرد، کلاینت MASQUE هسته به آن سرور است و به‌جای آن
 کلیدهای خودش را می‌گیرد: `server`، `server_port`، `username`، `password`،
 `tls`، `path`، `version`، `headers`، `protocol`، `http2_connect_mode`،
-`capsule_include_context_id`، `address` و گزینه‌های dial.
+`disable_capsule_context_id`، `address` و گزینه‌های dial. نود 0.4.0 گزینه‌ی
+context ID را با نام `capsule_include_context_id` و معنای برعکس می‌شناسد؛ پنل هر
+دو نام را می‌پذیرد و برای هر نود نامی را می‌فرستد که همان نود می‌خواند.
 
 | کلید | در فرم |
 |---|---|

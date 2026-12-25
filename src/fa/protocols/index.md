@@ -96,7 +96,7 @@ WireGuard، OpenVPN، OpenConnect، IKEv2، SSTP و MASQUE [[~endpoint|اندپ�
 | OpenConnect | سرور و اطلاعات ورود | خیر | بله | خیر |
 | IKEv2 | فایل `.mobileconfig`، `.sswan` یا `.ps1` | خیر | بله، نسخه‌ی 1.15 به بعد | خیر |
 | SSTP | فایل `.ps1` | خیر | بله، نسخه‌ی 1.15 به بعد | خیر |
-| MASQUE | خیر | خیر | بله، نسخه‌ی 1.15 به بعد | خیر |
+| MASQUE | بله (`masque://`)، وقتی HTTP/3 بدهد | خیر | بله، نسخه‌ی 1.15 به بعد | بله، وقتی HTTP/3 بدهد |
 
 برای VLESS، VMess و Trojan ترنسپورت هم تعیین‌کننده است:
 

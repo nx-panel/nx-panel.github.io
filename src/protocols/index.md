@@ -93,7 +93,7 @@ can see a different list in two apps.
 | OpenConnect | server and sign-in details | no | yes | no |
 | IKEv2 | `.mobileconfig`, `.sswan` or `.ps1` file | no | yes, 1.15 and later | no |
 | SSTP | `.ps1` file | no | yes, 1.15 and later | no |
-| MASQUE | no | no | yes, 1.15 and later | no |
+| MASQUE | yes (`masque://`), when it serves HTTP/3 | no | yes, 1.15 and later | yes, when it serves HTTP/3 |
 
 For VLESS, VMess and Trojan the transport decides as well:
 

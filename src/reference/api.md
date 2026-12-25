@@ -183,7 +183,9 @@ A `masque-client` that names no `server` is Cloudflare WARP and takes the keys
 below. One that names a server is the core's MASQUE client to that server and
 takes its keys instead: `server`, `server_port`, `username`, `password`,
 `tls`, `path`, `version`, `headers`, `protocol`, `http2_connect_mode`,
-`capsule_include_context_id`, `address` and the dial options.
+`disable_capsule_context_id`, `address` and the dial options. Node 0.4.0 knows
+the context ID option as its opposite, `capsule_include_context_id`; the panel
+accepts either name and sends each node the one it reads.
 
 | Key | On the form |
 |---|---|

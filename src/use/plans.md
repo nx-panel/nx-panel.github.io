@@ -43,6 +43,7 @@ Press **Add** on the **Plans** page (in the sidebar under **Users**).
 | **Speed limit**, **Address limit**, **Device limit** | as on a user. `0` is unlimited. See [[use/users]]. |
 | **Auto reset** | reset the used traffic on a cycle: every N days, weekly, monthly or yearly, in the Gregorian or Persian calendar. See [[use/users#reset-cycles]]. |
 | **All templates**, **Templates** | which templates, and so which nodes, the plan's accounts are served on |
+| **Limit configs** | serve the plan's accounts only on some of those templates' inbounds and endpoints. The rules are the user form's: see [[use/users#limiting-configs]]. |
 | **Group** | written onto every account the plan creates |
 | **Name prefix**, **Name suffix** | wrapped around the name typed at creation: a prefix of `r1_` turns `ali` into `r1_ali` |
 | **Description** | a note for you |

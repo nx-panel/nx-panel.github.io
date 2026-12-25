@@ -31,6 +31,8 @@ page.
 | **Buy a licence** / **Renew or upgrade** / **Move the licence to this machine** | opens the checkout (below) |
 | **Limits & usage** | for users and nodes: how many you have (**Used**) and how many the licence covers (**Allowed**). A count over the limit is shown in red. The expiry date is under the table. |
 | **License key** and **Activate** | for a key you received by hand |
+| **Buyers' Telegram group** | an invitation to the buyers' private group, on a licensed panel ([below](#buyers-group)) |
+| **Contact about the licence** | a form that writes to the vendor, once a licence is installed ([below](#contact)) |
 | **Contributor key** | only while an addon has registered one: its fingerprint, how it is sent and since when ([below](#contributor-key)) |
 
 ## Buying a licence
@@ -117,6 +119,59 @@ for 14 days, it runs on the free tier until it can again, and a banner warns a
 week before that happens. If the server sits behind a firewall, allow
 outbound HTTPS to that address. **Recheck online** tries straight away.
 
+## Contact about the licence {#contact}
+
+Once a licence is installed, the **License** page has a form under
+**Contact about the licence**. Use it for problems with the licence only:
+activation, payment, a move or a clone verdict. It stays open when the licence
+has expired or was refused, which is when you need it. To report a fault of
+the panel or ask for a feature, open an
+[issue on GitHub](https://github.com/nx-panel/panel/issues) instead.
+
+1. Write what happened and since when, and press **Send**. The message is text
+   only, up to 4,000 characters.
+2. The answer appears on the same page. While one waits for you, a banner on
+   the other pages says so.
+
+These go with every message: the licence key itself, this install's id, this
+server's hardware ID and the panel's version. Do not write passwords or other
+keys in the text.
+
+The panel does not store the conversation. It is kept by the licence service
+and belongs to this install, so after a reinstall or a move to another server
+the form starts empty.
+
+The form is closed for a licence that has not been paid for yet, and opens once
+the payment is confirmed. A panel that never had a licence has no form: the
+vendor's contact details are at the bottom of the checkout page.
+
+## Buyers' Telegram group {#buyers-group}
+
+A private group for people who run NX with a licence. To join:
+
+1. Open **License** and press **Get an invitation link** under
+   **Buyers' Telegram group**. Right after a purchase, the checkout page has a
+   button for it too.
+2. Open the link. It starts a chat with the group's bot, works for one Telegram
+   account and expires within a day.
+3. Press the bot's button and ask to join.
+
+| Who opens the link | What happens |
+| --- | --- |
+| The Telegram account you gave when you bought the licence | gets in at once |
+| Any other account: a colleague, or yours if you gave an email address | waits until the vendor approves it; the bot sends the answer |
+
+For one more person, press **Get a link for another account** and send them the
+new link. Whoever opens it is tied to your licence.
+
+The bot writes to members three days before the licence ends. Without a
+renewal, everyone who joined on it leaves the group three days after the end.
+After renewing, send `/start` to the bot to come back.
+
+Joining needs a licence in force with a confirmed payment. If the page says the
+licence needs the vendor's attention first, write to them with
+[the form](#contact).
+
 ## Contributor key
 
 An addon that shares path data with NX — NX Insight, once its sharing is
@@ -139,7 +194,8 @@ key's fingerprint, how it is sent and since when.
 
 ## Questions and refunds
 
-There is no refund button in the panel or on the checkout page. The vendor's
+For a question about your licence, use [the form](#contact) on the **License**
+page. There is no refund button in the panel or on the checkout page. The vendor's
 Telegram, email address and phone number are at the bottom of every checkout
 page.
 

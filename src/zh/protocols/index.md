@@ -78,7 +78,7 @@ WireGuard、OpenVPN、OpenConnect、IKEv2、SSTP 和 MASQUE 是[[~endpoint|端�
 | OpenConnect | 服务器和登录信息 | 否 | 是 | 否 |
 | IKEv2 | `.mobileconfig`、`.sswan` 或 `.ps1` 文件 | 否 | 是，1.15 及以上版本 | 否 |
 | SSTP | `.ps1` 文件 | 否 | 是，1.15 及以上版本 | 否 |
-| MASQUE | 否 | 否 | 是，1.15 及以上版本 | 否 |
+| MASQUE | 是（`masque://`），服务器提供 HTTP/3 时 | 否 | 是，1.15 及以上版本 | 是，服务器提供 HTTP/3 时 |
 
 对 VLESS、VMess 和 Trojan 来说，传输也起决定作用：
 

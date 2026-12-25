@@ -11,6 +11,17 @@ tags: [reference]
 
 ## 面板 {#panel}
 
+### v0.4.1 — 2026 年 12 月 25 日 {#panel-v0-4-1}
+
+通过更新按钮安装（[[use/panel-update]]）。请先备份，先更新面板，再更新节点。v0.4.0 的节点可继续配合使用。
+
+- **MASQUE 服务器现在也能用于基于 Xray 的应用。** 此前只有 sing-box 应用会得到 `masque-server` 的条目。现在，提供 HTTP/3 的服务器也出现在 Xray JSON 配置中，`masque://` 链接会随其他分享链接一起下发，并显示在订阅页面上。应用需要 Xray 26.9.30 或以上，例如 v2rayNG 2.4；Throne 也能读取该链接。这种链接没有标准，因此请先用您的应用试一下（[[protocols/ikev2-sstp#masque]]）。
+- **重新开始的续费可以从首次使用起算。** `POST /api/v1/users/renew/{id}` 在 `fresh` 之外支持 `onFirstUse`：`true` 让新周期从账户的下次连接开始，`false` 则从现在开始，并清除以前套餐留下的时长。使用 `true` 时，时长须以 `days` 给出：`months` 会被拒绝，因为日历月没有固定长度。从未使用过的账户仍像以前一样延长。
+- **套餐可以限制配置。** 套餐表单中也有**限制配置**，由该套餐创建的每个账户都从该限制开始，批量创建和只销售套餐的代理也一样（[[use/plans]]）。已创建的账户不变。在 API 中它是套餐的 `configFilter`，优先于指定该套餐的创建请求正文中的值。
+- **就许可证联系供应商，并加入买家群组。** **许可证** 页面新增 **许可证问题联系**：主管理员在这里就激活、付款、迁移或克隆判定留言，并在同一页面阅读答复。此表单仅用于许可证问题；面板故障或功能建议请到 GitHub 提交 issue。许可证密钥、本安装的 ID、服务器的硬件 ID 和面板版本会随留言一起发送。同一页面上的 **买家 Telegram 群组** 提供进入私密群组的邀请链接：购买许可证时填写的 Telegram 账号可立即加入，其他人需等待供应商批准（[[use/licence#contact]]、[[use/licence#buyers-group]]）。
+- **Tailnet。** **Tailnet** 抽屉会说明 v0.4.1 节点每种状态的含义，并隐藏此类节点不再报告的最近一次握手（[[addons/mesh]]）。
+- 在没有使用 WireGuard 的环境中，读取账户的链接不再为其生成 WireGuard 密钥。
+
 ### v0.4.0 — 2026 年 12 月 23 日 {#panel-v0-4-0}
 
 通过更新按钮安装（[[use/panel-update]]），与节点 v0.4.0 一同发布。请先备份，先更新面板，再更新节点。仍在 v0.3 的节点在此版本中继续工作：面板会按它能读懂的形式发送配置。如需退回 v0.3，请恢复该备份：旧面板读不懂已移动的 WARP 条目。
@@ -234,6 +245,13 @@ v0.1.2 节点配合使用，它们只是缺少下面的路径计数；v0.2.0 节
 
 ## 节点 {#node}
 
+### 下一版本 — 尚未发布 {#node-next}
+
+- **更新的核心版本。** 其中 `masque-client` 的 context ID 选项换了新名称 `disable_capsule_context_id`；旧名称 `capsule_include_context_id` 仍可读取。
+- **Docker 镜像可在 ARM（arm64）服务器上启动。** 此前发布的 arm64 镜像会立即以 `/app/nx-node: not found` 退出。amd64 镜像和脚本安装不受影响。
+- **naive 出站可在 Docker 镜像中使用。** 镜像原先带的库无法被其基础系统加载，因此节点会跳过所有 naive 出站并给出警告。naive 入站和脚本安装不受影响。
+- **WireGuard 和 Tailscale 使用新的引擎。** Tailscale 登录会保留：节点在 tailnet 中仍是同一设备，地址不变。没有中继的 tailnet（例如用 NX Mesh 创建的）在节点加入后显示为运行中，而以前会停留在启动中。节点不再报告与对端最近一次握手的时间（[[addons/mesh]]）。
+
 ### v0.4.0 — 2026 年 12 月 23 日 {#node-v0-4-0}
 
 新的核心版本。请先把面板更新到 v0.4.0（[[start/update]]）。
@@ -418,6 +436,7 @@ tailnet 报告。如果某个模板的路由规则设置了 `fallback_delay`，�
 | Notifier v0.3.0 | 2026 年 10 月 9 日 | |
 | Notifier v0.2.0 | 2026 年 10 月 4 日 | |
 | Notifier v0.1.0 | 2026 年 10 月 4 日 | 首个版本 |
+| nx-migrate 下一版本 | 尚未发布 | 3x-ui、x-ui 或 PasarGuard 的 MASQUE 服务器会变成 NX 端点并保留其用户；此前它被列为 NX 没有的内容（[[start/migrate]]）。用 `method`（`network` 的另一个名称）指定的传输现在按原样迁移，而不是变成普通 TCP；`rawSettings` 中的 HTTP 头被丢弃时会给出提示 |
 | nx-migrate v0.1.5 | 2026 年 12 月 15 日 | 软件包更新和小修复（[[start/migrate]]） |
 | nx-migrate v0.1.4 | 2026 年 12 月 11 日 | 用户按其在旧面板中的 id 顺序创建（Marzban：按其 API 列出的顺序），并保留在旧面板中的创建日期（除 Hiddify 以及不记录该日期的较旧版本 3x-ui 和 x-ui 外的所有面板）；Marzban 或 PasarGuard 中不带时区的日期不再导致用户列表读取中断；向导自带波斯语字体；Go 1.27.5 及安全修复（[[start/migrate]]） |
 | nx-migrate v0.1.3 | 2026 年 11 月 25 日 | 软件包更新和 linter 发现的小修复（[[start/migrate]]） |

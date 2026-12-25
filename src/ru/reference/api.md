@@ -186,7 +186,10 @@ curl -s https://panel.example.com:28431/api/v1/users?limit=5 \
 ниже. Если сервер назван, это клиент MASQUE ядра к этому серверу со своими
 ключами: `server`, `server_port`, `username`, `password`, `tls`, `path`,
 `version`, `headers`, `protocol`, `http2_connect_mode`,
-`capsule_include_context_id`, `address` и параметры подключения.
+`disable_capsule_context_id`, `address` и параметры подключения. Узел 0.4.0
+знает параметр context ID под именем `capsule_include_context_id` с обратным
+смыслом; панель принимает оба имени и отправляет каждому узлу то, которое он
+читает.
 
 | Ключ | В форме |
 |---|---|
