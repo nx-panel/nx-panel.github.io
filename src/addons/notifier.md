@@ -191,15 +191,15 @@ hears, and every kind of notice, each on or off:
 | When | Notices |
 | --- | --- |
 | On your schedule | Expiry coming, traffic running low. Each is said once and re-arms when the account is renewed, traffic is added or a new cycle starts. |
-| When the panel says | Renewed, expired, traffic used up, created (with the subscription link), a reseller's allowance gone, back on, plan started, subscription added, device limit, deleted. |
+| When the panel says | Renewed, expired, traffic used up, created (with the subscription link), a reseller's allowance gone, back on, plan started, subscription added, device limit, will be deleted soon (the panel's [[use/user-operations#automatic-delete|automatic delete]]), deleted. |
 | When an admin changes an account | Traffic added, the date moved, usage reset, switched off or on by hand. These wait a minute and a half; when the change was a renewal, the renewal's notice takes their place. |
 
 **Words** opens a notice's text per language and, when one channel needs
 other words such as a short SMS, per channel kind. A field left empty keeps
 the default. Click a variable to add it: `{name}`, `{expiry}`, `{days}`,
 `{traffic_total}`, `{traffic_used}`, `{traffic_left}`, `{percent}`,
-`{added}`, `{sub_url}`, `{group}`. The preview shows the text for a sample
-account.
+`{added}`, `{sub_url}`, `{group}`, and `{delete_date}` in the notice before a
+deletion. The preview shows the text for a sample account.
 
 A user's language is their card's `lang` (fa, en, ru or zh), otherwise the
 language under **Settings**. Dates are in the Persian calendar for Persian

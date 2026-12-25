@@ -147,6 +147,7 @@ def verify(secret: bytes, header: str, body: bytes, max_skew: int = 300) -> bool
 | `user.expired` | `users:read` | Случай `user.disabled` по дате: время учётной записи вышло. | `reason` |
 | `user.quota_warning` | `users:read` | Учётная запись перешла порог **Израсходовано трафика** (по умолчанию 80 %). Один раз на лимит и порог. | `usedPercent`, `threshold`, `used`, `volume` |
 | `user.expiring` | `users:read` | Учётная запись вошла в одно из окон **Дней до истечения** (по умолчанию 7 и 1). Один раз на окно. | `expiry`, `daysLeft`, `threshold` |
+| `user.deleting_soon` | `users:read` | Автоудаление ([[use/user-operations#automatic-delete]]) удалит эту истёкшую учётную запись в момент `deletesAt`, если её не продлят раньше. Один раз на дату окончания, пока правило действует на учётную запись. | `expiry`, `deletesAt`, `daysLeft` |
 | `user.renewed` | `users:read` | Учётная запись продлена. Несёт новую дату и трафик. | `expiry`, `volume` |
 | `user.activated` | `users:read` | Тариф, который начинается с первого подключения, начался; дата окончания теперь зафиксирована. | `expiry` |
 | `user.first_fetch` | `users:read` | Клиент впервые забрал конфигурации учётной записи. `client` называет приложение. | `client` |
@@ -156,7 +157,7 @@ def verify(secret: bytes, header: str, body: bytes, max_skew: int = 300) -> bool
 
 | Событие | Область | Когда возникает | Поля |
 | --- | --- | --- | --- |
-| `user.bulk` | `users:read` | Завершилась одна массовая операция. `op` — операция; `ids` — учётные записи, до которых она дошла; `adminId` — реселлер, если её выполнил он. | `op`, `matched`, `affected`, `blocked`, `failed`, `actor`, `adminId`, `ids` |
+| `user.bulk` | `users:read` | Завершилась одна массовая операция. `op` — операция; `ids` — учётные записи, до которых она дошла; `adminId` — реселлер, если её выполнил он. Автоудаление тоже порождает это событие, с `op` `delete` и `actor` `system`: по одному на каждого реселлера, чьи учётные записи удалены, с ним в `adminId`, и одно на все остальные. | `op`, `matched`, `affected`, `blocked`, `failed`, `actor`, `adminId`, `ids` |
 | `user.generated` | `users:read` | Пачка учётных записей сгенерирована по шаблону имени. | `pattern`, `count`, `skipped`, `planId`, `actor`, `adminId` |
 
 Пороги задаются на странице [[webhooks]].

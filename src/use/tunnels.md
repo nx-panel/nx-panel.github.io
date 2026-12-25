@@ -173,6 +173,7 @@ The **Health** column asks both sides of every tunnel when the page opens:
 | **{n} links** | working, with that many connections up |
 | **No links attached** | the relay answers, but no origin is connected to it |
 | **Relay unreachable** | the panel cannot reach the relay node |
+| **Disabled** | the tunnel is switched off, so nothing is measured for it |
 | **Unknown** | the check itself failed; it says nothing about the tunnel |
 
 The summary strip counts the same states. **Refresh health** asks again.

@@ -158,7 +158,8 @@ username and password. It sees its own pages only.
    values listed under the editor and `if`, but no loops or formatting
    functions ([[shop#bot-texts]]).
 7. **Support and the group.** On **Tickets**, its own customers' support
-   tickets ([[shop-support#tickets]]); on **My shop**, the group's reports
+   tickets ([[shop-support#tickets]]), which it can switch off on **Bot**
+   ([[shop-support#tickets-off]]); on **My shop**, the group's reports
    and the phone gate ([[shop-support#group-reports]]).
 
 Its first sale: a customer presses **Start** in the seller's bot, buys and

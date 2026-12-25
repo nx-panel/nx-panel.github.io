@@ -76,7 +76,8 @@ their account.
   that reach them. For a protocol, an inbound or an endpoint that means served
   on it, so an account whose configs are limited (below) is left out where
   its limit does not allow it.
-- **Group**, and **Owner** (main admins and admins): an admin, a reseller,
+- **Group**: one or more, for the accounts in any of them.
+- **Owner** (main admins and admins): an admin, a reseller,
   or **Panel (main admins)**.
 - **Expiry between** two dates, or **Never expires**.
 - **Traffic used (GB)** from and to.

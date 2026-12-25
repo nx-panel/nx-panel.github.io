@@ -142,6 +142,7 @@ def verify(secret: bytes, header: str, body: bytes, max_skew: int = 300) -> bool
 | `user.expired` | `users:read` | حالت تاریخی `user.disabled`: زمان حساب تمام شد. | `reason` |
 | `user.quota_warning` | `users:read` | حساب از آستانهٔ **مصرف ترافیک** (پیش‌فرض ۸۰٪) گذشت. یک بار برای هر سقف و آستانه. | `usedPercent`، `threshold`، `used`، `volume` |
 | `user.expiring` | `users:read` | حساب وارد یکی از بازه‌های **روز مانده به انقضا** شد (پیش‌فرض ۷ و ۱). یک بار برای هر بازه. | `expiry`، `daysLeft`، `threshold` |
+| `user.deleting_soon` | `users:read` | حذف خودکار ([[use/user-operations#automatic-delete]]) این حساب منقضی را در زمان `deletesAt` حذف می‌کند، مگر اینکه پیش از آن تمدید شود. برای هر تاریخ انقضا یک بار، تا وقتی قانون شامل حساب است. | `expiry`، `deletesAt`، `daysLeft` |
 | `user.renewed` | `users:read` | حساب تمدید شد. تاریخ و ترافیک تازه‌اش را دارد. | `expiry`، `volume` |
 | `user.activated` | `users:read` | پلنی که با اولین اتصال شروع می‌شود شروع شد؛ انقضا حالا ثابت است. | `expiry` |
 | `user.first_fetch` | `users:read` | یک کلاینت برای اولین بار پیکربندی‌های حساب را گرفت. `client` نام اپ است. | `client` |
@@ -151,7 +152,7 @@ def verify(secret: bytes, header: str, body: bytes, max_skew: int = 300) -> bool
 
 | رویداد | دامنه | کی منتشر می‌شود | فیلدها |
 | --- | --- | --- | --- |
-| `user.bulk` | `users:read` | یک عملیات گروهی تمام شد. `op` عملیات است؛ `ids` حساب‌هایی است که به آن‌ها رسید؛ `adminId` نماینده است، وقتی نماینده انجامش داده باشد. | `op`، `matched`، `affected`، `blocked`، `failed`، `actor`، `adminId`، `ids` |
+| `user.bulk` | `users:read` | یک عملیات گروهی تمام شد. `op` عملیات است؛ `ids` حساب‌هایی است که به آن‌ها رسید؛ `adminId` نماینده است، وقتی نماینده انجامش داده باشد. حذف خودکار هم آن را منتشر می‌کند، با `op` برابر `delete` و `actor` برابر `system`: یکی برای هر نماینده‌ای که حساب‌هایش حذف شده، با همان نماینده در `adminId`، و یکی برای بقیه. | `op`، `matched`، `affected`، `blocked`، `failed`، `actor`، `adminId`، `ids` |
 | `user.generated` | `users:read` | دسته‌ای از حساب‌ها از روی یک الگوی نام ساخته شد. | `pattern`، `count`، `skipped`، `planId`، `actor`، `adminId` |
 
 آستانه‌ها در صفحهٔ [[webhooks]] تنظیم می‌شوند.

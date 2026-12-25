@@ -25,6 +25,7 @@ a Manager adds people and reads what everybody did.
 | See, approve and turn down card receipts | no | yes | yes |
 | Turn a receipt down after its approval, refund, credit or pay out a wallet, cancel or delete a service | no | no | yes |
 | Link a panel account to a customer, move a service to another customer | no | no | yes |
+| Work on many customers at once, CSV exports ([[shop#customers-list]]) | no | no | yes |
 | Products, prices, settings, cards, broadcasts, reports, storefronts, backup, staff | no | no | yes |
 
 - **Sales** decides the receipts paid to your own cards, those of a seller's

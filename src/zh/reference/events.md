@@ -121,6 +121,7 @@ def verify(secret: bytes, header: str, body: bytes, max_skew: int = 300) -> bool
 | `user.expired` | `users:read` | `user.disabled` 的日期情形：账户的时间用完了。 | `reason` |
 | `user.quota_warning` | `users:read` | 账户越过了 **已用流量** 阈值（默认 80 %）。每个额度和阈值只触发一次。 | `usedPercent`、`threshold`、`used`、`volume` |
 | `user.expiring` | `users:read` | 账户进入了某个 **到期前天数** 窗口（默认 7 和 1）。每个窗口只触发一次。 | `expiry`、`daysLeft`、`threshold` |
+| `user.deleting_soon` | `users:read` | 自动删除（[[use/user-operations#automatic-delete]]）将在 `deletesAt` 删除这个已过期的账户，除非在此之前续费。只要规则仍涵盖该账户，每个到期时间只触发一次。 | `expiry`、`deletesAt`、`daysLeft` |
 | `user.renewed` | `users:read` | 账户已续费。携带新的日期和流量。 | `expiry`、`volume` |
 | `user.activated` | `users:read` | 从首次连接开始计算的套餐开始了；到期时间现已确定。 | `expiry` |
 | `user.first_fetch` | `users:read` | 某个客户端首次获取了该账户的配置。`client` 指明应用。 | `client` |
@@ -130,7 +131,7 @@ def verify(secret: bytes, header: str, body: bytes, max_skew: int = 300) -> bool
 
 | 事件 | 权限范围 | 触发时机 | 字段 |
 | --- | --- | --- | --- |
-| `user.bulk` | `users:read` | 一次批量操作完成。`op` 是操作；`ids` 是它涉及的账户；由代理商执行时，`adminId` 是该代理商。 | `op`、`matched`、`affected`、`blocked`、`failed`、`actor`、`adminId`、`ids` |
+| `user.bulk` | `users:read` | 一次批量操作完成。`op` 是操作；`ids` 是它涉及的账户；由代理商执行时，`adminId` 是该代理商。自动删除也会产生它，`op` 为 `delete`，`actor` 为 `system`：每个有账户被删除的代理商各一个事件，`adminId` 为该代理商，其余账户合为一个事件。 | `op`、`matched`、`affected`、`blocked`、`failed`、`actor`、`adminId`、`ids` |
 | `user.generated` | `users:read` | 按名称模式批量生成了一批账户。 | `pattern`、`count`、`skipped`、`planId`、`actor`、`adminId` |
 
 阈值在 [[webhooks]] 页面上设置。

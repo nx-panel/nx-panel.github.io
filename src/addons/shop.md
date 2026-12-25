@@ -110,10 +110,10 @@ choices are kept in this browser.
 | Page | What it is for |
 | --- | --- |
 | **Dashboard** | Today's and the last 30 days' sales, receipts waiting for a person, failed orders, customers and what their wallets hold, paused sales, accounts that no longer match the panel. |
-| **Orders** | Every purchase. Refund a failed or fulfilled order to the wallet, all that is left of it or a part; cancel an unpaid one; or **Send again** a paid order whose panel call stopped. |
+| **Orders** | Every purchase. Refund a failed or fulfilled order to the wallet, all that is left of it or a part; cancel an unpaid one; or **Send again** a paid order whose panel call stopped. Find them by customer and by date, and export them ([[shop#csv]]). |
 | **Receipts** | Card-to-card receipts to approve or reject, the same queue as the Telegram topic; a receipt approved by itself can be turned down afterwards ([[shop-payments#approved-by-themselves]]). |
 | **Tickets** | Customers' support tickets: answer and close them ([[shop-support#tickets]]). |
-| **Customers** | Find a customer by name, Telegram id, email or phone; edit details, credit or pay out their wallet, read their statement, place an order for them; **Cancel**, **Resume** or **Delete** a service; delete the customer ([[shop#cancel-and-delete]]); **Move to another customer**, and the transfers waiting for approval ([[shop-support#transfer]]). |
+| **Customers** | Find a customer by name, Telegram id, email or phone; edit details, credit or pay out their wallet, read their statement, place an order for them; **Cancel**, **Resume** or **Delete** a service; delete the customer ([[shop#cancel-and-delete]]); **Move to another customer**, and the transfers waiting for approval ([[shop-support#transfer]]). Filters, sorting and work on many customers at once: [[shop#customers-list]]. |
 | **Agents** | Levels and agents ([[shop-agents]]). |
 | **Storefronts** | Your agents' own shops: their bot, prices, brand and admin, and whose money they take ([[shop-storefronts]]). |
 | **Reports** | Sales per period and currency, new against renewal, the renewal rate, top products and agents, what promotions and refunds cost, what the wallets hold. |
@@ -155,6 +155,51 @@ is not a sale. The **renewal rate** is the share of accounts sold before the
 window (not trials, still on the panel) that were renewed or topped up
 within it. **Held in wallets** is what the shop owes its customers now.
 Money is shown per currency and never converted.
+
+## The customers' list {#customers-list}
+
+**Customers** lists every customer, the newest first. Search by name, username,
+Telegram id, email or phone. The buttons under the search narrow the list, and
+each shows how many customers it finds:
+
+- **Receipts: always trusted**, **Receipts: always ask** and **Receipts: as the
+  rule says**: how their card receipts are decided
+  ([[shop-payments#approved-by-themselves]]). Support does not see these three.
+- **Has bought**, or **Trial only**: a trial and no purchase.
+- **Money in the wallet**, **Agents** and **Blocked the bot**.
+
+Buttons of different kinds work together: **Trial only** with **Blocked the bot**
+finds the customers who are both.
+
+**Sort** has two more orders. **Nearest end first** puts the customer whose
+service ends soonest at the top; those whose services have all ended come after,
+the latest first. **Latest purchase first** starts with the last buyer. Both
+dates are shown as columns.
+
+### Many customers at once {#many-customers}
+
+Tick customers in the list, and a bar with these actions appears:
+
+- **Card receipts**: pick how their receipts are decided and press **Set**.
+- **Turn auto-renew off**: on every service they have. Press it twice; the bot
+  tells the customers.
+- **Send a message**: the bot of each customer's own storefront sends it. A
+  customer who never started the bot, or blocked it, gets none.
+
+A Manager has all three. A seller has them for its own customers: the first only
+when customers pay into the seller's own cards, and the message only when you
+allow it to broadcast. A trust you set yourself is left as it is when a seller
+changes many. Deleting, cancelling and moving a service stay one at a time.
+
+### CSV exports {#csv}
+
+**Export CSV** on **Customers**, **Orders** and **Reports** downloads a sheet for
+your bookkeeping. It holds everything the search and the filters find, with no
+limit on the number of rows, while the page of orders shows the newest 500.
+Times in it are UTC.
+
+A Manager exports all three, and a seller its own storefront's customers and
+orders. The sheet of customers holds their contacts, so keep it safe.
 
 ## Categories {#categories}
 
@@ -487,3 +532,15 @@ for every account on the panel, turn off **Shop tells customers about
 expiry, traffic, renewals and deletions** under **Settings** so nobody hears
 it twice. Shop still tells customers about what it does itself: purchases,
 receipts, the wallet, an automatic renewal the wallet could not pay.
+
+### Before an expired account is deleted {#before-a-deletion}
+
+When the panel's [[use/user-operations#automatic-delete|automatic delete]] is
+on, the bot tells a customer some days ahead that their expired service will be
+deleted, with a button to renew it and keep the same link. A customer whose trial
+ended is told too, and offered a service to buy. This message is one of Shop's
+reminders: it stops with the switch above.
+
+Shop hears of the deletion through an event it did not ask for before. After you
+update Shop, approve the update on the panel's **Addons** page
+([[use/addons#updates-and-approval]]).

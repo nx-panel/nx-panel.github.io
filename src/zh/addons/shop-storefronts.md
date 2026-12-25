@@ -120,7 +120,7 @@ tags: [addons, resellers]
    文案。无论是卖家的还是你的文案，都可以使用编辑器下方列出的值和 `if`，但不能
    使用循环或格式化函数（[[shop#bot-texts]]）。
 7. **客服与群组。** 在**工单**页面处理自己客户的客服工单
-   （[[shop-support#tickets]]）；在**我的店铺**中设置群组报告和手机号验证
+   （[[shop-support#tickets]]），也可在**机器人**页面关闭工单（[[shop-support#tickets-off]]）；在**我的店铺**中设置群组报告和手机号验证
    （[[shop-support#group-reports]]）。
 
 它的第一笔销售：客户在卖家的机器人中按 **Start**，购买并付款。卖家在**订单**中

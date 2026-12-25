@@ -43,6 +43,17 @@ The customer never sees which admin answered: an answer is signed
 "Support". A customer's new message opens an answered or closed ticket
 again; a closed ticket opened this way counts toward the three.
 
+### Switch tickets off {#tickets-off}
+
+If you would rather have customers write to your support contact, untick
+**Support tickets** under **Settings**. The bot and the web app then show the
+contact alone. Write the support contact first: without one, tickets stay on.
+
+A ticket that is already open can still be answered, by you and by the customer,
+until it is closed. A closed one can no longer be opened again.
+
+A seller sets its own on its **Bot** page, or follows yours.
+
 ## Help for customers {#help}
 
 On **Help**, write what customers ask most, such as how to connect on each

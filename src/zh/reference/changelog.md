@@ -11,6 +11,14 @@ tags: [reference]
 
 ## 面板 {#panel}
 
+### 下一版本 — 尚未发布 {#panel-next}
+
+- **自动删除早已过期的用户。** 用户页面 **⋯** 菜单中的**自动删除…**是一条规则，每天一次删除所选分组中过期超过 90 天（或你设定的天数）的账户。在你开启之前它是关闭的，并且不涉及代理商的用户，除非你把他们包括进来。每位客户都会先收到通知，默认提前 3 天，续费会取消删除。通知由 Shop 和通知器的下一版本转达：请先更新面板，再更新插件（[[use/user-operations#automatic-delete]]）。
+- **删除之前的事件。** `user.deleting_soon` 带有删除日期（[[reference/events]]）。你自己的插件如果请求该事件，就需要此版本的面板：较旧的面板会拒绝包含未知事件的清单。
+- **按分组删除过期用户。** **删除过期用户…**对话框可以限定为某些分组（[[use/user-operations#delete-and-delete-expired-users]]）。
+- **用户筛选支持多个分组。** 列表、对当前筛选的操作以及 CSV 都适用。在 API 中重复 `group` 即可；只给一个时含义不变（[[use/users#search-filters-and-sort]]）。
+- 你关闭的隧道在**状态**列中显示为**已停用**。以前它显示**没有连接**，看起来像故障（[[use/tunnels#health]]）。
+
 ### v0.4.1 — 2026 年 12 月 25 日 {#panel-v0-4-1}
 
 通过更新按钮安装（[[use/panel-update]]）。请先备份，先更新面板，再更新节点。v0.4.0 的节点可继续配合使用。
@@ -414,6 +422,7 @@ tailnet 报告。如果某个模板的路由规则设置了 `fallback_delay`，�
 | NX Insight v0.0.5 | 2026 年 12 月 4 日 | 需要面板 v0.2.1。模式 B 只发送在 **NX 网络** 页面勾选的国家（伊朗、俄罗斯、中国中的若干个）；NX 的两个数据源——每小时各客户端网络和地区的状况，以及每天（仅限有许可证的面板）各协议形态的状况——显示在 AI 分析页面的 **NX** 选项卡中；对某网络自身流量不足的节点或 inbound，按每日数据源在订阅顺序中排位（[[addons/insight]]） |
 | NX Insight v0.0.2 | 2026 年 11 月 25 日 | 需要面板 v0.2.1。**Mode B**，开启前保持关闭：每小时向 NX 发送批次并取回 NX 的报告（[[addons/insight]]）；新增 **设置** 页面，用于告警、AI 模型、metrics 令牌和账户 |
 | NX Insight v0.0.1 | 2026 年 11 月 23 日 | 首个版本；需要面板和节点 v0.2.0（[[addons/insight]]） |
+| NX Shop 下一版本 | 尚未发布 | 需要高于 v0.4.1 的面板：请先更新面板，并在其**扩展**页面批准更新。客户列表的筛选、排序和计数涵盖所有客户（[[addons/shop#customers-list]]）；可同时为多位客户设置银行卡凭证、关闭自动续订和发送消息（[[addons/shop#many-customers]]）；按客户和日期查找订单；导出客户、订单和报表的 CSV（[[addons/shop#csv]]）；可按店铺关闭客服工单（[[addons/shop-support#tickets-off]]）；在面板的自动删除移除过期账户之前，发送带续订按钮的消息（[[addons/shop#before-a-deletion]]） |
 | NX Shop v0.5.0 | 2026 年 12 月 25 日 | 每个人有自己的账户和角色（客服、销售或经理），在管理后台、机器人和群组中一致，并记录谁做了什么；退回旧版本之前请移除客服和销售（[[addons/shop-staff]]）；通过一次性链接把服务转让给其他客户，默认关闭，管理员也可直接转移（[[addons/shop-support#transfer]]）；商品可售数量的上限（[[addons/shop#stock]]）；给客户的帮助页面，可带图片和视频链接（[[addons/shop-support#help]]）；在 **安全** 页绑定 Telegram，绑定另一个 Telegram 账户会解除之前账户的绑定（[[addons/shop-telegram#pair-your-telegram]]）；卖家店铺中只有绑定到其管理员的 Telegram 账户仍是审核人，旧账户在升级时移除（[[addons/shop-storefronts#the-sellers-set-up]]）；通过 Shop 机器人发送的备份发给经理和在 Shop 中没有账户的 Telegram 账户，不发给客服和销售（[[addons/shop-staff#receipts-only]]）；客户页面上的自动续订，可由管理员关闭并通知客户；“重新开始”方式下在到期那一刻运行，不丢任何一天（[[addons/shop#auto-renew-timing]]）；续订通知不再计入“重新开始”丢弃的天数，配合面板 v0.4.0，面板发给管理员的消息也显示正确的日期和流量；对账单中显示钱包备注；按客户看到的方式为服务命名，导入的客户以其面板账户命名（[[addons/shop#account-names]]、[[addons/shop-import#from-this-panel]]）；卡组：客户可获得哪些卡（[[addons/shop-payments#card-groups]]）；银行卡凭证三种状态：按规则、始终信任或始终询问，客户页面显示计数，事后驳回的凭证会设为始终询问（[[addons/shop-payments#approved-by-themselves]]）；“重新开始”的周期按套餐起算：套餐从首次连接起计时的，从下次连接开始，需要面板 v0.4.1 或更高版本；剩余天数在任何面板上都会作废（[[addons/shop#fresh-start]]）；按套餐续费时也会设置该套餐的**限制配置**，需要面板 v0.4.1 或更高版本（[[addons/shop#renewing-from-a-plan]]）；用付费商品续订的试用会变为普通账户，采用付费名称和套餐分组，也可设为不可续订；已结束的试用会被删除，即使客户购买了其他服务（[[addons/shop#renewing-a-trial]]） |
 | NX Shop v0.4.0 | 2026 年 12 月 18 日 | “新配置”旁边的新订阅链接（[[addons/shop-support#new-link]]）；续订方式——经典、叠加或重新开始——可为商店和每个商品设定（[[addons/shop#renewal-behaviour]]）；面板新账户的名称模板，并保存、显示和搜索客户的 Telegram 用户名（[[addons/shop#account-names]]）；客户按钮：仅在有流量产品时显示增加流量，可对客户关闭新配置和新链接，使用后保留试用按钮（[[addons/shop-support#customer-buttons]]）；信任客户的卡付款凭证（[[addons/shop-payments#approved-by-themselves]]）；按原价进行卡付款（[[addons/shop-payments#plain-amounts]]）；流量用完时自动续订（[[addons/shop#auto-renew-on-traffic]]） |
 | NX Shop v0.3.1 | 2026 年 12 月 15 日 | 一个开关，让客户不用 Telegram 小程序、留在聊天中（[[addons/shop-portal#one-app-two-places]]）；你自己店铺的新账户交给面板的运营者或分销商（[[addons/shop-storefronts#making-a-storefront]]）；在 Shop 之前于面板上创建的账户：从面板联系信息导入（[[addons/shop-import#from-this-panel]]）、在客户页面手动关联，或由客户凭订阅链接自行添加（[[addons/shop#accounts-from-before-shop]]）；店铺的自有域名可放在受信任的代理之后，例如面板的地址（[[addons/shop-storefronts#own-domain-behind-the-panel]]）；修正接管面板账户时的手机号匹配：波斯文和阿拉伯文数字、国家代码之后的长途前缀 0 或 8，以及带多个代码的手机号验证（[[addons/shop-import#from-this-panel]]）；价格字段接受波斯文数字和负号；字段的长说明移到 ⓘ 后面；Go 1.27.5 |
@@ -428,6 +437,7 @@ tailnet 报告。如果某个模板的路由规则设置了 `fallback_delay`，�
 | NX Shop v0.0.3 | 2026 年 10 月 24 日 | 软件包更新和安全修复 |
 | NX Shop v0.0.2 | 2026 年 10 月 9 日 | |
 | NX Shop v0.0.1 | 2026 年 10 月 4 日 | 首个版本 |
+| Notifier 下一版本 | 尚未发布 | 需要高于 v0.4.1 的面板：请先更新面板，并在其**扩展**页面批准更新。在面板的自动删除移除过期账户之前发送通知，日期为 `{delete_date}`（[[addons/notifier#notices]]） |
 | Notifier v0.4.6 | 2026 年 12 月 16 日 | 仪表盘不再显示面板版本（注册时记录，此后从未更新） |
 | Notifier v0.4.5 | 2026 年 12 月 15 日 | 软件包更新；自带波斯文字体；关闭 multipath TCP；Go 1.27.5 |
 | Notifier v0.4.4 | 2026 年 11 月 25 日 | 软件包更新；发送被取消时，基于 TLS 的 SMTP 连接建立会随之停止；浏览器标签页使用自己的图标 |
