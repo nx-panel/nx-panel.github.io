@@ -41,7 +41,8 @@ and [the node](https://github.com/nx-panel/node/releases).
   id, the server's hardware ID and the panel's version are sent with a
   message. **Buyers' Telegram group**, on the same page, gives an invitation
   link to a private group: the Telegram account given when the licence was
-  bought gets in at once, and anybody else waits for the vendor's approval.
+  bought gets in at once, and anybody else waits for the vendor's approval
+  ([[use/licence#contact]], [[use/licence#buyers-group]]).
 
 ### v0.4.0 — 23 December 2026 {#panel-v0-4-0}
 
@@ -532,6 +533,17 @@ its **Update** page ([[use/panel-update]]).
 - **A newer core release.** In it a `masque-client`'s context ID option has a
   new name, `disable_capsule_context_id`; the old one,
   `capsule_include_context_id`, is still read.
+- **The Docker image starts on ARM (arm64) servers.** The arm64 images
+  published so far ended at once with `/app/nx-node: not found`. The amd64
+  image and the script install were not affected.
+- **Naive outbounds work in the Docker image.** The image carried a library its
+  base system could not load, so the node skipped every naive outbound with a
+  warning. Naive inbounds and the script install were not affected.
+- **New engines for WireGuard and Tailscale.** A Tailscale login carries over:
+  the node keeps its device and its addresses in the tailnet. A tailnet without
+  a relay, such as one made with NX Mesh, reads as running once the node has
+  joined, where it stayed at starting. The node no longer reports when a peer
+  last shook hands ([[addons/mesh]]).
 
 ### v0.4.0 — 23 December 2026 {#node-v0-4-0}
 
