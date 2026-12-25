@@ -504,10 +504,12 @@ DTLS در OpenConnect و کلید لایسنس WARP+ را برمی‌گردان�
 
 ## نود {#node}
 
-### نسخه‌ی بعدی — هنوز منتشر نشده {#node-next}
+### v0.4.1 — ۲۵ دسامبر ۲۰۲۶ {#node-v0-4-1}
 
-- **نسخه‌ی تازه‌تری از هسته.** در این نسخه گزینه‌ی context ID در
-  `masque-client` نام تازه‌ای دارد، `disable_capsule_context_id`؛ نام قبلی،
+نسخه‌ی تازه‌تری از هسته. اول پنل را به v0.4.1 به‌روز کنید ([[start/update]]).
+
+- **کلاینت MASQUE:** گزینه‌ی context ID در `masque-client` نام تازه‌ای دارد،
+  `disable_capsule_context_id`؛ نام قبلی،
   `capsule_include_context_id`، هنوز خوانده می‌شود.
 - **ایمیج داکر روی سرورهای ARM (arm64) بالا می‌آید.** ایمیج‌های arm64 که تا حالا
   منتشر شده بودند بلافاصله با `/app/nx-node: not found` متوقف می‌شدند. ایمیج amd64 و
