@@ -22,7 +22,7 @@ the card-to-card receipts, encrypted with a key only you keep.
 | Setting | Default | What it does |
 | --- | --- | --- |
 | Every how many hours | `24` | `0` turns the schedule off. |
-| Archives kept on the host | `7` | Older ones are deleted. |
+| Archives kept | `7` | On this server; older ones are deleted. |
 | Send a copy off the host | on | To the panel's backup chat, or through Shop's bot. |
 
 Archives are written to `data/backups/` as `shop-<date>-<time>.nxsb`, and
@@ -32,7 +32,9 @@ once.
 **The copy off the host** goes to the Telegram chat you chose for backups on
 the panel ([[backup-destinations]]), through the panel's own bot; Shop never
 sees that chat. When that is off on the panel, the copy goes through Shop's
-bot to each admin paired with it. Telegram takes files up to 50 MB: a larger
+bot to each Manager paired with it ([[shop-staff#staff-in-telegram]]), and to
+the Telegram accounts with no account in Shop ([[shop-staff#receipts-only]]).
+Telegram takes files up to 50 MB: a larger
 archive stays on the host, and the page says so. Neither the panel nor
 Telegram can read an archive.
 
@@ -55,13 +57,21 @@ copy of the key with it, and without the key no archive can be restored.
 
 1. Install Shop on the new server as usual ([[shop#install]]), then stop it:
    `systemctl stop nx-addon-shop`, or `docker compose stop shop`.
-2. Copy an archive there and restore it with the key:
+2. Copy an archive into `/opt/nx-addons/shop/data/backups/` and restore it
+   with the key, as root:
 
    ```bash
-   nx-shop restore -i shop-20261004-120000.nxsb -key nxsb-…
+   systemd-run --quiet --pipe --collect --description=nx-shop \
+     --property=EnvironmentFile=/opt/nx-addons/shop/.env \
+     /opt/nx-addons/shop/bin/nx-shop restore \
+     -i /opt/nx-addons/shop/data/backups/shop-20261004-120000.nxsb -key nxsb-…
    ```
 
-   With Docker, copy the archive into `data/backups/` first, then:
+   `systemd-run` hands the command the install's answers in `.env`, as the
+   service gets them; started bare from a shell, `bin/nx-shop` does not read
+   them and would not find your database.
+
+   With Docker, in `/opt/nx-addons/shop`:
 
    ```bash
    docker compose run --rm shop restore -i /data/backups/shop-….nxsb -key nxsb-…
@@ -78,7 +88,9 @@ The panel's registration is not in the archive. If the new server keeps the
 old address, copy `data/nx-credentials.json` along. Otherwise remove Shop
 on the panel's **Addons** page and register it again ([[directory]]).
 
-`nx-shop backup` takes an archive by hand, with the same key.
+The same command with `backup` in place of `restore` and what follows it
+takes an archive by hand, with the same key. With Docker:
+`docker compose run --rm shop backup`.
 
 ## After a panel restore
 

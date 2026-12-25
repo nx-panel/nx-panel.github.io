@@ -1,6 +1,6 @@
 ---
 title: "Shop: support and service"
-description: "Support tickets in the bot, the web app and your group; new configs and last online for a service; the group's daily report; a phone gate; the flood guard."
+description: "Support tickets in the bot, the web app and your group; help pages for customers; new configs, a new link and transfers of a service; the group's daily report; a phone gate; the flood guard."
 order: 6.6
 group: shop
 tags: [addons]
@@ -35,12 +35,42 @@ You answer in either of two places:
 - **The group.** Each customer message is posted in your receipts' group
   with an **↩️ Answer** button. Press it and the bot asks for the answer in
   your private chat with it; your next message there is the answer. Only an
-  admin bound to that storefront may answer ([[shop-telegram#pair-your-telegram]]).
+  admin bound to that storefront may answer, in any role
+  ([[shop-telegram#pair-your-telegram]], [[shop-staff]]).
   Send `/tickets` in a topic of that group to put the tickets there.
 
 The customer never sees which admin answered: an answer is signed
 "Support". A customer's new message opens an answered or closed ticket
 again; a closed ticket opened this way counts toward the three.
+
+## Help for customers {#help}
+
+On **Help**, write what customers ask most, such as how to connect on each
+device. Customers read it under **❓ Help** in the bot's menu, on a service and
+under the message that brings a new service's link, and on the **Help** tab of
+the web app. The button appears once a section is on and has a text.
+
+1. Press **Add a section**.
+2. Give it a **Title** and a **Text** in each of your customers' languages, and
+   an **Emoji** if you like. The text is plain, up to 3,500 characters; web
+   addresses in it become links.
+3. Add a **Video link**, an address that starts with `https://`, shown as a
+   button, and a **Picture**, PNG or JPEG up to 5 MB and 12.6 megapixels, so
+   an ordinary 12-megapixel phone photo passes, with neither side more than
+   ten times the other. Shop stores it smaller, 300 KB at most, and removes
+   where it was taken. Videos are not uploaded to Shop.
+4. Look at **As customers see it**, turn on **Shown to customers** and press
+   **Save**.
+
+Up to 30 sections are shown in the order you give them; a shop with one section
+opens it at once. A customer whose language is left empty reads the
+storefront's main language, then English, then any other the section is
+written in. A
+section with a title and no text is a draft: customers do not see it.
+
+A seller writes its own on its **Help** page. While it has none, **Start from
+the shop's own help** copies the sections you have on, switched off: they may
+name your support, so the seller reads them before turning them on.
 
 ## New configs {#new-configs}
 
@@ -78,8 +108,79 @@ the web app:
 - **Keep the trial button after it is used**, off by default. On, a customer
   who took the trial still sees the button; pressed again, it answers with
   the text `trial.used`.
+- **Trials can be renewed**, on by default. Off, a trial offers a new service
+  instead of renewal and extra traffic ([[shop#renewing-a-trial]]). This one is
+  the same for every storefront.
 
 A seller sets its own on its **Bot** page, or follows yours.
+
+## Transfer a service to someone else {#transfer}
+
+A customer can hand a service to another customer of the same storefront. Under
+**Settings**, **Customer buttons**, set **Transfer by customers**: **Off** (the default), **With the shop's approval** or
+**Without approval**. A seller sets its own on its **Bot** page.
+
+1. On the service, the customer presses **🔁 Transfer to someone**, in the bot
+   or the web app, and gets a link. It works once and for a day. The
+   customer can cancel it until the service has moved, also while it waits
+   for approval.
+2. The receiver opens the link in the bot, sees the service's name and what is
+   left of its traffic and days, and presses **✅ Accept, keep the link**,
+   **🔗 Accept, with a new link** or **❌ Decline**.
+3. Without approval the service moves at once. With approval, one of your
+   staff approves or refuses it first.
+
+Keeping the link leaves it with the earlier owner too, who can go on using it.
+With a new link, the old link and configs stop and only the receiver gets the
+new ones. Anyone who opens the transfer's link can take the service, so the
+customer sends it to the receiver only.
+
+The service moves with its remaining traffic and days. The wallet and past
+orders stay with the earlier owner; the automatic renewal and the customer's
+own name for the service are cleared. On the panel, the account's contact
+details become the receiver's.
+
+**Approval** is asked in the topic of the sales messages in your group
+([[shop-support#group-reports]]) or, when you have no group, from each admin
+with a paired Telegram. It also waits on **Customers**. After 7 days without
+an answer the request lapses. Both customers are told how it ended: by the bot,
+or by email when they have no Telegram. The group gets a message for every
+service that changed hands.
+
+A transfer is refused, with the reason, for:
+
+- a trial, a cancelled service, or one no longer on the panel;
+- a service with an order of its owner that waits for payment, or with an
+  order that is being made;
+- a service whose delete is unfinished: the customer is told to contact the
+  shop, and the service has the tag **delete unfinished** on the customer's
+  page in the admin. It takes no cancel, resume or renewal meanwhile either,
+  and money that comes in for an order placed before stays in the wallet.
+  When the panel turns out to still have the account, Shop drops the delete by
+  itself: within the hour, or sooner, two minutes or more after it failed,
+  when something is asked of the service or money comes in for the customer.
+  The orders that waited are then paid from the wallet. Otherwise a Manager
+  deleting the service again finishes it;
+- a service on which another customer's receipt is being checked: decide that
+  receipt first;
+- a customer of another storefront;
+- an agent, as the giver or the receiver;
+- a service that was transferred less than a day ago.
+
+Another customer's unpaid order on the service is cancelled by the transfer,
+and that customer is told.
+
+A service that has expired can be transferred. Receiving works in the bot
+only, so a storefront with no bot offers no transfers.
+
+### Move a service yourself {#move}
+
+On a customer's page, **Move to another customer** beside a service moves it
+at once, whatever the setting, for instance for someone who lost their
+Telegram account. Find the other customer, choose whether to **Make a new
+subscription link** and press **Move**. Both customers are told. Only a
+Manager can do this ([[shop-staff#roles]]); the limit of once a day does not
+apply.
 
 ## Last online {#last-online}
 

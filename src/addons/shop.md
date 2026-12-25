@@ -87,7 +87,8 @@ work, and nothing forces its order:
 2. **Your Telegram, as an admin**: open the link or scan the QR code and
    press Start. The Telegram account is bound to the admin you are signed in
    as: it approves receipts, opens the admin inside Telegram and uses the
-   bot's admin commands ([[shop-telegram]]).
+   bot's admin commands ([[shop-telegram]]). Other people get accounts of
+   their own on **Staff** ([[shop-staff]]).
 3. **Receipts group**: add the bot to your admins' group and send `/receipts`
    in the topic you want receipts in.
 4. **Cards for card-to-card**, if you take them ([[shop-payments]]).
@@ -112,16 +113,18 @@ choices are kept in this browser.
 | **Orders** | Every purchase. Refund a failed or fulfilled order to the wallet, all that is left of it or a part; cancel an unpaid one; or **Send again** a paid order whose panel call stopped. |
 | **Receipts** | Card-to-card receipts to approve or reject, the same queue as the Telegram topic; a receipt approved by itself can be turned down afterwards ([[shop-payments#approved-by-themselves]]). |
 | **Tickets** | Customers' support tickets: answer and close them ([[shop-support#tickets]]). |
-| **Customers** | Find a customer by name, Telegram id, email or phone; edit details, credit or pay out their wallet, read their statement, place an order for them; **Cancel**, **Resume** or **Delete** a service; delete the customer ([[shop#cancel-and-delete]]). |
+| **Customers** | Find a customer by name, Telegram id, email or phone; edit details, credit or pay out their wallet, read their statement, place an order for them; **Cancel**, **Resume** or **Delete** a service; delete the customer ([[shop#cancel-and-delete]]); **Move to another customer**, and the transfers waiting for approval ([[shop-support#transfer]]). |
 | **Agents** | Levels and agents ([[shop-agents]]). |
 | **Storefronts** | Your agents' own shops: their bot, prices, brand and admin, and whose money they take ([[shop-storefronts]]). |
 | **Reports** | Sales per period and currency, new against renewal, the renewal rate, top products and agents, what promotions and refunds cost, what the wallets hold. |
-| **Products** | Categories; new services from a panel plan, which may be sold as a renewal too; renewals (by days or calendar months, with optional traffic and cycle reset), extra traffic; prices per currency; take one off sale, or delete it ([[shop#categories]], [[shop#renewing-from-a-plan]]). |
+| **Products** | Categories; new services from a panel plan, which may be sold as a renewal too; renewals (by days or calendar months, with optional traffic and cycle reset), extra traffic; prices per currency; how many may be sold; take one off sale, or delete it ([[shop#categories]], [[shop#stock]], [[shop#renewing-from-a-plan]]). |
 | **Payment methods** | Cards and their daily caps, receipts approved by themselves, USDT on TRON, gateways (Shop's contract or epay) with their health, payment settings, the bank-SMS address and secret, exchange rates ([[shop-payments]]). |
 | **Codes** | Discount codes, gift codes, the referral reward ([[shop-promotions]]). |
 | **Bot texts** | Every message the bot sends, in your own words. |
+| **Help** | What customers read under **❓ Help** in the bot and the web app ([[shop-support#help]]). |
 | **Settings** | The bot (currency, trial, a channel to join first, top-up amounts, support, reminders, auto-renew, agency applications), customers' languages, reminders, broadcasts, the group's reports and the phone gate ([[shop-support]]), sign-in by email and SMS. |
 | **Set-up** | The checklist above. |
+| **Staff** | An account and a role for each person who works in the shop, and the log of what they did ([[shop-staff]]). |
 | **Security** | Your password, two-step sign-in, and the Telegram account bound to you ([[shop-telegram]]). |
 | **Backup** | The schedule, the archives, the key, and the check after a panel restore ([[shop-backup]]). |
 | **Import** | Customers, wallets, agents and services from MirzaBot ([[shop-import]]). |
@@ -169,6 +172,42 @@ A hidden category takes its products off sale: customers neither see nor
 order them. Deleting a category moves its products to none; Shop says how many
 before it deletes.
 
+## How many may be sold {#stock}
+
+A new service's product can have a limit. In its form on **Products**, set
+**How many may be sold**:
+
+- **No limit**, the default.
+- **Total sold** counts the sales from the moment the limit is set. An order
+  refunded in full gives its place back; a service that ends does not.
+  **Count from now again** starts the count over, after a restock for
+  instance.
+- **Active at once** counts the services that run now, by the panel's dates,
+  which Shop reads once an hour. One that ended keeps its place for 3 days,
+  for a late renewal; then the place is free.
+
+**Places** is the number, and **When full** says what customers see: the
+product marked **sold out**, or no product at all. The list of products shows
+how many places are taken.
+
+Only new services take a place. A renewal and extra traffic are never refused,
+also on a full product. Free trials, accounts linked by hand and imported
+accounts are not counted.
+
+An unpaid order holds a place only while its payment is under way: until the
+payment's deadline, or while a receipt waits for a person. A customer holds
+one unpaid place of a limited product at a time; asked for another, Shop shows
+the first order, to pay or to cancel. Agents may hold several.
+
+A payment that comes after the deadline, when no place is left, stays in the
+customer's wallet: the order is cancelled and the customer is told. On a card
+receipt you see this before you approve it.
+
+Every storefront that sells the product shares its number. An order you place
+for a customer takes a place too: raise the number to sell one more. Customers
+never see how many places are left, and a seller sees only **Sold out** beside
+the product on **Prices**.
+
 ## Renewing from a plan {#renewing-from-a-plan}
 
 A new service's product can be sold as a renewal too: turn on **Sell it as a
@@ -183,7 +222,9 @@ Renewing from a plan:
    when it has expired;
 2. starts the traffic cycle over;
 3. sets the plan's volume, speed, IP and device limits, reset cycle and
-   templates on the account.
+   templates on the account, and its **Limit configs** rules when it has any.
+   A plan without them leaves the account's own limit as it is; to lift it,
+   edit the account on the panel.
 
 A customer moves to a bigger or a smaller plan in one purchase. The order
 keeps a copy of the plan as it was: editing the plan on the panel later does
@@ -195,6 +236,33 @@ names was deleted, the account still gets its days and the order is done.
 **Backup** lists it as *renewed, but the plan's limits were refused*, for you
 to set them on the panel ([[shop-backup]]).
 
+### Renewing a trial {#renewing-a-trial}
+
+A trial renewed with a paid product becomes a normal account, and its
+subscription link stays the same:
+
+- **It is no longer a trial.** The customer can turn on its automatic renewal
+  and transfer it, and it is never deleted as an ended trial.
+- **It takes the name of a bought account**, by your template
+  ([[shop#account-names]]). An account you renamed on the panel keeps your name.
+- **It takes the plan's group**, and the trial's **Limit configs** rules are
+  lifted when the plan has none. A renewal product has no plan, so it leaves
+  the group and the limits.
+
+With the new name, protocols that sign in with the account's name need their
+configs fetched again: OpenVPN, OpenConnect, IKEv2, SSTP, MASQUE, Naive, HTTP,
+SOCKS, Mixed, SSH and Mieru; a TrustTunnel client, which gets no config from
+the panel, is given the new name by hand. Extra traffic alone leaves a trial a
+trial.
+
+To sell only new services to a customer with a trial, turn off **Trials can be
+renewed** under **Settings**. The bot and the web app then offer **Buy** on a
+trial in place of renewal and extra traffic.
+
+A trial is deleted some days after it ends, as set on **Settings**, unless
+something was bought for that account. A second service the customer bought
+does not keep it.
+
 ## Renewal behaviour {#renewal-behaviour}
 
 What a renewal does with the days and traffic an account has left is set on
@@ -205,14 +273,27 @@ on the product:
 | --- | --- | --- |
 | **Classic** (the default) | Added from the expiry, or from now when it has passed | A plan sets its volume and starts the cycle over; a renewal product adds its traffic and starts over when it says so |
 | **Add** | Added from the expiry, or from now | The renewal's traffic is added to what is left; nothing starts over |
-| **Fresh** | The period starts today: the days left are dropped | The renewal's volume, the cycle started over |
+| **Fresh** | The period starts over: the days left are dropped | The renewal's volume, the cycle started over |
 
 A customer with 10 days and 10 GB left who renews a 30-day 30 GB plan has
 40 days and 30 GB under Classic, 40 days and 40 GB under Add, and 30 days
-and 30 GB under Fresh. An account on hold (a plan counted from the first
-connection) keeps its own clock under Fresh. An order keeps the behaviour
-it was placed under. The bot and the web app tell the customer what Add and
-Fresh do before they pay.
+and 30 GB under Fresh. An order keeps the behaviour it was placed under.
+The bot and the web app tell the customer what Add and Fresh do before they
+pay.
+
+#### When a Fresh period starts {#fresh-start}
+
+It follows the plan, as a new account does. When the panel's plan has **Start
+on first connection**, the new period starts at the customer's next connection,
+at once if they are connected. With any other plan, and for a renewal product,
+it starts at the renewal, and an account that was counted from its first
+connection no longer is.
+
+An account that has never connected keeps the days it was sold: the renewal is
+added to them, and the clock still starts at the first connection.
+
+Starting at the next connection needs panel v0.4.1 or later. On an older
+one every Fresh period starts at the renewal.
 
 ### When the traffic runs out {#auto-renew-on-traffic}
 
@@ -225,6 +306,32 @@ product that adds traffic or starts the usage over; otherwise the customer
 is told as before. With Classic or Add nothing left is lost; with Fresh the
 days left are dropped. A wallet that is short is told, and the customer
 renews by hand once it is topped up.
+
+### When an automatic renewal runs {#auto-renew-timing}
+
+At the expiry, Classic and Add renew on the account's last day, so the
+service never stops. Fresh renews at the expiry itself, so no day is
+dropped: the account may be off for a few minutes, and for at most an hour
+if the panel's notice of the expiry is lost. A customer whose Fresh renewal
+is coming is not reminded to renew on the last day; one whose wallet is short
+of it is told so that day, while the service still runs.
+
+A customer's page under **Customers** shows each service's automatic
+renewal, off or with its product, and **Turn auto-renew off** stops it (a
+seller: for its own customers); the customer is told by the bot. Only the
+customer turns it on, since it spends their wallet. For the operator, the
+wallet's lines on the same page show the note given with each credit or
+payout.
+
+A renewal the panel refused, or never answered until Shop stopped trying, is
+not paid a second time while its money is still with its order: the customer is
+told the service expired. Refund the order, or use **Send again** on one the
+panel never answered. A renewal bought by hand more than seven days before the
+expiry does not count: the automatic renewal is made and charged at its time.
+After a refund, a renewal the customer had bought by hand
+is made by the automatic renewal within the hour, if the service expired less
+than a day ago. An automatic renewal that failed at its date is not tried again
+for that date: renew the service by hand.
 
 ## Account names {#account-names}
 
@@ -247,6 +354,12 @@ holds your text and these values:
 suffix, asked of the panel before the account is made. Only letters, digits,
 `.`, `_` and `-` are kept. The form shows the name a sample customer would
 get. Accounts made before keep their names.
+
+On a customer's page, the pencil beside a service gives it the name the
+customer sees in the bot and the web app, in place of the panel's (a
+seller: for its own customers); empty shows the panel's name again. The
+panel is not changed, and a rename on the panel does not reach Shop. An
+agent's name for its own customer is this same name.
 
 ## Accounts from before Shop {#accounts-from-before-shop}
 

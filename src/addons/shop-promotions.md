@@ -73,7 +73,7 @@ The reward, set under **Referrals**:
 | --- | --- |
 | **Percent of each order** | A share of every order the referred customer pays. |
 | **The percent on the first order only** | The same share, of the first order only. |
-| **Fixed amount on the first order** | An amount in the shop's currency on the first order. |
+| **Fixed** | An amount in the shop's currency, once, on the first order. |
 
 Use either or both. With both at zero, referrals are off and no link is
 shown. An agent's level can set its own referral rate ([[shop-agents]]).

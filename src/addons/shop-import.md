@@ -70,6 +70,10 @@ Accounts made on your NX panel before Shop can become your customers'
 services, to renew in the bot. On **Import**, under **Import from this
 panel**, press **Look first**, then **Import**.
 
+A customer the import makes is named after the panel account. Customers an
+earlier import made without a name are named after their oldest service
+when Shop is updated to v0.5.0.
+
 - An account whose contact card has a **Telegram id** goes to that
   customer; Shop makes the customer when it has none.
 - An account with only a **phone** goes to the customer who already has

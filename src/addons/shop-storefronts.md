@@ -99,7 +99,9 @@ match, for you to settle with the customer and with whoever was paid.
 
 On the storefront's **Edit** you switch it off and on, change its mode, its
 panel account and its switches, give its admin a new password (which also
-turns off its two-step sign-in and ends its sessions), and set its domain.
+turns off its two-step sign-in, ends its sessions and unpairs its Telegram,
+as on **Staff**: [[shop-staff#add-a-person|Add a person]]), and set its
+domain.
 When the panel refuses a storefront's new account because that reseller's cap
 is full, the order's money goes back to the customer's wallet and the seller
 is told; your own sales are not paused.
@@ -130,7 +132,12 @@ username and password. It sees its own pages only.
    pressing **Start** there pairs it. From then on `/admin` in its bot opens
    this admin inside Telegram, and its account approves its receipts
    ([[shop-telegram]]). To have receipts in a group, it adds the bot to a
-   group of its own and sends `/receipts` there.
+   group of its own and sends `/receipts` there. Only the Telegram account
+   paired with the storefront's admin now approves its receipts and chooses
+   its group: an older account that v0.4.0 or an earlier version left on the
+   list does nothing, and is removed by itself at the first start after the
+   upgrade. Under **Receipts in a group** on **Bot**, each listed account has
+   **Remove**; removing the one paired now unpairs it too.
 3. **Prices.** On **Prices**, a price per product and currency, and **Sold**
    on for each product it sells. A product with no price, or switched off, is
    not sold in its storefront.
@@ -142,10 +149,12 @@ username and password. It sees its own pages only.
 5. **Brand.** On **Bot**, its name, colour and logo for its web app, and the
    support contact and channel its bot names in place of yours. For a
    channel to join first, its bot must be an admin of that channel.
-   It also chooses whether its bot offers the **Mini App** and **accounts
-   customers already have**: as your shop does, or on or off for its own.
-6. **Texts.** On **Bot texts**, its own wording of any message; what it
-   leaves alone is your wording. A text, the seller's or yours, can use the
+   It also chooses whether its bot offers the **Mini App**, **accounts
+   customers already have** and transfers of a service
+   ([[shop-support#transfer]]): as your shop does, or its own choice.
+6. **Texts.** On **Help**, its own help for its customers
+   ([[shop-support#help]]). On **Bot texts**, its own wording of any message;
+   what it leaves alone is your wording. A text, the seller's or yours, can use the
    values listed under the editor and `if`, but no loops or formatting
    functions ([[shop#bot-texts]]).
 7. **Support and the group.** On **Tickets**, its own customers' support
@@ -215,9 +224,10 @@ When the panel is the proxy in front of Shop:
 ## What a seller cannot do {#what-a-seller-cannot-do}
 
 A seller's admin reaches its dashboard, orders, customers, receipts, tickets,
-prices, payment methods, bot, brand, texts, **My shop** with the group's
+prices, payment methods, bot, brand, texts, help, **My shop** with the group's
 reports, the phone gate and, when you allow them, broadcasts, and its own
 security. It cannot reach products, levels, agents, codes, the panel,
-settings, reports, backup, set-up or other storefronts, and it cannot refund,
-cancel, delete or resume a service, or credit or pay out a wallet. These stay
-yours.
+settings, reports, backup, set-up, staff or other storefronts, and it cannot
+refund, cancel, delete or resume a service, move one to another customer, or
+credit or pay out a wallet. These stay yours. It approves the transfers its own
+customers ask for ([[shop-support#transfer]]).

@@ -43,8 +43,8 @@ matched to its payment.
 
 ### Plain amounts {#plain-amounts}
 
-Under **Payment methods → Payment settings**, **Most added to make an amount
-unique** is how many amounts each price has: the price plus 1 up to that many
+Under **Payment methods → Payment settings**, **Most added** is how
+many amounts each price has: the price plus 1 up to that many
 units. At 1 a price has one amount, so while one customer's card payment is
 unpaid (up to a day, above) nobody else can pay that price by card; they are
 told every amount near it is held. Keep it well above the number of customers
@@ -66,6 +66,19 @@ past either is skipped by the turns. With every card full, card-to-card is
 not offered to customers until one has room; **Payment methods** shows it
 down, with the reason.
 
+### Card groups {#card-groups}
+
+A card can be offered to some customers only. Name its **Card groups** on
+the card form, separated by commas, and put customers in a group on their
+page under **Customers**, or tick rows on the list and choose **Put in this
+group** (the list also filters by group). A customer in a group is given the
+group's cards first and, when they are all off or past their caps, the cards
+for everyone: those naming no group. A customer in no group gets only the
+cards for everyone. Keep long-standing customers on the card they know and
+leave new ones in no group; to rest a card for a group, take the group off
+it. Unique amounts, your bank's SMS and the caps work as before. A seller
+sets groups on its own customers and cards while it takes its own money.
+
 A card payment is confirmed in one of two ways.
 
 ### By a person, from the receipt
@@ -75,7 +88,9 @@ photo or PDF of the receipt, or the bank's tracking number. The receipt
 waits in **Receipts** in Shop's admin and, once the bot is set up, in a
 forum topic of your admins' Telegram group with approve and reject buttons.
 
-- Only the Telegram users you list as approvers can decide a receipt.
+- In the group, only Managers and Sales with a paired Telegram can decide a
+  receipt, and the Telegram accounts with no account in Shop
+  ([[shop-staff#receipts-only]]).
 - A receipt decided anywhere (the admin, Telegram or the bank's SMS) is
   marked on its post. Approving it twice, or from two places at once, pays
   once.
@@ -99,17 +114,29 @@ needs 3 receipts approved before by default (1 to 100). The limit, like a
 card's daily amount cap, is typed in whole units of the currency, as every
 amount in the admin is: 100 means 100.00 USD.
 
-A customer is no longer approved this way once one of their receipts
-approved by themselves was turned down afterwards, or while a person turned
-down one of their card receipts in the last 30 days. Their receipts wait for
-a person.
+Each customer's page under **Customers** has **Card receipts** in three
+states (a seller: for its own customers while it takes its own money, and
+not over a state you set):
 
-A customer you know from before Shop starts with no receipts approved. Tick
-**Trusted for card receipts** on their page under **Customers** (a seller:
-for its own customers, while it takes its own money): their receipts then
-need no receipts approved before. The window, the limit and every other
-condition here still apply, and so does the paragraph above: a trusted
-customer held back by a turned-down receipt is marked so on their page.
+- **As the rule says**: the conditions above.
+- **Trusted always**: no receipts approved before are needed, for a
+  customer you know from before Shop, who starts with none. The window, the
+  limit and every other condition still apply.
+- **Always ask**: never approved by themselves, whatever their count. Your
+  bank's SMS still pays their payments.
+
+A receipt approved by itself and turned down afterwards (below) sets its
+customer to **Always ask**, so their receipts wait for a person until you
+set them back; on a seller's card it covers that storefront's cards only,
+unless you had set the customer's state yourself, which stays yours.
+While a person turned down one of their card receipts in the last 30 days,
+their receipts wait for a person too, whatever the state; a turn-down does
+not start their count over. The page shows their card receipts approved by
+a person or the SMS against the number the rule asks, approved by
+themselves, turned down and turned down afterwards, and until when a
+turn-down holds them. Shop v0.5.0 sets **Trusted always** where the old
+switch was on, and **Always ask** for every customer with a receipt turned
+down afterwards.
 
 You can still turn it down afterwards from **Receipts → Decided**: the money
 is taken back out of the customer's wallet, below zero when it was spent,
