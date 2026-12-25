@@ -292,7 +292,7 @@ connection no longer is.
 An account that has never connected keeps the days it was sold: the renewal is
 added to them, and the clock still starts at the first connection.
 
-Starting at the next connection needs a panel newer than v0.4.0. On an older
+Starting at the next connection needs panel v0.4.1 or later. On an older
 one every Fresh period starts at the renewal.
 
 ### When the traffic runs out {#auto-renew-on-traffic}
