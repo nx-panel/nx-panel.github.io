@@ -154,10 +154,13 @@ A transfer is refused, with the reason, for:
   order that is being made;
 - a service whose delete is unfinished: the customer is told to contact the
   shop, and the service has the tag **delete unfinished** on the customer's
-  page in the admin. It takes no cancel, resume or renewal meanwhile either.
+  page in the admin. It takes no cancel, resume or renewal meanwhile either,
+  and money that comes in for an order placed before stays in the wallet.
   When the panel turns out to still have the account, Shop drops the delete by
-  itself the next time something is asked of the service, two minutes or more
-  after it failed; otherwise deleting the service again finishes it;
+  itself: within the hour, or sooner, two minutes or more after it failed,
+  when something is asked of the service or money comes in for the customer.
+  The orders that waited are then paid from the wallet. Otherwise a Manager
+  deleting the service again finishes it;
 - a service on which another customer's receipt is being checked: decide that
   receipt first;
 - a customer of another storefront;
