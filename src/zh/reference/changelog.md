@@ -245,9 +245,11 @@ v0.1.2 节点配合使用，它们只是缺少下面的路径计数；v0.2.0 节
 
 ## 节点 {#node}
 
-### 下一版本 — 尚未发布 {#node-next}
+### v0.4.1 — 2026 年 12 月 25 日 {#node-v0-4-1}
 
-- **更新的核心版本。** 其中 `masque-client` 的 context ID 选项换了新名称 `disable_capsule_context_id`；旧名称 `capsule_include_context_id` 仍可读取。
+更新的核心版本。请先把面板更新到 v0.4.1（[[start/update]]）。
+
+- **MASQUE 客户端：** `masque-client` 的 context ID 选项换了新名称 `disable_capsule_context_id`；旧名称 `capsule_include_context_id` 仍可读取。
 - **Docker 镜像可在 ARM（arm64）服务器上启动。** 此前发布的 arm64 镜像会立即以 `/app/nx-node: not found` 退出。amd64 镜像和脚本安装不受影响。
 - **naive 出站可在 Docker 镜像中使用。** 镜像原先带的库无法被其基础系统加载，因此节点会跳过所有 naive 出站并给出警告。naive 入站和脚本安装不受影响。
 - **WireGuard 和 Tailscale 使用新的引擎。** Tailscale 登录会保留：节点在 tailnet 中仍是同一设备，地址不变。没有中继的 tailnet（例如用 NX Mesh 创建的）在节点加入后显示为运行中，而以前会停留在启动中。节点不再报告与对端最近一次握手的时间（[[addons/mesh]]）。

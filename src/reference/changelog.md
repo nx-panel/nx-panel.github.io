@@ -536,11 +536,13 @@ its **Update** page ([[use/panel-update]]).
 
 ## Node
 
-### Next version — not released yet {#node-next}
+### v0.4.1 — 25 December 2026 {#node-v0-4-1}
 
-- **A newer core release.** In it a `masque-client`'s context ID option has a
-  new name, `disable_capsule_context_id`; the old one,
-  `capsule_include_context_id`, is still read.
+A newer core release. Update the panel to v0.4.1 first ([[start/update]]).
+
+- **MASQUE client:** the context ID option has a new name,
+  `disable_capsule_context_id`; the old one, `capsule_include_context_id`, is
+  still read.
 - **The Docker image starts on ARM (arm64) servers.** The arm64 images
   published so far ended at once with `/app/nx-node: not found`. The amd64
   image and the script install were not affected.
