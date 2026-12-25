@@ -841,7 +841,7 @@ updated from the panel ([[start/add-node]]).
 | Notifier v0.3.0 | 9 October 2026 | |
 | Notifier v0.2.0 | 4 October 2026 | |
 | Notifier v0.1.0 | 4 October 2026 | First release |
-| nx-migrate, next version | not released yet | A MASQUE server of 3x-ui, x-ui or PasarGuard becomes an NX endpoint and keeps its users; before, it was listed as something NX does not have ([[start/migrate]]). A transport named by `method`, the other name of `network`, comes across as what it is and not as plain TCP, and an HTTP header set in `rawSettings` is reported when it is dropped |
+| nx-migrate v0.1.6 | 25 December 2026 | A MASQUE server of 3x-ui, x-ui or PasarGuard becomes an NX endpoint and keeps its users; before, it was listed as something NX does not have ([[start/migrate]]). A transport named by `method`, the other name of `network`, comes across as what it is and not as plain TCP, and an HTTP header set in `rawSettings` is reported when it is dropped |
 | nx-migrate v0.1.5 | 15 December 2026 | Package updates and small fixes ([[start/migrate]]) |
 | nx-migrate v0.1.4 | 11 December 2026 | Users are created in the order of their ids in the old panel (Marzban: the order its API lists them) and keep the date they were created there (every panel except Hiddify, and older 3x-ui and x-ui versions that record none); a Marzban or PasarGuard date written without a time zone no longer stops the user list from being read; the wizard ships its own Persian font; Go 1.27.5 with security fixes ([[start/migrate]]) |
 | nx-migrate v0.1.3 | 25 November 2026 | Package updates and small fixes found by a linter ([[start/migrate]]) |

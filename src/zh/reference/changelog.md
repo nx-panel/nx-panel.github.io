@@ -438,7 +438,7 @@ tailnet 报告。如果某个模板的路由规则设置了 `fallback_delay`，�
 | Notifier v0.3.0 | 2026 年 10 月 9 日 | |
 | Notifier v0.2.0 | 2026 年 10 月 4 日 | |
 | Notifier v0.1.0 | 2026 年 10 月 4 日 | 首个版本 |
-| nx-migrate 下一版本 | 尚未发布 | 3x-ui、x-ui 或 PasarGuard 的 MASQUE 服务器会变成 NX 端点并保留其用户；此前它被列为 NX 没有的内容（[[start/migrate]]）。用 `method`（`network` 的另一个名称）指定的传输现在按原样迁移，而不是变成普通 TCP；`rawSettings` 中的 HTTP 头被丢弃时会给出提示 |
+| nx-migrate v0.1.6 | 2026 年 12 月 25 日 | 3x-ui、x-ui 或 PasarGuard 的 MASQUE 服务器会变成 NX 端点并保留其用户；此前它被列为 NX 没有的内容（[[start/migrate]]）。用 `method`（`network` 的另一个名称）指定的传输现在按原样迁移，而不是变成普通 TCP；`rawSettings` 中的 HTTP 头被丢弃时会给出提示 |
 | nx-migrate v0.1.5 | 2026 年 12 月 15 日 | 软件包更新和小修复（[[start/migrate]]） |
 | nx-migrate v0.1.4 | 2026 年 12 月 11 日 | 用户按其在旧面板中的 id 顺序创建（Marzban：按其 API 列出的顺序），并保留在旧面板中的创建日期（除 Hiddify 以及不记录该日期的较旧版本 3x-ui 和 x-ui 外的所有面板）；Marzban 或 PasarGuard 中不带时区的日期不再导致用户列表读取中断；向导自带波斯语字体；Go 1.27.5 及安全修复（[[start/migrate]]） |
 | nx-migrate v0.1.3 | 2026 年 11 月 25 日 | 软件包更新和 linter 发现的小修复（[[start/migrate]]） |
