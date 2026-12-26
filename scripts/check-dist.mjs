@@ -1,6 +1,8 @@
 // Checks on the built site:
 // - nothing is loaded from another host: scripts, styles, fonts, images,
 //   frames and preloads all come from this site (links out are fine);
+// - no wiki link is left as raw `[[` in a page's text, which is what an
+//   unescaped `|` inside a table does to one (write `\|` there);
 // - the core-name rule holds on the text a reader sees, not only on sources;
 // - the CNAME that pins the domain is in the output.
 
@@ -27,6 +29,12 @@ const LOADS = [
   /<(?:img|source|iframe|video|audio|embed)[^>]*\ssrc="([^"]+)"/gi,
   /<img[^>]*\ssrcset="([^"]+)"/gi,
 ]
+// A page's text without what may rightly hold `[[`: scripts, styles, code.
+const prose = (html) =>
+  html
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<(script|style|pre|code)\b[\s\S]*?<\/\1>/gi, '')
+    .replace(/<[^>]+>/g, '')
 const CSS_LOADS = [/url\(\s*['"]?([^'")]+)/gi, /@import\s+['"]([^'"]+)/gi]
 
 for (const file of walk(DIST)) {
@@ -37,6 +45,9 @@ for (const file of walk(DIST)) {
     for (const m of text.matchAll(re)) {
       if (external.test(m[1].trim())) problems.push(`${file}: loads ${m[1]}`)
     }
+  }
+  if (ext === '.html') {
+    for (const m of prose(text).matchAll(/\[\[.{0,80}/g)) problems.push(`${file}: raw wiki link in the text: ${m[0]}`)
   }
 }
 
@@ -54,4 +65,4 @@ if (problems.length) {
   console.error(problems.join('\n'))
   process.exit(1)
 }
-console.log('dist: ok (no third-party loads, CNAME present)')
+console.log('dist: ok (no third-party loads, no raw wiki links, CNAME present)')

@@ -191,8 +191,12 @@ hears, and every kind of notice, each on or off:
 | When | Notices |
 | --- | --- |
 | On your schedule | Expiry coming, traffic running low. Each is said once and re-arms when the account is renewed, traffic is added or a new cycle starts. |
-| When the panel says | Renewed, expired, traffic used up, created (with the subscription link), a reseller's allowance gone, back on, plan started, subscription added, device limit, will be deleted soon (the panel's [[use/user-operations#automatic-delete|automatic delete]]), deleted. |
+| When the panel says | Renewed, expired, traffic used up, created (with the subscription link), a reseller's allowance gone, back on, plan started, subscription added, device limit, will be deleted soon (the panel's [[use/user-operations#automatic-delete\|automatic delete]]), deleted. |
 | When an admin changes an account | Traffic added, the date moved, usage reset, switched off or on by hand. These wait a minute and a half; when the change was a renewal, the renewal's notice takes their place. |
+
+The notifier hears of a coming deletion through an event it did not ask for
+before. After you update the notifier, approve the update on the panel's
+**Addons** page ([[use/addons#updates-and-approval]]).
 
 **Words** opens a notice's text per language and, when one channel needs
 other words such as a short SMS, per channel kind. A field left empty keeps

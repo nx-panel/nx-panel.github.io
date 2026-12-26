@@ -194,9 +194,13 @@ changes many. Deleting, cancelling and moving a service stay one at a time.
 ### CSV exports {#csv}
 
 **Export CSV** on **Customers**, **Orders** and **Reports** downloads a sheet for
-your bookkeeping. It holds everything the search and the filters find, with no
-limit on the number of rows, while the page of orders shows the newest 500.
-Times in it are UTC.
+your bookkeeping. The sheets of customers and orders hold everything the search
+and the filters find, with no limit on the number of rows, while the page of
+orders shows the newest 500. Times in these two are UTC.
+
+The sheet of reports holds the figures of the period you chose, with the top 10
+products and the top 10 agents. Its days, weeks and months follow the time zone
+of Shop's server.
 
 A Manager exports all three, and a seller its own storefront's customers and
 orders. The sheet of customers holds their contacts, so keep it safe.

@@ -209,6 +209,12 @@ now, before you save. Afterwards it shows what the last run did.
 The panel only raises the event. If neither Shop nor the notifier passes it on,
 customers hear nothing, and their accounts are deleted all the same. Deleted
 accounts are gone for good.
+
+Before you switch the rule on, update Shop or the notifier, whichever tells your
+customers, and approve its update on the **Addons** page
+([[use/addons#updates-and-approval]]). The panel raises the event once for each
+account's expiry date, and an addon that does not receive it yet never gets it
+later.
 :::
 
 ## Creating many users from a name pattern
