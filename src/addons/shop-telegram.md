@@ -91,6 +91,8 @@ approve and reject. `/receipts` sent to the bot lists the receipts waiting
 too (in a group it picks where receipts go). Once your Telegram is bound,
 the bot's main menu has **🛠 Admin**, which opens the same screen.
 
+A last button, **Back to the main menu**, leads back to the menu customers see.
+
 Support and Sales see the tickets waiting instead of the sales. Sales also has
 the receipts; Support has no `/receipts`.
 

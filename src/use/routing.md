@@ -32,7 +32,9 @@ On the template's **Routing** tab:
    selected rule sets can be named by a rule. See [[rule-sets]].
 2. Click **Add rule**.
 3. Under **Match**, set what the rule matches.
-4. Choose the **Action**, and for `route` the **Outbound**.
+4. Choose the **Action**, and for `route` the **Outbound**. The list holds the
+   outbounds and endpoints the template selected, and your tunnels
+   ([[use/tunnels#where-the-relay-s-traffic-goes]]).
 5. Save the rule, then save the template.
 
 The list numbers the rules in the order the node checks them. A new rule is

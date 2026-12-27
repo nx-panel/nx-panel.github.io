@@ -61,7 +61,7 @@ installed.
 
 | Tile | Shows |
 | --- | --- |
-| **Server system** | the panel's version, CPU cores, memory, disk and uptime |
+| **Server system** | the panel's version, CPU cores, memory, disk and uptime. A main admin also sees the server's public IPv4 and IPv6, blurred until pointed at. |
 | **Server CPU load** | load as a share of the CPU cores, with the average and peak |
 | **Server memory** | memory in use on the panel's server |
 | **Server process** | memory the panel program itself uses |
@@ -102,10 +102,19 @@ not mean zero.
 
 ## Node status
 
-The table under the tiles lists every node with its **Status**, **Uptime**,
+The table under the tiles lists every node with its **Status**, **IP**, **Uptime**,
 memory (**RAM**), **Load** and **Traffic**. Point at a traffic figure to see
 its upload, download and share of the whole fleet. The [[use/nodes]] page has
 the full detail and every action.
+
+Addresses are blurred until you point at one. The eye button shows them all,
+here and on the nodes, fronts and certificates pages, until you press it
+again. Your browser remembers the choice.
+
+The panel reads its public addresses from the server's own network interfaces.
+When they hold no public IPv4, as behind NAT or in a container, it asks a
+public service (`api.ipify.org`, `ifconfig.me` or `icanhazip.com`) for the
+address the server is seen as: once a day, or an hour after a failed try.
 
 | Status | Meaning |
 | --- | --- |

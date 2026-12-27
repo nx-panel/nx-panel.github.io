@@ -152,6 +152,14 @@ Below it:
   stands between them and the node, so they are only shown: never judged,
   never in an alert, the AI's table or what is shared with NX.
 
+Each inbound is shown by its tag, with its remark beside it when the panel is
+newer than v0.4.1. An inbound you removed from the panel, or took off a node,
+leaves this page and **Probing** within two hours. **Show removed inbounds**
+brings it back; its history is kept.
+
+The menu's **Theme** is **As the system**, **Light** or **Dark**, remembered by
+your browser.
+
 ## Nodes
 
 The network each node is hosted on, from its address. Where the network

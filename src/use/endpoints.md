@@ -218,8 +218,10 @@ The **⋯** button (**Operations**) beside **Add** opens the import menu:
   in with a certificate is not taken.
 - **From NordVPN**: an access token from your Nord Account (NordVPN, then
   Manual setup), or the NordLynx private key itself. Pick a **Country**, then
-  servers from NordVPN's live list, with their city and load; one conversion
-  takes up to 200.
+  servers from NordVPN's live list, with their city, type and load; one
+  conversion takes up to 200. **Dedicated IP** servers are left out, because
+  each accepts only the account that bought its address. If you bought one,
+  switch on **Show Dedicated IP servers**.
 - **From PIA**: your PIA username and password, then servers from PIA's live
   list of regions. PIA registers a new key for each server you convert.
 
@@ -297,8 +299,14 @@ a template of its own that selects it. See
 
 ## Editing and deleting
 
-Edits reach every node that carries the endpoint. **Duplicate** copies one
-under a new tag and listen port. The panel refuses to delete an endpoint that
+An endpoint's **Remark** is the name customers see for it in their app; the
+tag is shown when it is empty. It can hold variables
+([[use/subscriptions#naming-the-entries]]). Templates and routing rules show it
+beside the tag.
+
+Edits reach every node that carries the endpoint. **Duplicate** opens
+the form filled from one, under a new tag and listen port, and creates it when
+you save. The panel refuses to delete an endpoint that
 a routing rule or the final outbound of a template selecting it still names,
 and lists those references.
 

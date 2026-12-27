@@ -52,6 +52,31 @@ version.
   messages. The note under the form says that the text also reaches the vendor
   over Telegram, so do not write passwords or keys in it
   ([[use/licence#contact]]).
+- **Duplicate opens the form first.** On inbounds, outbounds and endpoints it
+  opens a filled form under a new tag, and nothing is created until you save.
+  Duplicating several ticked rows still creates the copies at once.
+- **Remarks where you pick things.** Templates, routing rules, ingress routes
+  and the users filter show an item's remark beside its tag, and the pickers
+  search both. Outbounds and endpoints have a **Remark** now too, and the
+  search box of all three pages finds it.
+- **A remark can hold the link-name variables**, such as `{NODE_REMARK}`,
+  filled in for each entry. An endpoint with a remark now goes by it in
+  customers' apps; without one it keeps its tag
+  ([[use/subscriptions#naming-the-entries]]).
+- **Tunnels in the rule form.** A routing rule's **Outbound** lists your
+  tunnels, so their tag no longer has to be typed
+  ([[use/tunnels#where-the-relay-s-traffic-goes]]).
+- **Show addresses.** The eye button on the dashboard and on the nodes, fronts
+  and certificates pages shows every blurred address at once. Your browser
+  remembers the choice.
+- **Public IPs on the dashboard.** **Server system** shows the server's IPv4
+  and IPv6 to main admins, and the node table has an **IP** column. A server
+  with no public IPv4 of its own, behind NAT or in a container, asks a public
+  "what is my IP" service, at most once a day after an answer
+  ([[use/dashboard]]).
+- **NordVPN server types.** The import list names each server's type, and
+  leaves out **Dedicated IP** servers, which work only for the account that
+  bought the address, unless you ask for them ([[use/endpoints#import]]).
 - A tunnel you switched off reads **Disabled** in the **Health** column. It used
   to read **No links attached**, like a fault, and the page no longer measures
   it ([[use/tunnels#health]]).
@@ -604,6 +629,9 @@ Update the panel first, then the nodes ([[start/update]]).
   Telegram's list of server addresses from `core.telegram.org`. To stop it,
   empty **Doppelganger URLs** and remove `auto_update` on the inbound's JSON tab
   ([[protocols/more#mtproxy]]).
+- **Port hopping works over IPv4 again.** A Hysteria or Hysteria2 inbound with
+  a hop range on the default listen address, `::`, never saw a client that
+  came over IPv4, on the main port or on the hop ports.
 - **Multiplexed clients keep working when an inbound's settings change.** A
   client that kept one connection open for many requests, with the multiplexing
   of sing-box apps, what Xray-based clients call Mux, or AnyTLS, had every new
@@ -618,6 +646,7 @@ Update the panel first, then the nodes ([[start/update]]).
   as before.
 - **Credentials stay out of the log.** Hysteria, TUIC, VLESS and OpenConnect no
   longer write a password, a UUID or an auth string to the node's log.
+- The node reports its public IPs, for the panel's dashboard.
 - **Path telemetry counts more inbounds**, for [[addons/insight|NX Insight]]:
   Hysteria, Hysteria2, TUIC, MTProxy, TrustTunnel, naive, ShadowTLS, Mieru over
   TCP, and the socks, http and mixed inbounds now report each client connection

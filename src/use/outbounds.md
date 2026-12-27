@@ -69,9 +69,11 @@ Cloudflare WARP was an outbound (`masque`) before panel and node v0.4.0. It is a
 1. Open **Core configs → Outbounds** and click **Add**.
 2. Pick the **Type** and give it a **Tag**. The tag is how routing names the
    outbound, and it is fixed after creation.
-3. Fill in the tabs the type shows.
-4. Click **Save**.
-5. Select it in a template's **Outbounds**, and name it in a routing rule or
+3. If you like, write a **Remark**. Templates and routing rules show it beside
+   the tag, and the search box finds it.
+4. Fill in the tabs the type shows.
+5. Click **Save**.
+6. Select it in a template's **Outbounds**, and name it in a routing rule or
    as the **Final outbound**.
 
 An outbound that no template selects does nothing. The summary strip counts
@@ -143,7 +145,8 @@ that node a template of its own that selects it. See
 ## Editing and deleting
 
 Editing an outbound sends the change to every node that carries it. The
-**Duplicate** action copies one under a new tag.
+**Duplicate** action
+opens the form filled from one, under a new tag, and creates it when you save.
 
 The panel refuses to delete an outbound that something still names by tag in
 a template that selects it: a routing rule, the template's final outbound, a

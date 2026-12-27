@@ -145,6 +145,11 @@ The **Name template** is text with variables:
 - **Preview** shows the result on a sample account, rendered by the panel
   itself.
 
+The **Remark** of an inbound or an endpoint can hold the same variables, for
+example `Germany {NODE_REMARK}`. They are filled in for each entry, with or
+without a name template. In a remark, `{INBOUND}` stays as written. With no
+name template the node's name is still added after the remark.
+
 App config files (`.conf`, `.ovpn`) keep their own file names.
 
 ## Masks for Xray apps {#app-masks}

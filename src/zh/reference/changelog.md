@@ -21,6 +21,13 @@ tags: [reference]
 - **按分组删除过期用户。** **删除过期用户…**对话框可以限定为某些分组（[[use/user-operations#delete-and-delete-expired-users]]）。
 - **用户筛选支持多个分组。** 列表、对当前筛选的操作以及 CSV 都适用。在 API 中重复 `group` 即可；只给一个时含义不变（[[use/users#search-filters-and-sort]]）。
 - **许可证联系表单显示为对话。** 你的消息在一侧，供应商的消息在另一侧，日期只在当天的消息上方显示一次。表单下方的说明指出，文字也会通过 Telegram 到达供应商，所以不要在其中写密码或密钥（[[use/licence#contact]]）。
+- **创建副本会先打开表单。** 对入站、出站和端点，会打开一个已填好、带有新标签的表单，保存之前不会创建任何内容。对多个勾选的行创建副本时，仍会立即创建。
+- **选择时显示备注。** 模板、路由规则、ingress 路由和用户筛选会在标签旁显示备注，选择器可同时搜索两者。出站和端点现在也有 **Remark**，三个页面的搜索框都能搜到它。
+- **Remark 中可以使用链接名称变量**，例如 `{NODE_REMARK}`，会按每个条目分别填入。填写了 Remark 的端点现在会以它显示在客户的应用中；未填写时仍显示标签（[[use/subscriptions#naming-the-entries]]）。
+- **规则表单中的隧道。** 路由规则的**出站**列表包含你的隧道，不必再手动输入其标签（[[use/tunnels#where-the-relays-traffic-goes]]）。
+- **显示地址。** 仪表盘以及节点、前置和证书页面上的眼睛按钮可一次显示所有模糊的地址。浏览器会记住你的选择。
+- **仪表盘上的公网 IP。** **服务器系统**向主管理员显示服务器的 IPv4 和 IPv6，节点表格新增 **IP** 列。自身没有公网 IPv4 的服务器（位于 NAT 之后或容器中）会向公共的“我的 IP”服务查询，得到结果后每天最多一次（[[use/dashboard]]）。
+- **NordVPN 服务器类型。** 导入列表会标明每台服务器的类型，并默认不列出 **Dedicated IP** 服务器，因为它们只对购买了该地址的账户有效；需要时可自行打开（[[use/endpoints#import]]）。
 - 你关闭的隧道在**状态**列中显示为**已停用**。以前它显示**没有连接**，看起来像故障。页面不再测量这样的隧道（[[use/tunnels#health]]）。
 - 节点只拒绝某个出站或某条隧道的对端时，面板不再每分钟重新同步所有节点。
 - 许可证变更后，面板会把新的限额发送给所有节点。如果面板在完成之前重启，现在会在重启后继续完成。
@@ -267,9 +274,11 @@ v0.1.2 节点配合使用，它们只是缺少下面的路径计数；v0.2.0 节
 
 - **MTProxy 修复。** 客户端在握手中途离开时，节点可能崩溃。用户同步可能卡住，已移除的用户仍可能继续得到服务。客户端读取缓慢时内存会增长。一个密钥无效的用户会让整个入站停止服务：现在只跳过该用户，并在警告中指出其名称。Telegram 在关闭连接前发送的最后一些数据现在会送达：客户端最多有 10 秒来接收。
 - **MTProxy：`doppelganger_urls` 和 `auto_update` 现在真正生效。** 两者在你设置之前都是关闭的，而且此前都从未发出过任何请求。如果你设置过它们，更新后你的节点会第一次发出这些流量：它会抓取 **Doppelganger URLs** 中的页面，开启 `auto_update` 时还会从 `core.telegram.org` 读取 Telegram 的服务器地址列表。要停止，请清空 **Doppelganger URLs**，并在入站的 JSON 标签页中移除 `auto_update`（[[protocols/more#mtproxy]]）。
+- **端口跳跃在 IPv4 上恢复正常。** 设置了端口范围的 Hysteria 或 Hysteria2 入站，在默认监听地址 `::` 上完全收不到通过 IPv4 连接的客户端，无论是主端口还是跳跃端口。
 - **入站设置变更时，多路复用的客户端继续工作。** 用一条连接承载多个请求的客户端，无论是 sing-box 应用的多路复用、基于 Xray 的客户端所说的 Mux，还是 AnyTLS，此前在重新连接之前每个新请求都会被拒绝。现在它的新请求按入站当前的用户来放行。
 - **被移除的用户会立即断开，即使同一次保存中入站的设置也变了。** 密码或 UUID 被更改的用户也一样。此前只有在仅用户发生变化时才会这样。其他人保持连接。仍在 WireGuard、OpenVPN、OpenConnect、IKEv2、SSTP 或 MASQUE 端点上的用户保留这些会话。在 Hysteria、Hysteria2 和 TUIC 上，入站变更仍像以前一样让所有客户端重新连接。
 - **凭据不再写入日志。** Hysteria、TUIC、VLESS 和 OpenConnect 不再把密码、UUID 或 auth 字符串写入节点日志。
+- 节点会上报自己的公网 IP，供面板的仪表盘显示。
 - **路径遥测统计更多入站**，供 [[addons/insight|NX Insight]] 使用：Hysteria、Hysteria2、TUIC、MTProxy、TrustTunnel、naive、ShadowTLS、基于 TCP 的 Mieru，以及 socks、http 和 mixed 入站，现在会把每个客户端连接报告为已接受、已认证或失败。暂未统计：基于 UDP 的 Mieru，以及基于 HTTP/3 的 naive 和 http（[[addons/insight#what-it-needs]]）。
 
 ### v0.4.1 — 2026 年 12 月 25 日 {#node-v0-4-1}
