@@ -176,6 +176,12 @@ service ends soonest at the top; those whose services have all ended come after,
 the latest first. **Latest purchase first** starts with the last buyer. Both
 dates are shown as columns.
 
+**Nearest end** is the end the panel last gave Shop, for every service the
+customer has, whatever it was sold from. Where there is no date, the column says
+why: **Not started** for a plan that waits for its first connection, **No end**
+for a service that never expires, and **Not known yet** until the panel has told
+Shop that service's end. The CSV has the same.
+
 ### Many customers at once {#many-customers}
 
 Tick customers in the list, and a bar with these actions appears:
@@ -203,7 +209,8 @@ products and the top 10 agents. Its days, weeks and months follow the time zone
 of Shop's server.
 
 A Manager exports all three, and a seller its own storefront's customers and
-orders. The sheet of customers holds their contacts, so keep it safe.
+orders. The sheet of customers holds their contacts, so keep it safe. Each
+export of your staff is listed in the activity log ([[shop-staff#activity]]).
 
 ## Categories {#categories}
 
@@ -543,7 +550,8 @@ When the panel's [[use/user-operations#automatic-delete|automatic delete]] is
 on, the bot tells a customer some days ahead that their expired service will be
 deleted, with a button to renew it and keep the same link. A customer whose trial
 ended is told too, and offered a service to buy. This message is one of Shop's
-reminders: it stops with the switch above.
+reminders: it stops with the switch above. It is not sent when it would arrive
+after the service was renewed, deleted or moved to another customer.
 
 Shop hears of the deletion through an event it did not ask for before. After you
 update Shop, approve the update on the panel's **Addons** page

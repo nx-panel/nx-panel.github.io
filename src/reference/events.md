@@ -118,7 +118,8 @@ and `panel.*` events therefore never reach a reseller.
 
 **Bulk work raises one event.** A bulk operation on the users page raises a
 single `user.bulk`, and generating a batch of accounts a single
-`user.generated`, however many accounts they touched.
+`user.generated`, however many accounts they touched. A run of the automatic
+delete raises one `user.bulk` or more (below).
 
 ## user.*
 
@@ -140,7 +141,7 @@ Every `user.*` event carries these three fields, plus the ones in its row:
 | `user.expired` | `users:read` | The date case of `user.disabled`: the account's time ran out. | `reason` |
 | `user.quota_warning` | `users:read` | The account crossed the **Traffic used** threshold (default 80 %). Once per cap and threshold. | `usedPercent`, `threshold`, `used`, `volume` |
 | `user.expiring` | `users:read` | The account entered one of the **Days before expiry** windows (default 7 and 1). Once per window. | `expiry`, `daysLeft`, `threshold` |
-| `user.deleting_soon` | `users:read` | The automatic delete ([[use/user-operations#automatic-delete]]) will delete this expired account at `deletesAt`, unless it is renewed first. Once for an expiry date, as long as the rule covers the account. | `expiry`, `deletesAt`, `daysLeft` |
+| `user.deleting_soon` | `users:read` | The automatic delete ([[use/user-operations#automatic-delete]]) will delete this expired account at `deletesAt`, unless it is renewed first; the daily run may be up to ten minutes early. Once while the notice stands. Raised again, with a new date, when the notice was taken back: the rule was switched off and on, the account left what the rule covers and came back, a backup was restored, or about two days or more passed between two daily runs. | `expiry`, `deletesAt`, `daysLeft` |
 | `user.renewed` | `users:read` | The account was renewed. Carries its new date and traffic. | `expiry`, `volume` |
 | `user.activated` | `users:read` | A plan that starts at the first connection started; the expiry is now fixed. | `expiry` |
 | `user.first_fetch` | `users:read` | A client took the account's configurations for the first time. `client` names the app. | `client` |
@@ -150,7 +151,7 @@ Two `user.*` events carry their own fields instead of the three above:
 
 | Event | Scope | Raised when | Fields |
 | --- | --- | --- | --- |
-| `user.bulk` | `users:read` | One bulk operation finished. `op` is the operation; `ids` are the accounts it reached; `adminId` is the reseller when one did it. The automatic delete raises it too, with `op` `delete` and `actor` `system`: one event for each reseller whose accounts it deleted, with that reseller as `adminId`, and one for all the others. | `op`, `matched`, `affected`, `blocked`, `failed`, `actor`, `adminId`, `ids` |
+| `user.bulk` | `users:read` | One bulk operation finished. `op` is the operation; `ids` are the accounts it reached; `adminId` is the reseller when one did it. The automatic delete raises it too, with `op` `delete` and `actor` `system`: for every 500 accounts, one event for each reseller whose accounts it deleted, with that reseller as `adminId`, and one for all the others. | `op`, `matched`, `affected`, `blocked`, `failed`, `actor`, `adminId`, `ids` |
 | `user.generated` | `users:read` | A batch of accounts was generated from a name pattern. | `pattern`, `count`, `skipped`, `planId`, `actor`, `adminId` |
 
 The thresholds are set on the [[webhooks]] page.

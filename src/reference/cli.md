@@ -52,8 +52,9 @@ refuses a key that is not a panel setting and a value the panel would refuse.
 Once **Settings → Addresses** holds more than one address, such as a second
 port, `config set` refuses to change the address settings; use `ingress reset`
 below.
-The backup settings are picked up within the hour without a restart; for the
-others, restart the panel (`systemctl restart nx-panel`).
+The backup settings and the automatic delete rule (`user_auto_delete`) are
+picked up within the hour without a restart; for the others, restart the panel
+(`systemctl restart nx-panel`).
 
 ### restore
 

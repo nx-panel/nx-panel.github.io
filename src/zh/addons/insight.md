@@ -20,7 +20,7 @@ Insight 显示的一切都由计数推算而来：一个变安静的网络可能
 
 ## 前提条件 {#what-it-needs}
 
-- 面板需为 **v0.2.1** 及以上，节点需为 **v0.2.0** 及以上；v0.2.1 节点对 OpenConnect、OpenVPN 和 WireGuard 的统计更准确。节点负责统计，面板负责转发。旧版本的节点继续正常服务，
+- 面板需为 **v0.2.1** 及以上，节点需为 **v0.2.0** 及以上；v0.2.1 节点对 OpenConnect、OpenVPN 和 WireGuard 的统计更准确。高于 v0.4.1 的节点还会统计 Hysteria、Hysteria2、TUIC、MTProxy、TrustTunnel、NaiveProxy、ShadowTLS、基于 TCP 的 Mieru，以及 socks、http 和 mixed 入站上的连接；较旧的节点不上报这些入站的连接，因此 Insight 无从判断它们。基于 UDP 的 Mieru，以及基于 HTTP/3 的 NaiveProxy 和 http，在任何版本上都不统计。节点负责统计，面板负责转发。旧版本的节点继续正常服务，
   只是不上报任何数据，Insight 会把它显示为不支持。
 - 在 Insight 读取之前，所有节点上的统计都是关闭的。第一次读取会开启统计；最后一次读取十分钟后，
   或者 Insight 的令牌被删除或失去权限后一分钟内，统计会关闭。没有插件时不会统计任何内容。

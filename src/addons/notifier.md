@@ -198,6 +198,11 @@ The notifier hears of a coming deletion through an event it did not ask for
 before. After you update the notifier, approve the update on the panel's
 **Addons** page ([[use/addons#updates-and-approval]]).
 
+A notice of a coming deletion that had to wait, for the quiet hours or a slow
+channel, is checked against the panel just before it is sent. It is dropped when
+the account was renewed or its date was moved in the meantime, and the days left
+are counted again at that moment.
+
 **Words** opens a notice's text per language and, when one channel needs
 other words such as a short SMS, per channel kind. A field left empty keeps
 the default. Click a variable to add it: `{name}`, `{expiry}`, `{days}`,

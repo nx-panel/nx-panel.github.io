@@ -16,6 +16,10 @@ and [the node](https://github.com/nx-panel/node/releases).
 
 ### Next version — not released yet {#panel-next}
 
+Take a backup, update the panel first, then the nodes. Nodes on v0.4.1 keep
+working with it. The next versions of Shop and the notifier need this panel
+version.
+
 - **Automatic delete of long-expired users.** **Automatic delete…**, in the
   **⋯** menu of the users page, is a rule that once a day deletes the accounts of
   the groups you choose that expired more than 90 days ago, or as many as you
@@ -24,18 +28,42 @@ and [the node](https://github.com/nx-panel/node/releases).
   default, and a renewal calls the deletion off. The next versions of Shop and
   the notifier pass the notice on: update the panel first, then the addons
   ([[use/user-operations#automatic-delete]]).
+- **Switch the rule on last.** The panel only raises the notice. If no addon or
+  webhook would receive it, the form says so, and the accounts are deleted all
+  the same. Update the panel, update Shop or the notifier, approve its update on
+  the **Addons** page, then switch the rule on. Only a main admin saves the
+  rule, and an API token needs both `users:write` and `settings:write` for
+  it.
 - **An event before the deletion.** `user.deleting_soon` carries the date
-  ([[reference/events]]). An addon of your own that asks for it needs this panel
-  version: an older panel refuses a manifest that names an event it does not
-  know.
+  ([[reference/events]]). It is raised again, with a new date and the full
+  notice, when the notice was taken back: the rule was switched off and on, the
+  account left what the rule covers and came back, a backup was restored, or
+  about two days or more passed between two daily runs. An addon of your own
+  that asks for it needs this panel version: an older panel refuses a manifest
+  that names an event it does not know.
 - **Delete expired users by group.** The dialog of **Delete expired users…** can
   be limited to some groups
   ([[use/user-operations#delete-and-delete-expired-users]]).
 - **Several groups in the users filter.** The list, the operations on the current
   filter and the CSV take them too. In the API, repeat `group`; a single one
   means what it did ([[use/users#search-filters-and-sort]]).
+- **The licence contact form reads as a conversation.** Your messages stand on
+  one side and the vendor's on the other, with the day said once above its
+  messages. The note under the form says that the text also reaches the vendor
+  over Telegram, so do not write passwords or keys in it
+  ([[use/licence#contact]]).
 - A tunnel you switched off reads **Disabled** in the **Health** column. It used
-  to read **No links attached**, like a fault ([[use/tunnels#health]]).
+  to read **No links attached**, like a fault, and the page no longer measures
+  it ([[use/tunnels#health]]).
+- A node that refuses only an outbound, or a tunnel's peers, no longer makes the
+  panel sync every node again each minute.
+- After a licence change the panel sends the new limits to every node. A panel
+  that restarted before this was finished now finishes it after the restart.
+- A user whose UUID is all zeros now gets an MTProxy secret made from the
+  account's name, the same in the link and on the node. MTProxy cannot use a key
+  of zeros.
+- `nx-panel config set user_auto_delete` applies within the hour, without a
+  restart ([[reference/cli]]).
 
 ### v0.4.1 — 25 December 2026 {#panel-v0-4-1}
 
@@ -559,6 +587,43 @@ its **Update** page ([[use/panel-update]]).
 
 ## Node
 
+### Next version — not released yet {#node-next}
+
+Update the panel first, then the nodes ([[start/update]]).
+
+- **MTProxy fixes.** The node could crash when a client left in the middle of
+  the handshake. A user sync could stay stuck, and a removed user could still
+  be served. Memory grew while a client read slowly. One user with an invalid
+  secret took the whole inbound down: that user is now left out alone and named
+  in a warning. The last bytes Telegram sent before it closed a connection are
+  now delivered: the client has up to 10 seconds to take them.
+- **MTProxy: `doppelganger_urls` and `auto_update` now do something.** Both are
+  off unless you set them, and until now neither ever made a request. If you had
+  set them, your node sends this traffic for the first time after the update:
+  it fetches the pages of **Doppelganger URLs**, and with `auto_update` it reads
+  Telegram's list of server addresses from `core.telegram.org`. To stop it,
+  empty **Doppelganger URLs** and remove `auto_update` on the inbound's JSON tab
+  ([[protocols/more#mtproxy]]).
+- **Multiplexed clients keep working when an inbound's settings change.** A
+  client that kept one connection open for many requests, with the multiplexing
+  of sing-box apps, what Xray-based clients call Mux, or AnyTLS, had every new
+  request refused until it reconnected. Its new requests are now admitted by the
+  inbound's current users.
+- **A removed user is disconnected at once, also when the inbound's settings
+  changed in the same save.** The same holds for a user whose password or UUID
+  changed. Until now this happened only when the users alone changed. Everybody
+  else stays connected. A user who is still on a WireGuard, OpenVPN,
+  OpenConnect, IKEv2, SSTP or MASQUE endpoint keeps those sessions. On
+  Hysteria, Hysteria2 and TUIC a changed inbound still reconnects every client,
+  as before.
+- **Credentials stay out of the log.** Hysteria, TUIC, VLESS and OpenConnect no
+  longer write a password, a UUID or an auth string to the node's log.
+- **Path telemetry counts more inbounds**, for [[addons/insight|NX Insight]]:
+  Hysteria, Hysteria2, TUIC, MTProxy, TrustTunnel, naive, ShadowTLS, Mieru over
+  TCP, and the socks, http and mixed inbounds now report each client connection
+  as accepted, authenticated or failed. Not counted yet: Mieru over UDP, and
+  naive and http over HTTP/3 ([[addons/insight#what-it-needs]]).
+
 ### v0.4.1 — 25 December 2026 {#node-v0-4-1}
 
 A newer core release. Update the panel to v0.4.1 first ([[start/update]]).
@@ -840,7 +905,7 @@ updated from the panel ([[start/add-node]]).
 | NX Insight v0.0.5 | 4 December 2026 | Needs panel v0.2.1. Mode B shares only the countries ticked on the **NX network** page, of Iran, Russia and China; NX's two feeds — hourly, how each client network and region fared, and daily, for licensed panels, how each protocol shape fared — in the **NX** tab of the AI analysis page; a node or inbound with too little traffic of its own for a network is placed in the subscription order by the daily feed ([[addons/insight]]) |
 | NX Insight v0.0.2 | 25 November 2026 | Needs panel v0.2.1. **Mode B**, off until turned on: hourly batches to NX and NX's report back ([[addons/insight]]); a **Settings** page for alerts, the AI model, the metrics token and the account |
 | NX Insight v0.0.1 | 23 November 2026 | First release; needs panel and nodes v0.2.0 ([[addons/insight]]) |
-| NX Shop, next version | not released yet | Needs a panel newer than v0.4.1: update the panel first, and approve the update on its **Addons** page. The customers' list filtered, sorted and counted over every customer ([[addons/shop#customers-list]]); card receipts, automatic renewal and a message for many customers at once ([[addons/shop#many-customers]]); orders found by customer and date; CSV exports of customers, orders and reports ([[addons/shop#csv]]); support tickets switched off per storefront ([[addons/shop-support#tickets-off]]); a message with the renew button before the panel's automatic delete removes an expired account ([[addons/shop#before-a-deletion]]) |
+| NX Shop, next version | not released yet | Needs a panel newer than v0.4.1: update the panel first, and approve the update on its **Addons** page. The customers' list filtered, sorted and counted over every customer ([[addons/shop#customers-list]]); card receipts, automatic renewal and a message for many customers at once ([[addons/shop#many-customers]]); orders found by customer and date; CSV exports of customers, orders and reports ([[addons/shop#csv]]); support tickets switched off per storefront ([[addons/shop-support#tickets-off]]); a message with the renew button before the panel's automatic delete removes an expired account, not sent when it would arrive after the service was renewed, deleted or moved ([[addons/shop#before-a-deletion]]); the **Nearest end** column shows the end the panel last gave for every service, or says why there is none; a CSV export is listed in the activity log ([[addons/shop-staff#activity]]); on SQLite the search finds a name in any script whatever its case |
 | NX Shop v0.5.0 | 25 December 2026 | An account and a role for each person, Support, Sales or Manager, in the admin, the bot and the group, and a log of who did what; remove Support and Sales before you go back to an older version ([[addons/shop-staff]]); a service handed to another customer by a one-time link, off until you turn it on, and moved by an admin ([[addons/shop-support#transfer]]); a limit on how many of a product are sold ([[addons/shop#stock]]); help pages for customers, with a picture and a video link ([[addons/shop-support#help]]); Telegram is paired on **Security**, and pairing another Telegram account takes the earlier one off ([[addons/shop-telegram#pair-your-telegram]]); a seller's storefront keeps as its approver only the Telegram account paired with its admin, older ones removed at the upgrade ([[addons/shop-storefronts#the-sellers-set-up]]); backups through Shop's bot go to Managers and to Telegram accounts with no account in Shop, not to Support or Sales ([[addons/shop-staff#receipts-only]]); the automatic renewal on a customer's page, turned off by an admin, the customer told; under Fresh it runs at the expiry itself, no day dropped ([[addons/shop#auto-renew-timing]]); the renewed notice no longer counts the days a Fresh renewal drops, and with panel v0.4.0 the panel's own message to the admin names the right date and traffic too; the wallet's notes in the statement; a service named as the customer sees it, and imported customers named after their panel accounts ([[addons/shop#account-names]], [[addons/shop-import#from-this-panel]]); card groups: which cards a customer is offered ([[addons/shop-payments#card-groups]]); card receipts in three states, as the rule says, trusted always or always ask, with the counts on the customer's page, and a receipt turned down afterwards setting always ask ([[addons/shop-payments#approved-by-themselves]]); under Fresh the period starts as the plan does, at the next connection when the plan counts from the first one, with panel v0.4.1 or later, and days left are dropped on every panel ([[addons/shop#fresh-start]]); a renewal from a plan sets the plan's **Limit configs** too, with panel v0.4.1 or later ([[addons/shop#renewing-from-a-plan]]); a trial renewed with a paid product becomes a normal account, with the paid name and the plan's group, or is not renewed at all, and an ended trial is deleted even when its customer bought another service ([[addons/shop#renewing-a-trial]]) |
 | NX Shop v0.4.0 | 18 December 2026 | A new subscription link beside New configs ([[addons/shop-support#new-link]]); renewal behaviour, classic, add or fresh, for the shop and per product ([[addons/shop#renewal-behaviour]]); templates for the names of new panel accounts, and the customer's Telegram username kept, shown and searched ([[addons/shop#account-names]]); the customer buttons: More traffic only with a traffic product, New configs and New link switched off for customers, the trial button kept ([[addons/shop-support#customer-buttons]]); a customer trusted for card receipts ([[addons/shop-payments#approved-by-themselves]]); card payments at the plain price ([[addons/shop-payments#plain-amounts]]); automatic renewal when the traffic runs out ([[addons/shop#auto-renew-on-traffic]]) |
 | NX Shop v0.3.1 | 15 December 2026 | A switch that keeps customers in the chat, without the Telegram Mini App ([[addons/shop-portal#one-app-two-places]]); your own storefront's new accounts given to a panel operator or reseller ([[addons/shop-storefronts#making-a-storefront]]); accounts made on the panel before Shop: imported from the panel's contact field ([[addons/shop-import#from-this-panel]]), linked by hand on a customer's page, or added by the customer with the subscription link ([[addons/shop#accounts-from-before-shop]]); a storefront's own domain served behind a trusted proxy, such as the panel's addresses ([[addons/shop-storefronts#own-domain-behind-the-panel]]); fixes to matching phones when adopting accounts: Persian and Arabic digits, a trunk prefix after the country code, and a phone gate with several codes ([[addons/shop-import#from-this-panel]]); price fields take Persian digits and the minus sign; long field notes moved behind an ⓘ; Go 1.27.5 |
@@ -855,7 +920,7 @@ updated from the panel ([[start/add-node]]).
 | NX Shop v0.0.3 | 24 October 2026 | Package and security updates |
 | NX Shop v0.0.2 | 9 October 2026 | |
 | NX Shop v0.0.1 | 4 October 2026 | First release |
-| Notifier, next version | not released yet | Needs a panel newer than v0.4.1: update the panel first, and approve the update on its **Addons** page. A notice before the panel's automatic delete removes an expired account, with the date as `{delete_date}` ([[addons/notifier#notices]]) |
+| Notifier, next version | not released yet | Needs a panel newer than v0.4.1: update the panel first, and approve the update on its **Addons** page. A notice before the panel's automatic delete removes an expired account, with the date as `{delete_date}`; a notice that waited is dropped when the account was renewed in the meantime ([[addons/notifier#notices]]) |
 | Notifier v0.4.6 | 16 December 2026 | The dashboard no longer shows the panel's version, which it recorded at registration and never updated |
 | Notifier v0.4.5 | 15 December 2026 | Package updates; serves its Persian font; multipath TCP is off; Go 1.27.5 |
 | Notifier v0.4.4 | 25 November 2026 | Package updates; opening an SMTP connection over TLS stops when its send is cancelled; its own icon in the browser tab |

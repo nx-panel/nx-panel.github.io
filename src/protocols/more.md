@@ -109,8 +109,23 @@ carries Telegram traffic only.
   answers like the FakeTLS site. Empty means the FakeTLS site itself; set an
   address only when that site does not resolve from the node. This is not the
   panel's [[use/fronting|domain fronting]], which MTProxy cannot use.
+- **Doppelganger URLs** (advanced; `doppelganger_urls`): `https://` pages the
+  node fetches by itself for this protection. Empty, the default, the node fetches nothing. With pages listed,
+  it fetches each one 10 times (**Doppelganger per raid**) every 6 hours
+  (**Doppelganger interval**), unless you set other numbers. It follows a
+  redirect only to the same host and port over HTTPS, and keeps nothing of the
+  pages' content. To switch it off, empty the list.
+- `auto_update` (JSON only, off by default): the node reads Telegram's list of
+  server addresses from `core.telegram.org`, at start and then every hour. To
+  switch it off, remove the key on the inbound's JSON tab.
+- Both make requests of the node's own, on the same routes as the inbound's
+  connections, so a routing rule applies to them too. On a node up to v0.4.1
+  neither option did anything: after the update, a node on which you had set
+  them sends this traffic for the first time.
 - The other advanced fields tune connection handling. The JSON key behind
   every field is on [[reference/api#own-mtproxy]].
+- A user whose secret the node cannot use is left out alone, with a warning
+  that names the user. The other users are served.
 - **Apps**: Telegram. Each user gets a `tg://proxy` link on their
   subscription page, with an **Open in Telegram** button, and in the user's
   **QR / Links** dialog and the export. Proxy apps cannot use it, so it is

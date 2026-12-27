@@ -36,7 +36,7 @@ tags: [reference, panel]
 
 `config` 读写只有主管理员才能修改的设置：面板的地址、域名、路径和证书，订阅域名和路径，备份，受信任代理和登录白名单，以及其他几项。`config list` 会全部列出。
 
-机密信息（例如备份口令）只显示为 `(set)`。`config set` 会拒绝不是面板设置的键，也会拒绝面板不接受的值。一旦 **设置 → 地址** 中有不止一个地址，例如第二个端口，`config set` 就会拒绝修改地址设置；请改用下面的 `ingress reset`。备份设置无需重启，一小时内生效；其他设置请重启面板（`systemctl restart nx-panel`）。
+机密信息（例如备份口令）只显示为 `(set)`。`config set` 会拒绝不是面板设置的键，也会拒绝面板不接受的值。一旦 **设置 → 地址** 中有不止一个地址，例如第二个端口，`config set` 就会拒绝修改地址设置；请改用下面的 `ingress reset`。备份设置和自动删除规则（`user_auto_delete`）无需重启，一小时内生效；其他设置请重启面板（`systemctl restart nx-panel`）。
 
 ### restore {#restore}
 
