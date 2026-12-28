@@ -160,8 +160,9 @@ the **Default exit** line of each such relay's tunnel after the upgrade.
 
 ::: warning
 Write a tunnel's tag only into a template the relay runs alone. Only the relay
-has that tag. Every other node on a shared template would be told to use an
-outbound it does not have, and would refuse its whole configuration.
+has that outbound. On any other node with the same template, the connections a
+rule sends to the tunnel fail, and a **Final outbound** naming the tunnel makes
+the node refuse its whole configuration.
 :::
 
 ## Health

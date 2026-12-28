@@ -72,9 +72,11 @@ down, with the reason.
 Cards take turns unless you say otherwise. Under **Payment methods**, set
 **Card order** to **By priority** and arrange the cards with the arrows: every
 payment then gets the first card of its currency, and the next one only while
-the cards above it are off or past a daily cap. A card with no cap is never
-passed over, so give the first cards one. A customer in a card group still gets
-the group's cards first. A payment already open keeps its card. A seller who
+the cards above it are off or the payment does not fit under their daily caps. A
+smaller payment may still go to the first card. The cards below one with no cap
+are not used while it is on, so give the first cards a cap. A customer in a card
+group still gets the group's cards first, and those cards are never given to
+anyone else. A payment already open keeps its card. A seller who
 takes their own money sets the order of their own cards.
 
 ### Card groups {#card-groups}

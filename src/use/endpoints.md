@@ -299,8 +299,8 @@ a template of its own that selects it. See
 
 ## Editing and deleting
 
-An endpoint's **Remark** is the name customers see for it in their app; the
-tag is shown when it is empty. It can hold variables
+For an endpoint your users connect to, the **Remark** is the name they see in
+their app; the tag is shown when it is empty. It can hold variables
 ([[use/subscriptions#naming-the-entries]]). Templates and routing rules show it
 beside the tag.
 

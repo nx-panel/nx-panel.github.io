@@ -81,7 +81,7 @@ sing-box 应用（SFA、SFI、SFM）在每个请求中写明自己的版本，�
 | 变量 | |
 | --- | --- |
 | `{USER}`、`{USER_REMARK}` | 账户的名称和备注 |
-| `{INBOUND}`、`{PROTOCOL}`、`{NETWORK}` | 入站的标签、协议和传输方式 |
+| `{INBOUND}`、`{PROTOCOL}`、`{NETWORK}` | 入站或端点的备注（Remark），没有备注时为其标签；协议；传输方式 |
 | `{NODE}`、`{NODE_REMARK}` | 节点；前置条目中为空 |
 | `{ROUTE}` | 该条目所用节点地址或前置的标签 |
 | `{SERVER}`、`{PORT}` | 该条目连接的目标 |

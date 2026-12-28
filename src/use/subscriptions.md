@@ -129,7 +129,7 @@ The **Name template** is text with variables:
 | Variable | |
 | --- | --- |
 | `{USER}`, `{USER_REMARK}` | The account's name and remark |
-| `{INBOUND}`, `{PROTOCOL}`, `{NETWORK}` | The inbound's tag, protocol and transport |
+| `{INBOUND}`, `{PROTOCOL}`, `{NETWORK}` | The inbound's or endpoint's remark, or its tag when it has none; its protocol; its transport |
 | `{NODE}`, `{NODE_REMARK}` | The node; empty on a front entry |
 | `{ROUTE}` | The label of the node address or of the front the entry uses |
 | `{SERVER}`, `{PORT}` | What the entry dials |
