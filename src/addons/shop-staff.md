@@ -25,6 +25,7 @@ a Manager adds people and reads what everybody did.
 | See, approve and turn down card receipts | no | yes | yes |
 | Turn a receipt down after its approval, refund, credit or pay out a wallet, cancel or delete a service | no | no | yes |
 | Link a panel account to a customer, move a service to another customer | no | no | yes |
+| Work on many customers at once, CSV exports ([[shop#customers-list]]) | no | no | yes |
 | Products, prices, settings, cards, broadcasts, reports, storefronts, backup, staff | no | no | yes |
 
 - **Sales** decides the receipts paid to your own cards, those of a seller's
@@ -140,6 +141,9 @@ same list for that customer.
   tickets, new links, products, codes and sign-in settings too.
 - A change of settings is listed by its page. The values, passwords and tokens
   are never kept.
+- A CSV export is listed too, under **CSV exports**: which sheet, how many rows,
+  and whether a filter or a search narrowed it. The text of the search is not
+  kept.
 - What Shop does by itself is not listed: a receipt approved by the bank's SMS
   or by the rule, or an automatic renewal.
 - What a seller does in its own storefront is not listed.

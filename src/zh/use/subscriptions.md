@@ -81,7 +81,7 @@ sing-box 应用（SFA、SFI、SFM）在每个请求中写明自己的版本，�
 | 变量 | |
 | --- | --- |
 | `{USER}`、`{USER_REMARK}` | 账户的名称和备注 |
-| `{INBOUND}`、`{PROTOCOL}`、`{NETWORK}` | 入站的标签、协议和传输方式 |
+| `{INBOUND}`、`{PROTOCOL}`、`{NETWORK}` | 入站或端点的备注（Remark），没有备注时为其标签；协议；传输方式 |
 | `{NODE}`、`{NODE_REMARK}` | 节点；前置条目中为空 |
 | `{ROUTE}` | 该条目所用节点地址或前置的标签 |
 | `{SERVER}`、`{PORT}` | 该条目连接的目标 |
@@ -93,6 +93,8 @@ sing-box 应用（SFA、SFI、SFM）在每个请求中写明自己的版本，�
 - 为空的变量会连同其分隔符一起去掉：前置条目中的 `{USER}-{NODE}-{INBOUND}` 会得到 `ali-vless-ws`。
 - 日期和数量与订阅页面一致，使用面板的时区。
 - **预览** 会在一个示例账户上显示效果，由面板本身渲染。
+
+入站或端点的 **Remark** 中也可以使用这些变量，例如 `Germany {NODE_REMARK}`。无论是否设置了名称模板，它们都会按每个条目分别填入。Remark 中的 `{INBOUND}` 会原样保留。没有名称模板时，节点名称仍会加在 Remark 之后。
 
 应用配置文件（`.conf`、`.ovpn`）保留它们自己的文件名。
 

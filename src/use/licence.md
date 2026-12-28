@@ -134,8 +134,9 @@ the panel or ask for a feature, open an
    the other pages says so.
 
 These go with every message: the licence key itself, this install's id, this
-server's hardware ID and the panel's version. Do not write passwords or other
-keys in the text.
+server's hardware ID and the panel's version. The text of the message also
+reaches the vendor over Telegram, so do not write passwords or other keys in
+it.
 
 The panel does not store the conversation. It is kept by the licence service
 and belongs to this install, so after a reinstall or a move to another server

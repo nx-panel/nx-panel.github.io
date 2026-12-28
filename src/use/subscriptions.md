@@ -129,7 +129,7 @@ The **Name template** is text with variables:
 | Variable | |
 | --- | --- |
 | `{USER}`, `{USER_REMARK}` | The account's name and remark |
-| `{INBOUND}`, `{PROTOCOL}`, `{NETWORK}` | The inbound's tag, protocol and transport |
+| `{INBOUND}`, `{PROTOCOL}`, `{NETWORK}` | The inbound's or endpoint's remark, or its tag when it has none; its protocol; its transport |
 | `{NODE}`, `{NODE_REMARK}` | The node; empty on a front entry |
 | `{ROUTE}` | The label of the node address or of the front the entry uses |
 | `{SERVER}`, `{PORT}` | What the entry dials |
@@ -144,6 +144,11 @@ The **Name template** is text with variables:
 - Dates and amounts match the subscription page, in the panel's timezone.
 - **Preview** shows the result on a sample account, rendered by the panel
   itself.
+
+The **Remark** of an inbound or an endpoint can hold the same variables, for
+example `Germany {NODE_REMARK}`. They are filled in for each entry, with or
+without a name template. In a remark, `{INBOUND}` stays as written. With no
+name template the node's name is still added after the remark.
 
 App config files (`.conf`, `.ovpn`) keep their own file names.
 

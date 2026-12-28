@@ -63,7 +63,11 @@ Telegram 自己的代理协议，供 Telegram 应用使用。它只承载 Telegr
 - 每个账户都有自己的密钥（secret），因此用户分别计量、分别限制。
 - **FakeTLS site**（`faketls_host`）：连接所模仿的真实 HTTPS 网站。Telegram 应用会发送它的名称，每个用户的 secret 中也包含它。请选择节点能够访问、且对你的用户没有被封锁的网站；留空即 `www.cloudflare.com`。修改它会改变所有用户的 secret。
 - **Probe fallback address** 和 **port**（高级；`domain_fronting_host` 和 `domain_fronting_port`）：非 Telegram 的连接（例如探测器或浏览器）会被转发到这里，使该端口的表现与 FakeTLS 网站一致。留空即 FakeTLS 网站本身；只有当该网站在节点上无法解析时才需要填写地址。这不是面板的[[use/fronting|域前置]]，MTProxy 无法使用后者。
+- **Doppelganger URLs**（高级；`doppelganger_urls`）：节点为这项保护自行抓取的 `https://` 页面。留空（默认）时节点不抓取任何内容。列出页面后，节点每 6 小时（**Doppelganger interval**）把每个页面抓取 10 次（**Doppelganger per raid**），除非你填了其他数值。它只跟随指向同一主机和端口的 HTTPS 重定向，不保留页面的任何内容。要关闭，请清空列表。
+- `auto_update`（仅 JSON，默认关闭）：节点在启动时以及之后每小时从 `core.telegram.org` 读取 Telegram 的服务器地址列表。要关闭，请在入站的 JSON 标签页中移除该键。
+- 这两项都由节点自己发出请求，走的路由与该入站的连接相同，因此路由规则对它们同样生效。在 v0.4.1 及更早的节点上，这两项都不起任何作用：更新之后，设置过它们的节点会第一次发出这些流量。
 - 其余高级字段用于调整连接处理。每个字段的 JSON 键见 [[reference/api#own-mtproxy]]。
+- 密钥无法被节点使用的用户会被单独跳过，并有一条指出其名称的警告。其他用户照常得到服务。
 - **应用**：Telegram。每个用户会在订阅页面上得到一条 `tg://proxy` 链接，并带有 **在 Telegram 中打开** 按钮；用户的 **QR / Links** 对话框和导出中也有它。代理应用无法使用它，因此它不会出现在订阅本身中。
 - 没有用户的入站不会提供服务。
 

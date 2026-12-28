@@ -21,8 +21,8 @@ A group is a free text label on an account, typed in the **Group** field of
 the user form. It has no settings and no page of its own. It exists so you can
 find a set of accounts and act on them together.
 
-- Pick a group under **Filters → Group**, or click a group's tag in the list,
-  to show only its accounts.
+- Pick one or more groups under **Filters → Group** to show the accounts in any
+  of them, or click a group's tag in the list to show only its accounts.
 - A [[~plan]] writes its group onto every account it creates. Since a plan
   leaves no other trace on an account, the group is how you find "everyone
   sold the 30-day plan" later.
@@ -51,6 +51,7 @@ say how many accounts they will reach before you confirm.
 | Export a CSV list | **Download CSV** | **Download CSV of the current filter** |
 | Export configs | **Download config pack** | |
 | Delete | **Delete** | **Delete expired users…** |
+| Delete long-expired accounts every day | | **Automatic delete…** |
 | Create many accounts | | **Create users in bulk…** |
 
 ## What each operation does
@@ -166,6 +167,72 @@ the number of days you give (30 by default), including accounts the panel has
 already switched off. It ignores the page's filters. Accounts counted from the
 first connection that never started are left alone. The dialog shows how many
 accounts it will delete before you confirm.
+
+Pick groups under **Only in these groups** to delete from those groups alone.
+With none picked, every group is covered, and so are accounts in no group.
+
+### Automatic delete
+
+**Automatic delete…** is a rule that deletes long-expired accounts once a day.
+Only main admins can open it, and it is off until you switch it on. Saving it
+always needs both the `users:write` and the `settings:write` permission, so an
+API token without one of them is refused.
+
+| Field | Default | |
+| --- | --- | --- |
+| **Delete automatically** | off | the switch |
+| **In these groups** | none | the groups the rule covers, at least one. A group is matched exactly as it is written, spaces included. An account in no group is never deleted by it |
+| **Expired for more than** | 90 days | how long after its expiry an account is deleted |
+| **Tell the customer before** | 3 days | how long before the deletion the customer is told |
+| **Include the users of resellers** | off | off, the accounts of resellers are left out, whatever their group |
+
+With the switch on, the form shows how many accounts are past the rule right
+now, before you save. Afterwards it shows what the last run did: how many
+accounts it told and how many it deleted. A run that is still under way, or was
+cut short, is marked as such, and its number of accounts told may be too low.
+
+- **No account is deleted without a notice first.** The panel raises
+  `user.deleting_soon` with the date ([[reference/events]]), and
+  [[addons/shop|Shop]] and [[addons/notifier|the notifier]] tell the customer.
+  The account is deleted only once the whole notice period has passed since its
+  own notice; the daily run may come up to ten minutes early. The accounts that
+  are already past the rule when you switch it on are therefore told first and
+  deleted some days later.
+- **A renewal calls the deletion off.** The customer keeps the same account and
+  the same subscription link.
+- **Switching the rule off takes the notices back**, and so does moving an
+  account to a group the rule does not cover. If the rule covers the account
+  again later, it is told again, with the full notice period.
+- **A restored backup takes every notice back**, so customers are told again
+  before anything is deleted: an account renewed after the backup was taken is
+  not deleted on an old notice. The same happens when about two days or more
+  pass between two daily runs, because the panel was off or its clock was wrong.
+  In all these cases the event is raised again with a new date.
+- Accounts that never expire are left alone, and so are accounts counted from
+  the first connection that never started.
+- One run tells at most 5,000 accounts and deletes at most 5,000. The rest wait
+  for the next day.
+- Every run is recorded in the [[use/audit|audit log]], even when change logging
+  is off.
+- To webhooks and addons the deletion is the event `user.bulk` with the
+  operation `delete`, not one event per account: for every 500 accounts, one
+  for each reseller whose accounts were deleted and one for all the others
+  ([[reference/events]]).
+
+::: warning
+The panel only raises the event. If neither Shop nor the notifier passes it on,
+customers hear nothing, and their accounts are deleted all the same. Deleted
+accounts are gone for good. When no addon and no webhook would receive the
+event now, the form shows a warning under **Tell the customer before** while
+the rule's switch is on. An
+addon that is suspended, or whose update still waits for approval, does not
+count, and neither do the panel's own Telegram chats and email addresses.
+
+Before you switch the rule on, update Shop or the notifier, whichever tells your
+customers, and approve its update on the **Addons** page
+([[use/addons#updates-and-approval]]). The panel raises the event once while a
+notice stands, and an addon that does not receive it yet does not get it later.
+:::
 
 ## Creating many users from a name pattern
 

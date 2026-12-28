@@ -26,7 +26,12 @@ address.
 ## What it needs
 
 - A panel from **v0.2.1** and nodes from **v0.2.0** on; nodes on v0.2.1
-  count OpenConnect, OpenVPN and WireGuard more exactly. The nodes count; the
+  count OpenConnect, OpenVPN and WireGuard more exactly. Nodes newer than
+  v0.4.1 also count the connections on Hysteria, Hysteria2, TUIC, MTProxy,
+  TrustTunnel, NaiveProxy, ShadowTLS, Mieru over TCP, and the socks, http and
+  mixed inbounds; an older node reports no connections for these, so Insight has
+  nothing to judge them by. Mieru over UDP, and NaiveProxy and http over HTTP/3,
+  are not counted on any version. The nodes count; the
   panel relays. A node on an older version keeps serving and simply reports nothing, and
   Insight shows that node as not supported.
 - The counting is off on every node until Insight reads it. The first read
@@ -146,6 +151,14 @@ Below it:
   internal range, carrier-grade NAT — a row per kind of range. No censor
   stands between them and the node, so they are only shown: never judged,
   never in an alert, the AI's table or what is shared with NX.
+
+Each inbound is shown by its tag, with its remark beside it when the panel is
+v0.4.2 or later. An inbound you removed from the panel, or took off a node,
+leaves this page and **Probing** within two hours. **Show removed inbounds**
+brings it back; its history is kept.
+
+The menu's **Theme** is **As the system**, **Light** or **Dark**, remembered by
+your browser.
 
 ## Nodes
 

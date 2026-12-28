@@ -209,8 +209,10 @@ without touching other inbounds. Some protocol options are also written into
 users' links: change those and users must refresh their subscription before
 they can connect again. The protocol pages say which options these are.
 
-**Duplicate** copies an inbound under a new tag and port. Bulk actions apply
-to every ticked row.
+**Duplicate** opens the form filled from the inbound, under a new tag and
+port. Change what you need; nothing is created until you save. Bulk actions
+apply to every ticked row, and duplicating several creates the copies at
+once.
 
 ## Deleting an inbound
 

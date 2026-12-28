@@ -19,7 +19,7 @@ shows what each one is doing.
 | Column | Shows |
 | --- | --- |
 | **Name** | the node's name and remark. Two tags can appear beside it: **Update {v}** when a newer node release exists, and **No template** when the node serves nothing yet. |
-| **Address** | where the panel reaches the node. Blurred until you point at it, so it does not show in a screenshot by accident. |
+| **Address** | where the panel reaches the node. Blurred until you point at it, so it does not show in a screenshot by accident. The eye button shows every address at once. |
 | **Status** | `connected`, `connecting`, `error` or `disabled`. An error's reason is under the tag. |
 | **Online** | accounts with traffic on this node right now. **—** when usage graphs are off in [[use/settings]]. |
 | **Connections** | connections the node holds open, from its last report. An icon beside it marks engine restarts, or connections refused by a block outbound such as the torrent block; point at it for the detail. |

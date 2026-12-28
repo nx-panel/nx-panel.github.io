@@ -24,7 +24,9 @@ Some actions are recorded always, whatever the settings say:
 - a sign-in from an address the account has not used before;
 - two-factor authentication switched on or off, and new recovery codes;
 - every export of users (a CSV list or a config pack), because an export
-  carries every account's subscription link and leaves no other trace.
+  carries every account's subscription link and leaves no other trace;
+- every run of the [[use/user-operations#automatic-delete|automatic delete]],
+  with how many accounts it told and which ones it deleted.
 
 Everything else is recorded only while change logging is on. It is off on a
 new panel. Turn on **Log admin changes (audit log)** under
