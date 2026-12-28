@@ -89,6 +89,11 @@ version.
   of zeros.
 - `nx-panel config set user_auto_delete` applies within the hour, without a
   restart ([[reference/cli]]).
+- **PostgreSQL over TLS with `sslmode=verify-ca`.** With no root certificate
+  named, the server's certificate must now match its host name too, a security
+  fix in the database driver. If the panel cannot connect after the update, name
+  the server's root certificate with `sslrootcert`. Other connections are not
+  affected.
 
 ### v0.4.1 — 25 December 2026 {#panel-v0-4-1}
 

@@ -33,6 +33,7 @@ tags: [reference]
 - 许可证变更后，面板会把新的限额发送给所有节点。如果面板在完成之前重启，现在会在重启后继续完成。
 - UUID 全为零的用户现在会得到由账户名称生成的 MTProxy 密钥，链接中和节点上的一致。MTProxy 无法使用全零的密钥。
 - `nx-panel config set user_auto_delete` 无需重启，一小时内生效（[[reference/cli]]）。
+- **使用 `sslmode=verify-ca` 通过 TLS 连接 PostgreSQL。** 未指定根证书时，服务器证书现在还必须与其主机名匹配，这是数据库驱动中的一项安全修复。如果更新后面板无法连接，请用 `sslrootcert` 指定服务器的根证书。其他连接不受影响。
 
 ### v0.4.1 — 2026 年 12 月 25 日 {#panel-v0-4-1}
 
