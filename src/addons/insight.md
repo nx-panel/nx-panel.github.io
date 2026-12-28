@@ -153,7 +153,7 @@ Below it:
   never in an alert, the AI's table or what is shared with NX.
 
 Each inbound is shown by its tag, with its remark beside it when the panel is
-newer than v0.4.1. An inbound you removed from the panel, or took off a node,
+v0.4.2 or later. An inbound you removed from the panel, or took off a node,
 leaves this page and **Probing** within two hours. **Show removed inbounds**
 brings it back; its history is kept.
 
