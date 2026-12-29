@@ -78,15 +78,25 @@ confirmed.
 A licence is tied to the server it was installed on. To take it to a new
 server, use the **Move** action:
 
-1. Install the panel on the new server and restore your backup in the setup
+1. On the old server, open **License** and press **Release the licence**. This
+   panel falls back to the free tier at once and the licence is held for the
+   move. Skip this and the move waits until the old server has been silent for
+   72 hours, or for the vendor to approve it.
+2. Install the panel on the new server and restore your backup in the setup
    wizard (**Moving from another server? Restore a backup**). See
    [[use/backup]]. The new panel starts on the free tier.
-2. Open **License** and press **Move the licence to this machine**. Confirm
+3. Open **License** and press **Move the licence to this machine**. Confirm
    the move on the checkout page. Moving is free.
 
-Some moves go through at once. Others wait for the vendor to approve them, and
-the page says which; the licence installs itself once the move is approved.
-After a move the old server falls back to the free tier.
+A released licence moves at once. Otherwise some moves go through at once and
+others wait for the vendor to approve them, and the page says which; the
+licence installs itself once the move is approved. Two moves a year go through
+without the vendor. After a move the old server falls back to the free tier.
+
+If **License** says *Clone detected* after you restored a backup or reinstalled
+the panel on the same server, nothing was banned: the licence service saw an
+older copy of the panel's data. Write to the vendor with the contact form on
+the same page and the flag is cleared.
 
 ## At the cap and at expiry
 
