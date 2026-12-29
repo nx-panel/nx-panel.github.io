@@ -65,6 +65,11 @@ v2rayN and v2rayNG. The panel refuses a maximum
 without an interval, a maximum below the interval, and anything under five
 seconds, the same values a client would refuse on the user's device.
 
+The Xray JSON profile carries an inbound with port hopping, with both fields,
+and needs an Xray client 26.9.9 or later for it. An older client refuses the
+whole profile, not only this entry, so its users should take the share links
+instead ([[use/subscriptions]]).
+
 ## Obfuscation {#obfuscation}
 
 Obfuscation is off until you fill **Obfs password** (advanced). The password
