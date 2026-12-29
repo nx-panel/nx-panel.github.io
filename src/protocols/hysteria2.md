@@ -59,7 +59,9 @@ tab as a client setting:
 
 Sing-box apps read both fields. Clash apps read the interval, and the range
 too on mihomo 1.19.24 or later. A share link has no place for either, so an
-app that imported a link keeps its own default. The panel refuses a maximum
+app that imported a link keeps its own default. The exception is an inbound
+with **Noise packets** ([[use/inbounds]]): its link carries both fields to
+v2rayN and v2rayNG. The panel refuses a maximum
 without an interval, a maximum below the interval, and anything under five
 seconds, the same values a client would refuse on the user's device.
 

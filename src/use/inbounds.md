@@ -146,7 +146,7 @@ On the **Basic** tab:
     nonce, such as `exp <b 0xc0><r 16-32><t> 5`. It needs an Xray client from
     26.9.30 on. **Noise again after silence** (seconds, such as `10-20`) sends the
     noise again before a packet that follows a pause that long. A share link
-    carries noise only when the inbound has no port hopping. A WireGuard
+    carries the noise too, along with the inbound's port hopping. A WireGuard
     endpoint takes the same noise ([[use/endpoints#app-noise]]).
 
   A node and the panel can set the same masks for every inbound under them
