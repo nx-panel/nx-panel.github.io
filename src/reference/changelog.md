@@ -14,6 +14,18 @@ and [the node](https://github.com/nx-panel/node/releases).
 
 ## Panel
 
+### Next version — not released yet {#panel-next}
+
+- **A licensed panel must reach the licence service once after this update.**
+  Until `license.nx-panel.org` has answered it, a licence issued or renewed more
+  than 14 days ago does not count and the panel runs on the free tier. With the
+  service in reach this happens as the panel starts. If the server is behind a
+  firewall, allow outbound HTTPS to that address before you update
+  ([[use/licence#first-check-in]]).
+- **The License page says when it is waiting.** **Last verified check-in** shows
+  that the panel has not had its first answer yet, and a panel without one asks
+  every minute instead of every six hours.
+
 ### v0.4.2 — 28 December 2026 {#panel-v0-4-2}
 
 Take a backup, update the panel first, then the nodes. Nodes on v0.4.1 keep

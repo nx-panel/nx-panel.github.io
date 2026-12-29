@@ -27,7 +27,7 @@ page.
 | --- | --- |
 | **Status** | **Licensed**, with the name it was issued to, or **Free tier** with the reason, such as *No license installed* or *License expired* |
 | **Recheck online** | asks the licence service now and says what happened |
-| **Last verified check-in** | when the licence service last answered |
+| **Last verified check-in** | when the licence service last confirmed this licence, or that the panel is still [waiting for its first answer](#first-check-in) |
 | **Buy a licence** / **Renew or upgrade** / **Move the licence to this machine** | opens the checkout (below) |
 | **Limits & usage** | for users and nodes: how many you have (**Used**) and how many the licence covers (**Allowed**). A count over the limit is shown in red. The expiry date is under the table. |
 | **License key** and **Activate** | for a key you received by hand |
@@ -128,6 +128,24 @@ The panel needs to reach `license.nx-panel.org` over HTTPS. If it cannot
 for 14 days, it runs on the free tier until it can again, and a banner warns a
 week before that happens. If the server sits behind a firewall, allow
 outbound HTTPS to that address. **Recheck online** tries straight away.
+
+### The first check-in {#first-check-in}
+
+A licence counts for 14 days from the day it was issued, renewed or changed,
+and after that only once the licence service has confirmed it to this panel.
+Until then **Last verified check-in** reads
+*Not yet: waiting for the licence service's first answer*. You meet it in
+three places:
+
+- after you paste a key by hand;
+- after you restore a backup on another server;
+- once, on the first start after updating from v0.4.2 or older.
+
+With the service in reach the panel asks as it starts, or as you press
+**Activate**, and there is nothing to do. If it cannot reach the service and the
+licence is older than 14 days, the panel runs on the free tier and asks again
+every minute until it gets its answer. So before you update, check that the
+server can reach `license.nx-panel.org`.
 
 ## Contact about the licence {#contact}
 
