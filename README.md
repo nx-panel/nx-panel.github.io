@@ -35,6 +35,7 @@ Building blocks a page can use:
 |---|---|
 | `<NxShot page="users" alt="…" />` | a screenshot of that panel page in the reader's theme (`src/public/shots/<lang>/`, taken by the demo fleet's `shots.sh`) |
 | `<NxDiagram id="overview" />` | a diagram from `.vitepress/diagrams.ts`; boxes with a `note` make a click-through walk |
+| `<NxSplit scene="path" />` | an animated split upload scene (`path`, `change`) from `.vitepress/splitScenes.ts` |
 | a ```` ```terminal title="…" ```` fence | an animated terminal: `$ ` lines are commands |
 | `<NxCommandBuilder />` | the install command builder |
 | `<NxApi />` | the API reference, from `src/public/openapi.yaml` |

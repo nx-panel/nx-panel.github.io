@@ -11,6 +11,7 @@ export const SECTIONS: { dir: string; label: Words }[] = [
   { dir: 'use', label: { en: 'Use the panel', fa: 'کار با پنل', ru: 'Работа с панелью', zh: '使用面板' } },
   { dir: 'protocols', label: { en: 'Protocols', fa: 'پروتکل‌ها', ru: 'Протоколы', zh: '协议' } },
   { dir: 'addons', label: { en: 'Addons', fa: 'افزونه‌ها', ru: 'Дополнения', zh: '插件' } },
+  { dir: 'solutions', label: { en: 'Special setups', fa: 'راهکارهای ویژه', ru: 'Особые схемы', zh: '特殊方案' } },
   { dir: 'how', label: { en: 'How it works', fa: 'چطور کار می‌کند', ru: 'Как это устроено', zh: '工作原理' } },
   { dir: 'reference', label: { en: 'Reference', fa: 'مرجع', ru: 'Справочник', zh: '参考' } },
 ]

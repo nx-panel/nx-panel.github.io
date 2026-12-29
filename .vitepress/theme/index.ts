@@ -10,6 +10,7 @@ import NxMesh from './NxMesh.vue'
 import NxPageLinks from './NxPageLinks.vue'
 import NxPageTags from './NxPageTags.vue'
 import NxShot from './NxShot.vue'
+import NxSplit from './NxSplit.vue'
 import NxTagIndex from './NxTagIndex.vue'
 import NxTermCard from './NxTermCard.vue'
 import NxTerminal from './NxTerminal.vue'
@@ -34,5 +35,6 @@ export default {
     app.component('NxShot', NxShot)
     app.component('NxTunnel', NxTunnel)
     app.component('NxMesh', NxMesh)
+    app.component('NxSplit', NxSplit)
   },
 } satisfies Theme

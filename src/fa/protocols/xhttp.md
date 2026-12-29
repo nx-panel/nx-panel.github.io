@@ -124,4 +124,5 @@ Cloudflare، و فیلد هدرهای معمول CDNهای دیگر را هم ف
 - [[protocols/vless-encryption]]: ترافیک را جایی که CDN پایانه‌ی TLS است خصوصی
   نگه می‌دارد
 - [[use/fronting]]: راه‌اندازی یک فرانت
+- [[solutions/split-upload]]: فرستادن آپلود و دانلود به دو آدرس جدا
 - [[protocols/index]]: هر اپ کدام ترنسپورت‌ها را می‌خواند

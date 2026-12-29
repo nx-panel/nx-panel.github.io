@@ -125,4 +125,5 @@ other proxy.
 - [[protocols/vless-encryption]] — keeps traffic private where a CDN
   terminates TLS
 - [[use/fronting]] — setting up a front
+- [[solutions/split-upload]] — sending the upload and the download to different addresses
 - [[protocols/index]] — which transports each app reads

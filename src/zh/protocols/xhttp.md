@@ -83,4 +83,5 @@ XHTTP 是[[~front|域名前置]]能承载的传输之一。在 [[use/fronting]] 
 
 - [[protocols/vless-encryption]] — 在 CDN 终止 TLS 的地方保持流量私密
 - [[use/fronting]] — 设置前置
+- [[solutions/split-upload]] — 把上传和下载发往不同的地址
 - [[protocols/index]] — 每个应用读取哪些传输
