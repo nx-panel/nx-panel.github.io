@@ -24,6 +24,19 @@ currency's code. Money a customer pays lands in their **wallet** first and
 pays the order from there. Paying a little more leaves the rest in the
 wallet, and an order the wallet already covers needs no payment at all.
 
+An order waits 48 hours for its money and is then cancelled by itself.
+**Cancel** on a payment page in the bot cancels the order at once, so money
+that comes in later stays in the wallet. While a receipt for it waits for a
+person, the order cannot be cancelled.
+
+### Ask before paying from the wallet {#confirm-wallet}
+
+Choosing a product the wallet covers buys it at once. Tick **Ask before paying
+from the wallet** under **Settings**, and the bot and the web app first ask
+"Pay … from the wallet?". For a Fresh or Add renewal the bot also says what
+happens to the days and traffic left. Automatic renewals are not asked about.
+The switch is off by default.
+
 ## Card-to-card
 
 Add your cards (number, bank, holder, currency). Cards of one currency take
@@ -112,6 +125,23 @@ forum topic of your admins' Telegram group with approve and reject buttons.
 - A picture that only looks like an earlier receipt is let through but
   marked with the payment it resembles. A bank's receipts share a layout, so
   the comparison is yours.
+- Rejecting a receipt in the admin takes an optional **Reason**, up to 200
+  characters. The customer reads it in the bot and on the payment's page. The
+  group's reject button asks for none.
+
+#### A receipt rejected by mistake {#reopen}
+
+**Open again**, under **Receipts → Decided** and under the receipt's post in
+the group, puts a rejected receipt back in the queue, to approve or reject like
+any other. Once approved, it pays its order if that is still unpaid; otherwise
+the money stays in the customer's wallet. It is refused when another payment
+has used the same tracking number since.
+
+A rejection also makes the customer's next receipts wait for a person for 30
+days. A receipt opened again no longer counts for this. **End the wait**, on
+the customer's page, ends the 30 days without opening anything; a seller ends
+it only for receipts on its own cards. A receipt rejected later starts them
+again.
 
 #### Approved by themselves {#approved-by-themselves}
 
@@ -143,9 +173,9 @@ customer to **Always ask**, so their receipts wait for a person until you
 set them back; on a seller's card it covers that storefront's cards only,
 unless you had set the customer's state yourself, which stays yours.
 While a person turned down one of their card receipts in the last 30 days,
-their receipts wait for a person too, whatever the state; a turn-down does
-not start their count over. The page shows their card receipts approved by
-a person or the SMS against the number the rule asks, approved by
+their receipts wait for a person too, whatever the state, unless you end the
+wait ([above](#reopen)); a turn-down does not start their count over. The page
+shows their card receipts approved by a person or the SMS against the number the rule asks, approved by
 themselves, turned down and turned down afterwards, and until when a
 turn-down holds them. Shop v0.5.0 sets **Trusted always** where the old
 switch was on, and **Always ask** for every customer with a receipt turned

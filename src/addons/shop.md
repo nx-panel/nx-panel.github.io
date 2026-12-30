@@ -148,6 +148,11 @@ and no `with`. A text that uses one of them is refused when it is saved or
 previewed. Messages use Telegram's HTML: `<b>`, `<i>`, `<code>`,
 `<a href="…">`. **Back to the built-in** returns to Shop's own wording.
 
+The notices about a service's expiry, deletion and traffic have the value
+`.Trial`, true for a free trial. Use it with `if` to leave out what a trial does
+not have, such as automatic renewal. The preview shows the text of a service
+that is not a trial.
+
 ### Reports
 
 A **sale** is an order paid in the chosen window and not refunded; a trial
@@ -389,6 +394,14 @@ is made by the automatic renewal within the hour, if the service expired less
 than a day ago. An automatic renewal that failed at its date is not tried again
 for that date: renew the service by hand.
 
+### Auto-renew in the bot {#auto-renew-in-the-bot}
+
+When a service's automatic renewal is on, **Auto-renew** in the bot opens a
+page with the product it buys and its price, and the buttons **Change** and
+**Turn off**. When the wallet is short of the price, the page says by how much
+and offers **Top up** for that amount. The web app shows the shortage under the
+service.
+
 ## Account names {#account-names}
 
 Shop names the panel accounts it makes `shop-<order>-<3 characters>` until
@@ -556,3 +569,11 @@ after the service was renewed, deleted or moved to another customer.
 Shop hears of the deletion through an event it did not ask for before. After you
 update Shop, approve the update on the panel's **Addons** page
 ([[use/addons#updates-and-approval]]).
+
+### An unpaid order {#unpaid-reminder}
+
+**Payment reminder (hours)** under **Settings** sends the customer one message
+in the bot when an order is still unpaid after that many hours, with **Pay** and
+**Cancel** buttons. It takes up to 36 hours; 0, the default, sends none. Only
+the customer's newest order is reminded of, and not while a payment or receipt
+for it is being checked. The switch above does not stop this message.

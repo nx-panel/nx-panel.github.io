@@ -207,7 +207,10 @@ group hears, each off until you switch it on:
 - **A daily report** at an hour you choose (UTC): the last 24 hours' sales,
   new customers, payments by method, refunds, trials, tickets opened, and
   what your customers' wallets hold.
-- **A message for every sale**, in the topic where you send `/sales`.
+- **A message for every sale**, in the topic where you send `/sales`: a new
+  service, a renewal or extra traffic, the service's name and how it was paid.
+  In your own wording under **Bot texts** these are `.Kind`, `.Service` and
+  `.Method`.
 - **A message for every failed order**, in the topic where you send
   `/errors`.
 

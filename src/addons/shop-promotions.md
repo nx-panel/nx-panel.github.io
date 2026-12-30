@@ -23,13 +23,17 @@ be limited to:
   customer** (on by default).
 - **Products**: some of them, or every product.
 - **Kinds of purchase**: new services, renewals, extra traffic.
+- **First purchase only**: customers with no paid order and no service of their
+  own. A free trial does not count, nor does an order that was refunded or that
+  the panel refused; a service linked or imported does.
 
 The customer enters the code before choosing: the bot's list has an **I have
 a discount code** button, the web app's buy page a **Have a discount code?**
 link. The list then shows each product's price with the code. A product the
 code does not cover keeps its price. A code that does not apply is refused
 with the reason: unknown, off, not started, expired, used up, not for that
-product or kind of purchase, or already used by this customer.
+product or kind of purchase, already used by this customer, or not a first
+purchase.
 
 **Holds.** An order placed with a code and not yet paid holds one of the
 code's uses for **24 hours**, so the last use is never handed to two buyers
