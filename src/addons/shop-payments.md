@@ -133,7 +133,7 @@ forum topic of your admins' Telegram group with approve and reject buttons.
 
 **Open again**, under **Receipts → Decided** and under the receipt's post in
 the group, puts a rejected receipt back in the queue, to approve or reject like
-any other. Once approved, it pays its order if that is still unpaid; otherwise
+any other. The wait before it can be approved by itself starts again. Once approved, it pays its order if that is still unpaid; otherwise
 the money stays in the customer's wallet. It is refused when another payment
 has used the same tracking number since.
 

@@ -372,7 +372,7 @@ and 30 GB under Fresh. An order keeps the behaviour it was placed under.
 The bot and the web app tell the customer what Add and Fresh do before they
 pay.
 
-#### When a Fresh period starts {#fresh-start}
+### When a Fresh period starts {#fresh-start}
 
 It follows the plan, as a new account does. When the panel's plan has **Start
 on first connection**, the new period starts at the customer's next connection,
@@ -592,7 +592,8 @@ receipts, the wallet, an automatic renewal the wallet could not pay.
 When the panel's [[use/user-operations#automatic-delete|automatic delete]] is
 on, the bot tells a customer some days ahead that their expired service will be
 deleted, with a button to renew it and keep the same link. A customer whose trial
-ended is told too, and offered a service to buy. This message is one of Shop's
+ended is told too; where **Trials can be renewed** is off, they are offered a
+service to buy instead. This message is one of Shop's
 reminders: it stops with the switch above. It is not sent when it would arrive
 after the service was renewed, deleted or moved to another customer.
 

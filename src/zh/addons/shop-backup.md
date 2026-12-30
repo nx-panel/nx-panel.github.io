@@ -112,7 +112,7 @@ Shop 数据库的归档（在 Shop 运行期间获取的一致副本）加上卡
 要迁回 SQLite，按同样的步骤使用 `-to sqlite`，不带 `-dsn`，并在 `.env` 中写入 `NX_OPT_DATABASE='sqlite'`。原位置若有旧的 `shop.db`，会保留为 `shop.db.before-move`。
 
 ::: warning 只有一套账
-Shop 不会在已迁出的数据库上启动，以免误从两个数据库销售。如果您放弃迁移，请用同样的方式在旧数据库上运行 `nx-shop move -cancel`。在新数据库上售出的内容不在其中。
+Shop 不会在已迁出的数据库上启动，以免误从两个数据库销售。如果您放弃迁移，请先停止 Shop，把 `.env` 中的 `NX_OPT_DATABASE` 和 `NX_OPT_DATABASE_DSN` 改回原来的值，再用同样的方式运行 `nx-shop move -cancel`：该命令作用于 `.env` 指定的数据库。在新数据库上售出的内容不在其中。
 :::
 
 ## 面板还原之后 {#after-a-panel-restore}

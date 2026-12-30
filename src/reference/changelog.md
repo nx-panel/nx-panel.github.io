@@ -17,14 +17,22 @@ and [the node](https://github.com/nx-panel/node/releases).
 ### Next version — not released yet {#panel-next}
 
 - **A licensed panel must reach the licence service once after this update.**
-  Until `license.nx-panel.org` has answered it, a licence issued or renewed more
-  than 14 days ago does not count and the panel runs on the free tier. With the
+  Until `license.nx-panel.org` has answered it, a licence issued, renewed or
+  changed more than 14 days ago does not count and the panel runs on the free tier. With the
   service in reach this happens as the panel starts. If the server is behind a
   firewall, allow outbound HTTPS to that address before you update
   ([[use/licence#first-check-in]]).
 - **The License page says when it is waiting.** **Last verified check-in** shows
   that the panel has not had its first answer yet, and a panel without one asks
   every minute instead of every six hours.
+- **Release a licence before a move.** **Release the licence** on the old
+  server's **License** page lets the new server take it at once, without the 72
+  hours of silence, within two moves a year ([[use/licence#moving-to-a-new-server]]).
+- **Hysteria2 with port hopping reaches Xray apps in full.** The Xray JSON
+  profile now carries such an inbound, and needs an Xray client 26.9.9 or later:
+  an older one refuses the whole profile, so give its users the share links. A
+  link with noise packets now works with port hopping too
+  ([[protocols/hysteria2]]).
 - **Upload paths.** **Core configs → Upload paths** sends the upload of an XHTTP
   inbound through a relay near your users, while the download comes straight from
   the exit node. The relay can be a node, with or without a tunnel, or any server

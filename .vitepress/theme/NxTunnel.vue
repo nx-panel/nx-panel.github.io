@@ -439,7 +439,7 @@ const view = computed(() => {
 <template>
   <figure ref="figure" class="nx-diagram nx-tunnel" :class="{ still: !motion, tall }">
     <div class="bar">
-      <div v-if="sc.modes" class="modes" role="group">
+      <div v-if="sc.modes" class="modes" role="group" :aria-label="t(UI.view)">
         <button
           v-for="m in sc.modes"
           :key="m"

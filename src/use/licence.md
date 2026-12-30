@@ -88,7 +88,7 @@ server, use the **Move** action:
 3. Open **License** and press **Move the licence to this machine**. Confirm
    the move on the checkout page. Moving is free.
 
-A released licence moves at once. Otherwise some moves go through at once and
+A released licence moves at once, within two moves a year. Otherwise some moves go through at once and
 others wait for the vendor to approve them, and the page says which; the
 licence installs itself once the move is approved. Two moves a year go through
 without the vendor. After a move the old server falls back to the free tier.

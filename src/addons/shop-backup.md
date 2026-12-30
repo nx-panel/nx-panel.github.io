@@ -149,8 +149,9 @@ kept as `shop.db.before-move`.
 
 ::: warning One set of books
 Shop does not start on the database it was moved from, so that a shop is not
-sold from two databases by mistake. If you give the move up, run
-`nx-shop move -cancel` on the old one, the same way. What was sold on the new
+sold from two databases by mistake. If you give the move up, stop Shop, put the
+old `NX_OPT_DATABASE` and `NX_OPT_DATABASE_DSN` back in `.env`, and then run
+`nx-shop move -cancel` the same way: it works on the database `.env` names. What was sold on the new
 database is not in it.
 :::
 

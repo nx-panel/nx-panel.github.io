@@ -24,8 +24,10 @@ be limited to:
 - **Products**: some of them, or every product.
 - **Kinds of purchase**: new services, renewals, extra traffic.
 - **First purchase only**: customers with no paid order and no service of their
-  own. A free trial does not count, nor does an order that was refunded or that
-  the panel refused; a service linked or imported does.
+  own. A free trial does not count, nor does an order the panel refused. A
+  service bought here does, even when its order was refunded or it was deleted
+  since, and so does one linked or imported, while it is theirs. Of several such
+  codes, one unpaid order at a time can carry one.
 
 The customer enters the code before choosing: the bot's list has an **I have
 a discount code** button, the web app's buy page a **Have a discount code?**

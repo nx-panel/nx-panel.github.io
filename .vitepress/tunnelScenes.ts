@@ -26,6 +26,7 @@ export const UI = {
   pause: w('Pause', 'توقف', 'Пауза', '暂停'),
   restart: w('Start again', 'از اول', 'Сначала', '从头开始'),
   step: w('Step', 'گام', 'Шаг', '步骤'),
+  view: w('View', 'نما', 'Вид', '视图'),
   reverse: w('Reverse', 'معکوس', 'Обратный', '反向'),
   direct: w('Direct', 'مستقیم', 'Прямой', '正向'),
   spread: w('Spread', 'پخش', 'Распределение', '分摊'),
