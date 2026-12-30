@@ -119,6 +119,19 @@ WARP+ 密钥让节点改用 Cloudflare 的付费 WARP。把它粘贴到端点表
 
 NordVPN 和 PIA 的服务器会变成 WireGuard 端点。点击 **转换** 后，在保存任何内容之前会先显示每个端点及其可修改的标签；然后 **添加 n 个** 通过普通的保存流程逐个创建，因此保存时的所有检查照样适用。未能转换的内容列在 **未转换** 下。文件、令牌和密码只用于这一次请求，不会保存；每个端点自带自己的密钥。新建的端点还不在任何模板中：请将它们加入模板，并编写使用它们的路由规则。
 
+### PureVPN {#purevpn}
+
+这里没有单独的 PureVPN 菜单项，但它的 OpenVPN 文件可以直接导入：
+
+1. 从 [PureVPN 支持网站](https://support.purevpn.com/purevpn/openvpn-files)下载文件并解压。`OpenVPN` 文件夹中每个地点有两个文件，分别用于 UDP 和 TCP；文件名以国家代码开头，例如 `nl2-auto-udp-qr.ovpn`。
+2. 在 PureVPN 网站的 Member Area 中打开 **Subscriptions**，记下其中显示的 VPN 用户名和密码。它们不是你账户的邮箱和密码。
+3. 在面板中选择**从配置文件导入**，选择一个 `.ovpn` 文件，并填写该用户名和密码。对每个需要的地点重复此步骤。
+4. 将端点加入模板，并编写使用它的路由规则。
+
+先使用 UDP 文件；如果节点所在网络屏蔽 UDP，再换用 TCP 文件。所有文件共用一个客户端证书，有效期至 2027 年 5 月 29 日：请在此之前从 PureVPN 下载新文件并重新导入。
+
+PureVPN 的 WireGuard 文件则不同：PureVPN 为单台设备生成它，如果 30 分钟内没有用它连接，它就会过期。OpenVPN 文件没有这个限制，因此节点请使用它们。
+
 ## Tailscale {#tailscale}
 
 `tailscale` 端点使用 **Auth key** 把节点加入 Tailscale 网络；使用 Headscale 服务器时，还需填写 **Control server URL (Headscale)**。它可以 **Advertise routes (CIDR list)**、**Advertise tags** 或 **Advertise as exit node**，也可以把另一台设备用作 **Exit node**。它不为面板用户提供服务；用它从节点访问私有网络，或经由私有网络把流量发送出去。保存端点时，Tailscale 的 SSH 服务器会被拒绝：配置中的任何内容都不会在节点上启动程序。

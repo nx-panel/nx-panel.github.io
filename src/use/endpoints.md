@@ -234,6 +234,28 @@ request and are not stored; each endpoint carries its own key. The new
 endpoints are on no template yet: add them to a template and write the routing
 rules that use them.
 
+### PureVPN {#purevpn}
+
+PureVPN has no menu of its own here, but its OpenVPN files import as they are:
+
+1. Download the files from [PureVPN's support site](https://support.purevpn.com/purevpn/openvpn-files) and unpack the
+   archive. The `OpenVPN` folder holds two files per location, one for UDP and
+   one for TCP; the name starts with the country, such as
+   `nl2-auto-udp-qr.ovpn`.
+2. In PureVPN's Member Area, open **Subscriptions** and note the VPN username
+   and password shown there. They are not your account's email and password.
+3. In the panel, choose **From a configuration file**, pick one `.ovpn` file and
+   enter that username and password. Repeat for each location you want.
+4. Add the endpoint to a template and write the routing rule that uses it.
+
+Start with a UDP file, and take the TCP one if the node's network blocks UDP.
+The files share one client certificate, valid until 29 May 2027: download new
+files from PureVPN before then and import them again.
+
+A PureVPN WireGuard file works differently: PureVPN makes it for one device, and
+it expires if nothing connects with it within 30 minutes. The OpenVPN files have
+no such limit, so use them for a node.
+
 ## Tailscale
 
 A `tailscale` endpoint joins the node to a Tailscale network with an
