@@ -38,6 +38,11 @@ and [the node](https://github.com/nx-panel/node/releases).
   the exit node. The relay can be a node, with or without a tunnel, or any server
   that forwards a port. The panel sets up a relay node by itself and adds the entry
   to subscriptions, for Xray-based apps. See [[use/upload-paths]].
+- **A warning for rules that name no account.** A template whose routing or DNS
+  rule names an account that does not exist shows **Check**, with the names. The
+  **Auth user** field is now a list of your accounts with a search box, and **Client** and
+  **Preferred by** are lists too
+  ([[use/routing#what-a-rule-can-match]]).
 
 ### v0.4.2 — 28 December 2026 {#panel-v0-4-2}
 

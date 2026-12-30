@@ -57,7 +57,15 @@ A rule can combine several matchers. All of them must match, unless you tick
 | **Protocol** | What sniffing detected: `tls`, `http`, `quic`, `dns`, `bittorrent` and others |
 | **Inbound** | The inbound tag the connection came in on |
 | **Auth user (panel user)** | The user's account name |
+| **Client** | The program sniffing recognised behind the connection: `chromium`, `safari`, `firefox`, `quic-go`, `tailscale`, or an SSH client's version, which you type |
+| **Preferred by** | A destination covered by the routes of the endpoints you pick, such as a WireGuard peer's allowed IPs or a tailnet's addresses |
 | **Source IP CIDR**, **Source port**, **Source IP is private** | Where the connection comes from |
+
+**Auth user** compares the whole name, emoji and capital letters included. The
+field lists your accounts: pick one or more, or type to search. A name that is
+not listed can be typed and picked too. A name no account has matches nobody: the template saves, and
+the panel warns of it ([[use/templates#checked-on-save]]). Renaming an account does not
+change the rules that name it.
 
 Rules about things only a phone or desktop app can see, such as the app's
 process or the Wi-Fi network, are refused when you save: a node never sees

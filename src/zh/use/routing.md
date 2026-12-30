@@ -42,7 +42,11 @@ tags: [routing]
 | **Protocol** | 嗅探识别出的协议：`tls`、`http`、`quic`、`dns`、`bittorrent` 等 |
 | **Inbound** | 连接进入时所用入站的标签 |
 | **Auth user (panel user)** | 用户的账户名 |
+| **Client** | 嗅探识别出的连接背后的程序：`chromium`、`safari`、`firefox`、`quic-go`、`tailscale`，或由你输入的 SSH 客户端版本 |
+| **Preferred by** | 所选端点的路由覆盖的目标，例如 WireGuard 对端的 allowed IPs 或 tailnet 的地址 |
 | **Source IP CIDR**、**Source port**、**Source IP is private** | 连接的来源 |
+
+**Auth user** 比较完整的名称，包括表情符号和大小写。该字段是你的账户列表：选择一个或多个，或输入文字进行搜索。列表中没有的名称也可以输入并选中。没有任何账户使用的名称不会匹配任何人：模板仍会保存，面板会给出警告（[[use/templates#checked-on-save]]）。重命名账户不会更改引用它的规则。
 
 基于只有手机或桌面应用才能看到的信息的规则，例如应用进程或 Wi-Fi 网络，会在保存时被拒绝：节点永远看不到这些信息，这样的规则永远不会匹配。
 

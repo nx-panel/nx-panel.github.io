@@ -69,7 +69,9 @@ or a selector still names; the message says which.
 Some things are saved but warned of. The template's row shows **Check**, with
 the reason on hover, and the editor shows it at the top. One such case is a
 WARP endpoint naming one profile on two or more enabled nodes, which would
-share one WARP device ([[endpoints#warp]]).
+share one WARP device ([[endpoints#warp]]). Another is a routing or DNS rule
+whose **Auth user** names an account that does not exist, also one renamed or
+deleted since ([[use/routing#what-a-rule-can-match]]).
 
 ## Giving a template to nodes
 
