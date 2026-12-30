@@ -227,7 +227,8 @@ the product and the service. It is also shown beside the service on the
 customer's page. In your own wording under **Bot texts** the post is
 `report.rating`.
 
-Each service is asked about once, while it runs, and the first press counts.
+Each service is asked about once, while it runs, and the first press counts. Of
+several bought in one order, only the first is asked about.
 Trials, services bought by agents and those marked as tests are not asked about.
 
 ## Phone gate {#phone-gate}
