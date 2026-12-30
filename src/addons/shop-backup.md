@@ -155,6 +155,15 @@ old `NX_OPT_DATABASE` and `NX_OPT_DATABASE_DSN` back in `.env`, and then run
 database is not in it.
 :::
 
+**A move that was cut off**, by a power cut for example, never leaves two
+databases that Shop starts on. Leave `.env` as it was and start Shop:
+
+- It starts: the move was not finished, and you go on with the old database. To
+  try again, give it a new, empty database, or put the unfinished `shop.db`
+  aside when you were moving to SQLite.
+- It says that Shop was moved from this database: everything is in the new one.
+  Write the new one in `.env`, run `nx-shop move -cancel` once, and start Shop.
+
 ## After a panel restore
 
 When the panel is restored from a backup, its accounts are as they were
