@@ -92,6 +92,68 @@ The same command with `backup` in place of `restore` and what follows it
 takes an archive by hand, with the same key. With Docker:
 `docker compose run --rm shop backup`.
 
+## Moving between SQLite and PostgreSQL {#change-database}
+
+SQLite is enough for most shops: it needs no server, and Shop's archives hold
+all of it. PostgreSQL is worth it when you already run and back up a PostgreSQL
+server, or want the database on another host.
+
+`nx-shop move` carries everything over: customers, wallets, orders, settings and
+texts. The receipts' files stay where they are. To move to PostgreSQL:
+
+1. Take a backup, and make an empty PostgreSQL database for Shop.
+2. Stop Shop:
+
+   ```bash
+   systemctl stop nx-addon-shop
+   ```
+
+   With Docker, in `/opt/nx-addons/shop`: `docker compose stop shop`.
+
+3. Move, as root:
+
+   ```bash
+   systemd-run --quiet --pipe --collect --description=nx-shop \
+     --property=EnvironmentFile=/opt/nx-addons/shop/.env \
+     /opt/nx-addons/shop/bin/nx-shop move -to postgres \
+     -dsn 'host=127.0.0.1 port=5432 user=shop password=… dbname=shop sslmode=disable'
+   ```
+
+   With Docker, where the host is the server's address as the container sees it:
+
+   ```bash
+   docker compose run --rm shop move -to postgres -dsn 'host=… user=shop password=… dbname=shop'
+   ```
+
+4. Write the new database in `/opt/nx-addons/shop/.env`:
+
+   ```ini
+   NX_OPT_DATABASE='postgres'
+   NX_OPT_DATABASE_DSN='host=127.0.0.1 port=5432 user=shop password=… dbname=shop sslmode=disable'
+   ```
+
+5. Start Shop again:
+
+   ```bash
+   systemctl start nx-addon-shop
+   ```
+
+   With Docker: `docker compose up -d`.
+
+The new database is read back before it is kept. Every table must hold the same
+rows and the wallets the same money, or nothing is moved.
+
+To go back to SQLite, use `-to sqlite` without `-dsn` in the same steps, and
+write `NX_OPT_DATABASE='sqlite'` in `.env`. An older `shop.db` in its place is
+kept as `shop.db.before-move`.
+
+::: warning One set of books
+Shop does not start on the database it was moved from, so that a shop is not
+sold from two databases by mistake. If you give the move up, run
+`nx-shop move -cancel` on the old one, the same way. What was sold on the new
+database is not in it.
+:::
+
 ## After a panel restore
 
 When the panel is restored from a backup, its accounts are as they were

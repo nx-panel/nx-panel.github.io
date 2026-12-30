@@ -96,6 +96,67 @@ Telegram принимает файлы до 50 МБ: архив побольше
 архив вручную, с тем же ключом. С Docker:
 `docker compose run --rm shop backup`.
 
+## Переход между SQLite и PostgreSQL {#change-database}
+
+Большинству магазинов хватает SQLite: отдельный сервер не нужен, а архивы Shop
+содержат всю базу. PostgreSQL стоит выбрать, если у вас уже есть сервер PostgreSQL
+с резервным копированием или база должна быть на другом хосте.
+
+`nx-shop move` переносит всё: клиентов, кошельки, заказы, настройки и тексты.
+Файлы квитанций остаются на месте. Чтобы перейти на PostgreSQL:
+
+1. Сделайте резервную копию и создайте для Shop пустую базу PostgreSQL.
+2. Остановите Shop:
+
+   ```bash
+   systemctl stop nx-addon-shop
+   ```
+
+   С Docker, в `/opt/nx-addons/shop`: `docker compose stop shop`.
+
+3. Перенесите базу от имени root:
+
+   ```bash
+   systemd-run --quiet --pipe --collect --description=nx-shop \
+     --property=EnvironmentFile=/opt/nx-addons/shop/.env \
+     /opt/nx-addons/shop/bin/nx-shop move -to postgres \
+     -dsn 'host=127.0.0.1 port=5432 user=shop password=… dbname=shop sslmode=disable'
+   ```
+
+   С Docker, где host — адрес сервера, каким его видит контейнер:
+
+   ```bash
+   docker compose run --rm shop move -to postgres -dsn 'host=… user=shop password=… dbname=shop'
+   ```
+
+4. Запишите новую базу в `/opt/nx-addons/shop/.env`:
+
+   ```ini
+   NX_OPT_DATABASE='postgres'
+   NX_OPT_DATABASE_DSN='host=127.0.0.1 port=5432 user=shop password=… dbname=shop sslmode=disable'
+   ```
+
+5. Снова запустите Shop:
+
+   ```bash
+   systemctl start nx-addon-shop
+   ```
+
+   С Docker: `docker compose up -d`.
+
+Прежде чем перенос завершится, новая база читается заново. Если строки каждой
+таблицы и деньги в кошельках не совпадают, ничего не переносится.
+
+Чтобы вернуться на SQLite, в тех же шагах укажите `-to sqlite` без `-dsn` и
+запишите в `.env` `NX_OPT_DATABASE='sqlite'`. Старый `shop.db`, если он там есть,
+сохранится как `shop.db.before-move`.
+
+::: warning Только одна книга
+Shop не запускается на базе, из которой его перенесли, чтобы магазин по ошибке не
+продавал из двух баз. Если вы отказались от переноса, так же выполните
+`nx-shop move -cancel` на прежней базе. Проданного на новой базе в ней нет.
+:::
+
 ## После восстановления панели {#after-a-panel-restore}
 
 Когда панель восстанавливают из резервной копии, её учётные записи

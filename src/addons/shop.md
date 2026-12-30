@@ -161,6 +161,21 @@ window (not trials, still on the panel) that were renewed or topped up
 within it. **Held in wallets** is what the shop owes its customers now.
 Money is shown per currency and never converted.
 
+### Tests and mistakes {#tests}
+
+The orders of a shop's first days, or a credit given by mistake, need not stay
+in its figures. **Mark as test** is beside each order on **Orders**, beside an
+approved receipt under **Receipts → Decided**, and beside a payment in the
+wallet's lines on a customer's page. Only a Manager has it.
+
+What is marked stays in the books, in the lists and in the customer's wallet.
+It is left out of **Reports**, the dashboard, the group's daily report and the
+exports. The total held in wallets leaves out the test money still in them.
+Marking an order marks the payments made for it too.
+
+**Count it again** takes the mark off. **Tests and mistakes** in the orders'
+status filter shows the marked ones, and exports them.
+
 ## The customers' list {#customers-list}
 
 **Customers** lists every customer, the newest first. Search by name, username,
@@ -268,6 +283,21 @@ Every storefront that sells the product shares its number. An order you place
 for a customer takes a place too: raise the number to sell one more. Customers
 never see how many places are left, and a seller sees only **Sold out** beside
 the product on **Prices**.
+
+## Several services in one order {#several-at-once}
+
+**Most services in one order** under **Settings**, 1 by default and up to 10,
+lets a customer buy for a family or a small office at once. Above 1, the bot and
+the web app ask how many of a new service they want, and ask for one payment.
+
+- Until they are paid, the services go together: the wallet pays all of them or
+  none, and a cancel cancels them all.
+- Once paid, each is a service and an order of its own, with its own link. It is
+  renewed and refunded alone, and has its own line on **Orders**.
+- Of a [limited product](#stock) they get all their places or none.
+- A percent code takes its share off each service. An amount comes off once.
+  Either way the code is used once.
+- The name an agent gives is numbered: `Ali 1`, `Ali 2`.
 
 ## Renewing from a plan {#renewing-from-a-plan}
 

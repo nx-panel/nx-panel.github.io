@@ -216,6 +216,20 @@ group hears, each off until you switch it on:
 
 A message whose topic you have not set goes to the receipts' topic.
 
+### Customers' ratings {#ratings}
+
+**Ask for a rating (days)** under **Settings** has the bot ask a customer for 1
+to 5 stars, that many days after a service was first paid for. It takes up to 30
+days; 0, the default, asks nobody.
+
+The answer is posted in the group, in the topic where you send `/sales`, with
+the product and the service. It is also shown beside the service on the
+customer's page. In your own wording under **Bot texts** the post is
+`report.rating`.
+
+Each service is asked about once, while it runs, and the first press counts.
+Trials, services bought by agents and those marked as tests are not asked about.
+
 ## Phone gate {#phone-gate}
 
 On the same card, you can ask customers for their phone number before they

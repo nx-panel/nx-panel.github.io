@@ -62,6 +62,59 @@ Shop 数据库的归档（在 Shop 运行期间获取的一致副本）加上卡
 
 把同一条命令中的 `restore` 及其后面的部分换成 `backup`，即可用同一把密钥手动生成归档。使用 Docker 时：`docker compose run --rm shop backup`。
 
+## 在 SQLite 与 PostgreSQL 之间迁移 {#change-database}
+
+对大多数商店来说，SQLite 已经足够：不需要单独的服务器，Shop 的归档也包含整个数据库。如果您已经在运行并备份 PostgreSQL 服务器，或希望数据库放在另一台主机上，才值得使用 PostgreSQL。
+
+`nx-shop move` 会迁移全部内容：客户、钱包、订单、设置和文案。凭证文件留在原处。迁移到 PostgreSQL：
+
+1. 先做一次备份，并为 Shop 创建一个空的 PostgreSQL 数据库。
+2. 停止 Shop：
+
+   ```bash
+   systemctl stop nx-addon-shop
+   ```
+
+   使用 Docker 时，在 `/opt/nx-addons/shop` 中：`docker compose stop shop`。
+
+3. 以 root 身份迁移：
+
+   ```bash
+   systemd-run --quiet --pipe --collect --description=nx-shop \
+     --property=EnvironmentFile=/opt/nx-addons/shop/.env \
+     /opt/nx-addons/shop/bin/nx-shop move -to postgres \
+     -dsn 'host=127.0.0.1 port=5432 user=shop password=… dbname=shop sslmode=disable'
+   ```
+
+   使用 Docker 时，host 是从容器中看到的服务器地址：
+
+   ```bash
+   docker compose run --rm shop move -to postgres -dsn 'host=… user=shop password=… dbname=shop'
+   ```
+
+4. 在 `/opt/nx-addons/shop/.env` 中写入新数据库：
+
+   ```ini
+   NX_OPT_DATABASE='postgres'
+   NX_OPT_DATABASE_DSN='host=127.0.0.1 port=5432 user=shop password=… dbname=shop sslmode=disable'
+   ```
+
+5. 重新启动 Shop：
+
+   ```bash
+   systemctl start nx-addon-shop
+   ```
+
+   使用 Docker 时：`docker compose up -d`。
+
+新数据库在生效前会重新读取一遍。如果各表的行或钱包中的金额与原来不同，则不会迁移任何内容。
+
+要迁回 SQLite，按同样的步骤使用 `-to sqlite`，不带 `-dsn`，并在 `.env` 中写入 `NX_OPT_DATABASE='sqlite'`。原位置若有旧的 `shop.db`，会保留为 `shop.db.before-move`。
+
+::: warning 只有一套账
+Shop 不会在已迁出的数据库上启动，以免误从两个数据库销售。如果您放弃迁移，请用同样的方式在旧数据库上运行 `nx-shop move -cancel`。在新数据库上售出的内容不在其中。
+:::
+
 ## 面板还原之后 {#after-a-panel-restore}
 
 面板从备份还原后，它的账户回到备份时的状态，Shop 在此之后售出的内容可能已从面板上消失。面板会通知 Shop，Shop 会把自己售出的每个账户与面板逐一核对。

@@ -89,6 +89,67 @@ tags: [addons, backup]
 همان فرمان با `backup` به‌جای `restore` و ادامه‌اش، دستی یک آرشیو می‌گیرد، با
 همان کلید. با Docker:‏ `docker compose run --rm shop backup`.
 
+## جابه‌جایی بین SQLite و PostgreSQL {#change-database}
+
+برای بیشتر فروشگاه‌ها SQLite کافی است: سرور جدا نمی‌خواهد و آرشیوهای فروشگاه همهٔ آن را
+در خود دارند. PostgreSQL وقتی می‌ارزد که از قبل یک سرور PostgreSQL دارید و از آن
+پشتیبان می‌گیرید، یا می‌خواهید پایگاه داده روی سرور دیگری باشد.
+
+فرمان `nx-shop move` همه چیز را می‌برد: مشتری‌ها، کیف پول‌ها، سفارش‌ها، تنظیمات و
+متن‌ها. فایل رسیدها سر جایشان می‌مانند. برای رفتن به PostgreSQL:
+
+1. یک پشتیبان بگیرید و یک پایگاه دادهٔ خالی PostgreSQL برای فروشگاه بسازید.
+2. فروشگاه را متوقف کنید:
+
+   ```bash
+   systemctl stop nx-addon-shop
+   ```
+
+   با Docker، در `/opt/nx-addons/shop`: ‎`docker compose stop shop`.
+
+3. با کاربر root جابه‌جا کنید:
+
+   ```bash
+   systemd-run --quiet --pipe --collect --description=nx-shop \
+     --property=EnvironmentFile=/opt/nx-addons/shop/.env \
+     /opt/nx-addons/shop/bin/nx-shop move -to postgres \
+     -dsn 'host=127.0.0.1 port=5432 user=shop password=… dbname=shop sslmode=disable'
+   ```
+
+   با Docker، که در آن host آدرس سرور از دید کانتینر است:
+
+   ```bash
+   docker compose run --rm shop move -to postgres -dsn 'host=… user=shop password=… dbname=shop'
+   ```
+
+4. پایگاه دادهٔ تازه را در `/opt/nx-addons/shop/.env` بنویسید:
+
+   ```ini
+   NX_OPT_DATABASE='postgres'
+   NX_OPT_DATABASE_DSN='host=127.0.0.1 port=5432 user=shop password=… dbname=shop sslmode=disable'
+   ```
+
+5. فروشگاه را دوباره اجرا کنید:
+
+   ```bash
+   systemctl start nx-addon-shop
+   ```
+
+   با Docker: ‎`docker compose up -d`.
+
+پایگاه دادهٔ تازه پیش از نهایی شدن دوباره خوانده می‌شود. اگر ردیف‌های هر جدول و پول
+کیف پول‌ها با قبل یکی نباشد، چیزی جابه‌جا نمی‌شود.
+
+برای برگشتن به SQLite، در همین مراحل `-to sqlite` را بدون `-dsn` بزنید و در `.env`
+بنویسید ‎`NX_OPT_DATABASE='sqlite'`. اگر `shop.db` قدیمی سر جایش باشد، با نام
+`shop.db.before-move` نگه داشته می‌شود.
+
+::: warning فقط یک دفتر
+فروشگاه روی پایگاه داده‌ای که از آن جابه‌جا شده اجرا نمی‌شود، تا اشتباهی از دو پایگاه
+داده فروش نرود. اگر از جابه‌جایی منصرف شدید، `nx-shop move -cancel` را به همین روش
+روی پایگاه دادهٔ قبلی اجرا کنید. آنچه روی پایگاه دادهٔ تازه فروخته شده، در آن نیست.
+:::
+
 ## بعد از بازیابی پنل {#after-a-panel-restore}
 
 وقتی پنل از یک پشتیبان بازیابی می‌شود، حساب‌هایش همان‌طورند که آن موقع بودند، و
