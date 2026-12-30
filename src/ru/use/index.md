@@ -44,7 +44,7 @@ tags: [panel]
 | **Пользователи** | Учётные записи ваших клиентов |
 | **Тарифы** | Заготовки, из которых создаётся новый пользователь |
 | **Сертификаты** | TLS-сертификаты для инбаундов и для самой панели |
-| **Конфигурации ядра** | **Шаблоны**, **Входящие**, **Исходящие**, **Эндпоинты**, **Наборы правил**, **Доменный фронтинг** |
+| **Конфигурации ядра** | **Шаблоны**, **Входящие**, **Исходящие**, **Эндпоинты**, **Наборы правил**, **Доменный фронтинг**, **Пути отправки** |
 | **Настройки** | **Общие**, **Подписки**, **Адреса**, **Резервная копия**, **Безопасность**, **Обновление панели**, **Журнал аудита** |
 | **Сервисы** | **Вебхуки**, **Telegram**, **Почта**, **Хранилища бэкапов**, **Единый вход**, **Дополнения** |
 | **Доступ** | **Администраторы**, **Роли**, **Токены API** |
@@ -162,7 +162,7 @@ tags: [panel]
 | --- | --- |
 | Парк узлов | [[use/dashboard]] · [[use/nodes]] · [[use/tunnels]] |
 | Клиенты | [[use/users]] · [[use/user-operations]] · [[use/plans]] · [[use/resellers]] |
-| Конфигурации ядра | [[use/templates]] · [[use/inbounds]] · [[use/outbounds]] · [[use/endpoints]] · [[use/rule-sets]] · [[use/routing]] · [[use/fronting]] |
+| Конфигурации ядра | [[use/templates]] · [[use/inbounds]] · [[use/outbounds]] · [[use/endpoints]] · [[use/rule-sets]] · [[use/routing]] · [[use/fronting]] · [[use/upload-paths]] |
 | Настройки | [[use/certificates]] · [[use/settings]] · [[use/subscriptions]] · [[use/backup]] · [[use/security]] · [[use/panel-update]] |
 | Доступ | [[use/admins]] · [[use/roles]] · [[use/tokens]] · [[use/audit]] · [[use/licence]] |
 | Сервисы | [[use/webhooks]] · [[use/telegram]] · [[use/email]] · [[use/backup-destinations]] · [[use/sso]] · [[use/addons]] |

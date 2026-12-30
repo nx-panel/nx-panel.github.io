@@ -43,7 +43,7 @@ tags: [panel]
 | **کاربران** | حساب‌های مشتری‌هایتان |
 | **پلن‌ها** | پیش‌تنظیم‌هایی که کاربر تازه از روی آن‌ها ساخته می‌شود |
 | **گواهی‌ها** | گواهی‌های TLS برای اینباندها و برای خود پنل |
-| **پیکربندی‌های هسته** | **تمپلیت‌ها**، **اینباندها**، **اوت‌باندها**، **اندپوینت‌ها**، **رول‌ست‌ها**، **دامین فرانتینگ** |
+| **پیکربندی‌های هسته** | **تمپلیت‌ها**، **اینباندها**، **اوت‌باندها**، **اندپوینت‌ها**، **رول‌ست‌ها**، **دامین فرانتینگ**، **مسیرهای آپلود** |
 | **تنظیمات** | **عمومی**، **اشتراک‌ها**، **آدرس‌ها**، **پشتیبان‌گیری**، **امنیت**، **به‌روزرسانی پنل**، **گزارش تغییرات** |
 | **سرویس‌ها** | **وب‌هوک‌ها**، **تلگرام**، **ایمیل**، **مقصدهای بکاپ**، **ورود یکپارچه**، **افزونه‌ها** |
 | **دسترسی** | **ادمین‌ها**، **نقش‌ها**، **توکن‌های API** |
@@ -154,7 +154,7 @@ tags: [panel]
 | --- | --- |
 | ناوگان | [[use/dashboard]] · [[use/nodes]] · [[use/tunnels]] |
 | مشتری‌ها | [[use/users]] · [[use/user-operations]] · [[use/plans]] · [[use/resellers]] |
-| پیکربندی‌های هسته | [[use/templates]] · [[use/inbounds]] · [[use/outbounds]] · [[use/endpoints]] · [[use/rule-sets]] · [[use/routing]] · [[use/fronting]] |
+| پیکربندی‌های هسته | [[use/templates]] · [[use/inbounds]] · [[use/outbounds]] · [[use/endpoints]] · [[use/rule-sets]] · [[use/routing]] · [[use/fronting]] · [[use/upload-paths]] |
 | تنظیمات | [[use/certificates]] · [[use/settings]] · [[use/subscriptions]] · [[use/backup]] · [[use/security]] · [[use/panel-update]] |
 | دسترسی | [[use/admins]] · [[use/roles]] · [[use/tokens]] · [[use/audit]] · [[use/licence]] |
 | سرویس‌ها | [[use/webhooks]] · [[use/telegram]] · [[use/email]] · [[use/backup-destinations]] · [[use/sso]] · [[use/addons]] |

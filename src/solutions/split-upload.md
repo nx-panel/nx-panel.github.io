@@ -24,11 +24,11 @@ traffic.
   unreachable for them, the whole connection fails, not only the download.
 - An Xray-based app whose XHTTP settings accept `downloadSettings`.
 
-::: warning The panel does not write this link
-The panel's links and [[~subscription|subscriptions]] send both halves to one
-address. You add the download half to each user's link yourself, and a
-subscription refresh does not update a link you edited. Keep the ordinary entry
-in the user's subscription as a second way in.
+::: tip The panel can do this for you
+From the next version, [[use/upload-paths]] sets up the relay and adds the entry to
+subscriptions. The steps below build the same thing by hand, for v0.4.2 and
+older. A link you edit by hand is not updated by a subscription refresh, so keep
+the ordinary entry as a second way in.
 :::
 
 ## Choosing the relay
@@ -188,5 +188,6 @@ they are. The forward still needs changing by hand.
 ## Related
 
 - [[protocols/xhttp]]: the transport, its modes and its advanced fields
+- [[use/upload-paths]]: the same from the panel
 - [[use/tunnels]]: connecting the relay to the exit node
 - [[use/nodes]]: addresses, moving a node and its traffic

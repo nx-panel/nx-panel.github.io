@@ -18,8 +18,8 @@ tags: [routing, tunnels, protocols]
 - 用户能直接访问出口节点的地址。如果访问不了，整个连接都会失败，而不只是下载。
 - 一个 XHTTP 设置支持 `downloadSettings` 的 Xray 客户端。
 
-::: warning 面板不会生成这种链接
-面板的链接和[[~subscription|订阅]]把两半都发往同一个地址。下载这一半需要你自己加到每个用户的链接里，刷新订阅也不会更新你手动改过的链接。请在用户的订阅中保留普通条目，作为第二条通路。
+::: tip 面板可以替你完成
+从下一版本起，[[use/upload-paths]] 会设置中继并把条目加入订阅。下面的步骤是手动搭建同样的效果，适用于 v0.4.2 及更早版本。手动改过的链接不会随订阅刷新而更新，请保留普通条目作为第二条通路。
 :::
 
 ## 选择中继 {#choosing-the-relay}
@@ -149,5 +149,6 @@ iptables -A FORWARD -p tcp -s 203.0.113.20 --sport 443 -j ACCEPT
 ## 相关内容 {#related}
 
 - [[protocols/xhttp]]：该传输、它的模式和高级字段
+- [[use/upload-paths]]：在面板中完成同样的设置
 - [[use/tunnels]]：连接中继与出口节点
 - [[use/nodes]]：地址、迁移节点及其流量

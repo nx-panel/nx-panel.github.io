@@ -33,7 +33,7 @@ tags: [panel]
 | **用户** | 客户的账户 |
 | **套餐** | 创建新用户时使用的预设 |
 | **证书** | 用于入站和面板自身的 TLS 证书 |
-| **核心配置** | **模板**、**入站**、**出站**、**端点**、**规则集**、**域名前置** |
+| **核心配置** | **模板**、**入站**、**出站**、**端点**、**规则集**、**域名前置**、**上传路径** |
 | **设置** | **常规**、**订阅**、**地址**、**备份**、**安全**、**面板更新**、**审计日志** |
 | **服务** | **Webhook**、**Telegram**、**邮件**、**备份目的地**、**单点登录**、**扩展** |
 | **访问控制** | **管理员**、**角色**、**API 令牌** |
@@ -109,7 +109,7 @@ tags: [panel]
 | --- | --- |
 | 集群 | [[use/dashboard]] · [[use/nodes]] · [[use/tunnels]] |
 | 客户 | [[use/users]] · [[use/user-operations]] · [[use/plans]] · [[use/resellers]] |
-| 核心配置 | [[use/templates]] · [[use/inbounds]] · [[use/outbounds]] · [[use/endpoints]] · [[use/rule-sets]] · [[use/routing]] · [[use/fronting]] |
+| 核心配置 | [[use/templates]] · [[use/inbounds]] · [[use/outbounds]] · [[use/endpoints]] · [[use/rule-sets]] · [[use/routing]] · [[use/fronting]] · [[use/upload-paths]] |
 | 设置 | [[use/certificates]] · [[use/settings]] · [[use/subscriptions]] · [[use/backup]] · [[use/security]] · [[use/panel-update]] |
 | 访问控制 | [[use/admins]] · [[use/roles]] · [[use/tokens]] · [[use/audit]] · [[use/licence]] |
 | 服务 | [[use/webhooks]] · [[use/telegram]] · [[use/email]] · [[use/backup-destinations]] · [[use/sso]] · [[use/addons]] |

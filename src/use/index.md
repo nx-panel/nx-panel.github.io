@@ -41,7 +41,7 @@ you disappears. The main admin sees this menu:
 | **Users** | Your customers' accounts |
 | **Plans** | Presets a new user is created from |
 | **Certificates** | TLS certificates for inbounds and for the panel itself |
-| **Core configs** | **Templates**, **Inbounds**, **Outbounds**, **Endpoints**, **Rule sets**, **Domain fronting** |
+| **Core configs** | **Templates**, **Inbounds**, **Outbounds**, **Endpoints**, **Rule sets**, **Domain fronting**, **Upload paths** |
 | **Settings** | **General**, **Subscriptions**, **Addresses**, **Backup**, **Security**, **Panel update**, **Audit log** |
 | **Services** | **Webhooks**, **Telegram**, **Email**, **Backup destinations**, **Single sign-on**, **Addons** |
 | **Access** | **Admins**, **Roles**, **API tokens** |
@@ -154,7 +154,7 @@ The pages of this section follow the panel's menu:
 | --- | --- |
 | Fleet | [[use/dashboard]] · [[use/nodes]] · [[use/tunnels]] |
 | Customers | [[use/users]] · [[use/user-operations]] · [[use/plans]] · [[use/resellers]] |
-| Core configs | [[use/templates]] · [[use/inbounds]] · [[use/outbounds]] · [[use/endpoints]] · [[use/rule-sets]] · [[use/routing]] · [[use/fronting]] |
+| Core configs | [[use/templates]] · [[use/inbounds]] · [[use/outbounds]] · [[use/endpoints]] · [[use/rule-sets]] · [[use/routing]] · [[use/fronting]] · [[use/upload-paths]] |
 | Settings | [[use/certificates]] · [[use/settings]] · [[use/subscriptions]] · [[use/backup]] · [[use/security]] · [[use/panel-update]] |
 | Access | [[use/admins]] · [[use/roles]] · [[use/tokens]] · [[use/audit]] · [[use/licence]] |
 | Services | [[use/webhooks]] · [[use/telegram]] · [[use/email]] · [[use/backup-destinations]] · [[use/sso]] · [[use/addons]] |

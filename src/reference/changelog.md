@@ -25,6 +25,11 @@ and [the node](https://github.com/nx-panel/node/releases).
 - **The License page says when it is waiting.** **Last verified check-in** shows
   that the panel has not had its first answer yet, and a panel without one asks
   every minute instead of every six hours.
+- **Upload paths.** **Core configs → Upload paths** sends the upload of an XHTTP
+  inbound through a relay near your users, while the download comes straight from
+  the exit node. The relay can be a node, with or without a tunnel, or any server
+  that forwards a port. The panel sets up a relay node by itself and adds the entry
+  to subscriptions, for Xray-based apps. See [[use/upload-paths]].
 
 ### v0.4.2 — 28 December 2026 {#panel-v0-4-2}
 
