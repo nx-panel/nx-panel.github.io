@@ -101,7 +101,7 @@ sub-themes/
 | `.Enable` | اینکه حساب روشن است یا نه |
 | `.Online` | ترافیک در ۹۰ ثانیهٔ اخیر |
 | `.OnlineAt` | ثانیهٔ یونیکس آخرین ترافیک؛ `0` یعنی هرگز |
-| `.Status` | یک کلمه: `active`، `disabled`، `pending`، `expired` یا `limited`. `disabled` بر بقیه مقدم است؛ `pending` پلنی است که با اولین اتصال شروع می‌شود و هنوز شروع نشده |
+| `.Status` | یک کلمه: `active`، `disabled`، `pending`، `expired` یا `limited`. `expired` و `limited` پس از آن‌که پنل حساب را به همان دلیل خاموش کند هم می‌مانند؛ `disabled` حسابی است که به دلیل دیگری خاموش شده؛ `pending` پلنی است که با اولین اتصال شروع می‌شود و هنوز شروع نشده |
 
 ### ترافیک: `.Usage` {#traffic-usage}
 

@@ -69,7 +69,7 @@ sub-themes/
 | `.Enable` | 账户是否已启用 |
 | `.Online` | 最近 90 秒内有流量 |
 | `.OnlineAt` | 最近一次流量的 Unix 秒数；从未有过时为 `0` |
-| `.Status` | 一个词：`active`、`disabled`、`pending`、`expired` 或 `limited`。`disabled` 优先于其他值；`pending` 是从首次连接开始计算、尚未开始的套餐 |
+| `.Status` | 一个词：`active`、`disabled`、`pending`、`expired` 或 `limited`。面板因到期或流量用尽关闭账户后，状态仍为 `expired` 或 `limited`；`disabled` 是因其他原因关闭的账户；`pending` 是从首次连接开始计算、尚未开始的套餐 |
 
 ### 流量：`.Usage` {#traffic-usage}
 

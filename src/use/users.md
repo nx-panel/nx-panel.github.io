@@ -30,7 +30,12 @@ its volume, its **Expiry**, when a client last fetched its subscription
 | **Not started** | its plan starts on the first connection, and it has not connected yet |
 | **Expired** | its expiry date has passed |
 | **Depleted** | it has used its whole volume |
-| **Disabled** | switched off |
+| **Disabled** | switched off by a person, or because its reseller's allowance ran out |
+
+The panel switches an account off by itself once its date passes or its volume
+is used up. It stays **Expired** or **Depleted**, so you can tell it from one
+that somebody switched off. An account you switch off yourself is **Disabled**
+even if its date has also passed.
 
 **Last fetch** reading **Never fetched** on an active account usually means
 the customer never imported the link. It is worth a message before it becomes

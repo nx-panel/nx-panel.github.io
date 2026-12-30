@@ -105,7 +105,7 @@ in `{{ index $.T "copy" }}`.
 | `.Enable` | Whether the account is switched on |
 | `.Online` | Traffic in the last 90 seconds |
 | `.OnlineAt` | Unix seconds of the last traffic; `0` for never |
-| `.Status` | One word: `active`, `disabled`, `pending`, `expired` or `limited`. `disabled` wins over the others; `pending` is a plan that starts on first connection and has not started |
+| `.Status` | One word: `active`, `disabled`, `pending`, `expired` or `limited`. `expired` and `limited` stay after the panel switches the account off for that; `disabled` is an account switched off for any other reason; `pending` is a plan that starts on first connection and has not started |
 
 ### Traffic: `.Usage`
 
