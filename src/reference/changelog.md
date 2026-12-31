@@ -28,6 +28,7 @@ and [the node](https://github.com/nx-panel/node/releases).
 - **Release a licence before a move.** **Release the licence** on the old
   server's **License** page lets the new server take it at once, without the 72
   hours of silence, within two moves a year ([[use/licence#moving-to-a-new-server]]).
+  Taking a released licence back on the same server does not count as one of the two.
 - **Hysteria2 with port hopping reaches Xray apps in full.** The Xray JSON
   profile now carries such an inbound, and needs an Xray client 26.9.9 or later:
   an older one refuses the whole profile, so give its users the share links. A
@@ -43,6 +44,12 @@ and [the node](https://github.com/nx-panel/node/releases).
   **Auth user** field is now a list of your accounts with a search box, and **Client** and
   **Preferred by** are lists too
   ([[use/routing#what-a-rule-can-match]]).
+- **An account that ran out no longer reads Disabled.** It stays **Expired** or
+  **Depleted** after the panel switches it off. **Disabled** is an account a person
+  switched off, or one whose reseller's allowance ran out ([[use/users]]).
+  In the API, `status=expired` and `status=limited` now return the accounts the
+  panel switched off for that, and `status=disabled` no longer does: check scripts
+  that filter by status, above all those that delete accounts.
 
 ### v0.4.2 — 28 December 2026 {#panel-v0-4-2}
 
