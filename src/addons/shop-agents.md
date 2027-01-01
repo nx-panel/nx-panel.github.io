@@ -24,10 +24,18 @@ A level is the price for a group of agents:
 
 - **A percent off** the shop's price of every product.
 - **Its own price** for any product you name, in place of the percent.
-- **A referral rate**: when above zero, what an agent's referral link pays
-  it of every order of the customers it brings, in place of the shop's
-  referral percent. The shop's fixed first-order amount still applies
-  ([[shop-promotions#referrals]]).
+- **A referral reward**, what the agent's referral link pays it for the
+  customers it brings. One of four:
+  - the same as the shop: the shop's own percent and fixed amount, as for any
+    customer;
+  - no referral reward: nothing, not even the fixed amount;
+  - the level's own percent, on the first order only;
+  - the level's own percent, on every order.
+
+  With its own percent, the shop's fixed first-order amount still applies
+  ([[shop-promotions#referrals]]). A level made before this choice existed
+  keeps what it did: its own percent on every order when one was set, the
+  shop's terms when not.
 
 Changing a level changes the prices of every agent on it from their next
 order. A level some agent is on cannot be deleted.
@@ -39,6 +47,10 @@ level and a **tag**. An empty tag takes the customer's name. The customer is
 an agent at once. Ending the agency makes it an ordinary customer again; it
 keeps its wallet and its services. Ending it by hand also clears its end
 date: an agent made again starts with none.
+
+The customer is told when they become an agent and when the agency ends; untick
+**Tell the customer** to do either quietly. Moving an agent to another level or
+changing its tag tells nobody.
 
 ## Applying {#applying}
 
