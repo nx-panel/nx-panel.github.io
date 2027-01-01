@@ -53,10 +53,11 @@ A Manager sends these in your admins' group:
 | `/tickets` | a topic of that group | Support tickets are posted there ([[shop-support#tickets]]) |
 | `/sales` | a topic of that group | A message per sale goes there ([[shop-support#group-reports]]) |
 | `/errors` | a topic of that group | A message per failed order goes there |
+| `/agencies` | a topic of that group | Agency applications are posted there ([[shop-agents#applying]]) |
 
-`/sales`, `/errors` or `/tickets` sent in the group's General topic posts
+`/sales`, `/errors`, `/tickets` or `/agencies` sent in the group's General topic posts
 there, not in the receipts' topic. Sending `/receipts` in a different group
-moves everything to that group, and the other three commands must be sent
+moves everything to that group, and the other four commands must be sent
 again there. A Telegram account with no account in Shop may send them too
 ([[shop-staff#receipts-only]]).
 

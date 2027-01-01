@@ -45,8 +45,9 @@ Shop 账户一样保护它，并解除你已不再掌控的 Telegram 账户的�
 | `/tickets` | 该群的某个话题 | 客服工单发到那里（[[shop-support#tickets]]） |
 | `/sales` | 该群的某个话题 | 每笔销售的消息发到那里（[[shop-support#group-reports]]） |
 | `/errors` | 该群的某个话题 | 每个失败订单的消息发到那里 |
+| `/agencies` | 该群的某个话题 | 代理申请发到那里（[[shop-agents#applying]]） |
 
-在群的 General 话题中发送 `/sales`、`/errors` 或 `/tickets`，消息就发到 General 话题，而不是凭证话题。在另一个群中发送 `/receipts` 会把一切都转到那个群，其余三个命令需要在那里重新发送。在 Shop 中没有账户的 Telegram 账户也可以发送这些命令（[[shop-staff#receipts-only]]）。
+在群的 General 话题中发送 `/sales`、`/errors`、`/tickets` 或 `/agencies`，消息就发到 General 话题，而不是凭证话题。在另一个群中发送 `/receipts` 会把一切都转到那个群，其余四个命令需要在那里重新发送。在 Shop 中没有账户的 Telegram 账户也可以发送这些命令（[[shop-staff#receipts-only]]）。
 
 每日报告（[[shop-support#group-reports]]）在设定的整点发送；如果当时 Shop 没有运行或 Telegram 拒收，则在当天 Shop 运行着的下一个整点发送。迟发的报告覆盖的仍是按时发送时的那 24 小时。报告中的付款行用群的语言显示支付方式名称。
 
